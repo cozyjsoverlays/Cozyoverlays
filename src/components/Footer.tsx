@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Youtube, Send, Instagram } from "lucide-react";
 import { LINKS, SITE, CONTACT_EMAIL } from "@/data/site";
 import { PACKS } from "@/data/packs";
-import { CATEGORIES } from "@/data/categories";
+import { categoryCounts } from "@/data/categories";
+import { getCollection, packsInCollection } from "@/data/collections";
+import { getCatalogPacks } from "@/lib/products";
 import { XIcon, PinterestIcon, EtsyIcon } from "@/components/icons";
 import { FreePackForm } from "@/components/marketing/FreePackForm";
 
@@ -17,7 +19,12 @@ const SOCIALS = [
 
 export function Footer() {
   const topPacks = PACKS.slice(0, 5);
-  const browse = CATEGORIES.slice(0, 6);
+  // Counts come from the catalog at build time, never from a stored number.
+  const packs = getCatalogPacks();
+  const browse = categoryCounts((slug) => {
+    const c = getCollection(slug);
+    return c ? packsInCollection(packs, c).length : 0;
+  }).slice(0, 6);
 
   return (
     <footer className="relative overflow-hidden border-t-3 border-ink bg-surface-2">

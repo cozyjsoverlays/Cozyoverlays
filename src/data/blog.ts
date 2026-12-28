@@ -131,7 +131,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Match the theme to your community",
         paragraphs: [
-          "Witchy and dark-fantasy streamers love a moody, candlelit world; cottagecore and chill creators lean pastel and floral. We group packs into [Cats]("+SHOP+"?category=cat), [Dragons]("+SHOP+"?category=dragon), [Japanese]("+SHOP+"?category=japanese), [Witchy]("+SHOP+"?category=witchy), [Cozy Rooms]("+SHOP+"?category=room) and more so you can jump straight to your vibe.",
+          "Witchy and dark-fantasy streamers love a moody, candlelit world; cottagecore and chill creators lean pastel and floral. We group packs into [Cats](/collections/cat-overlays/), [Dragons](/collections/dragon-overlays/), [Japanese](/collections/japanese-overlays/), [Witchy](/collections/witchy-gothic-overlays/), [Cozy Rooms](/collections/cozy-room-overlays/) and more so you can jump straight to your vibe.",
         ],
       },
       {
@@ -210,7 +210,7 @@ const CORE_POSTS: BlogPost[] = [
         heading: "Putting it together",
         paragraphs: [
           "Start with the main overlay and one screen, get those looking right in [OBS]("+OBS+"), then layer in alerts and panels - our [5-minute OBS guide](/blog/set-up-stream-overlay-obs-5-minutes) walks through it. Within an afternoon you'll have a channel that feels like a single, cohesive cozy world.",
-          "Love cats but want a different mood? Compare it with the rest of the [cat collection]("+SHOP+"?category=cat) or the bestselling [Dragon Sakura pack]("+DRAGON_SAKURA+").",
+          "Love cats but want a different mood? Compare it with the rest of the [cat collection](/collections/cat-overlays/) or the bestselling [Dragon Sakura pack]("+DRAGON_SAKURA+").",
         ],
       },
     ],
@@ -222,7 +222,7 @@ const CORE_POSTS: BlogPost[] = [
     },
     resources: [
       { label: "Cat Forest product page", href: CAT_FOREST },
-      { label: "Browse all cat packs", href: SHOP + "?category=cat" },
+      { label: "Browse all cat packs", href: "/collections/cat-overlays/" },
       { label: "How to set it up in OBS", href: "/blog/set-up-stream-overlay-obs-5-minutes" },
       { label: "Shop on Etsy", href: ETSY },
     ],
@@ -320,7 +320,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "The mood came first",
         paragraphs: [
-          "We wanted something majestic without being intimidating. Dragons usually read as fierce; pairing one with the softness of falling sakura flipped the expectation into something calm and cozy. That contrast is the entire personality of the pack - and why it sits in our [Japanese-themed collection]("+SHOP+"?category=japanese).",
+          "We wanted something majestic without being intimidating. Dragons usually read as fierce; pairing one with the softness of falling sakura flipped the expectation into something calm and cozy. That contrast is the entire personality of the pack - and why it sits in our [Japanese-themed collection](/collections/japanese-overlays/).",
         ],
       },
       {
@@ -344,8 +344,8 @@ const CORE_POSTS: BlogPost[] = [
     },
     resources: [
       { label: "Dragon Sakura product page", href: DRAGON_SAKURA },
-      { label: "Browse all dragon packs", href: SHOP + "?category=dragon" },
-      { label: "Browse Japanese-themed packs", href: SHOP + "?category=japanese" },
+      { label: "Browse all dragon packs", href: "/collections/dragon-overlays/" },
+      { label: "Browse Japanese-themed packs", href: "/collections/japanese-overlays/" },
       { label: "Shop on Etsy", href: ETSY },
     ],
   },
@@ -387,7 +387,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Keep motion gentle",
         paragraphs: [
-          "On a small phone screen, busy animation turns to noise fast. The cozy, slow-drift style of our packs actually works in your favor here - it stays readable at thumbnail size and on a moving feed. The moody [Midnight Cozy Cat]("+SHOP+"?category=cat) and lofi [Wolf Train]("+WOLF_TRAIN+") looks are great low-distraction picks.",
+          "On a small phone screen, busy animation turns to noise fast. The cozy, slow-drift style of our packs actually works in your favor here - it stays readable at thumbnail size and on a moving feed. The moody [Midnight Cozy Cat](/collections/cat-overlays/) and lofi [Wolf Train]("+WOLF_TRAIN+") looks are great low-distraction picks.",
         ],
       },
       {

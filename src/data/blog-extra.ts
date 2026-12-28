@@ -10,8 +10,8 @@ import type { BlogPost } from "@/lib/types";
 const SHOP = "/shop";
 const ETSY = "https://cozyjsstudio.etsy.com";
 const OBS = "https://obsproject.com/";
-const CAT = SHOP + "?category=cat";
-const ROOM = SHOP + "?category=room";
+const CAT = "/collections/cat-overlays/";
+const ROOM = "/collections/cozy-room-overlays/";
 
 const IMG_CAT =
   "https://i.etsystatic.com/61635066/r/il/316113/7805031188/il_fullxfull.7805031188_mn58.jpg";
@@ -352,7 +352,7 @@ export const EXTRA_POSTS: BlogPost[] = [
       { paragraphs: ["'Aesthetic' channels - cottagecore, kawaii, witchy - are some of the fastest-growing on Twitch. The overlay is the heart of the look. Here's a quick tour."] },
       { heading: "Cottagecore & cozy", paragraphs: ["Warm light, forests, soft animals. The [cat]("+CAT+") and [cozy rooms]("+ROOM+") collections nail this gentle, homey feeling."] },
       { heading: "Kawaii & pastel", paragraphs: ["Soft pinks, blossoms, cute characters. Themes like Sakura Panda and Sakura Cat live in the [shop]("+SHOP+")."] },
-      { heading: "Witchy & gothic", paragraphs: ["Candlelight, moody purples, a little mystery - perfect for late-night streams. See the [witchy collection]("+SHOP+"?category=witchy) and the gothic [Midnight Cozy Cat]("+SHOP+"?category=cat)."] },
+      { heading: "Witchy & gothic", paragraphs: ["Candlelight, moody purples, a little mystery - perfect for late-night streams. See the [witchy collection](/collections/witchy-gothic-overlays/) and the gothic [Midnight Cozy Cat](/collections/cat-overlays/)."] },
     ],
     cta: shopCta("Find your aesthetic", "Cottagecore, kawaii, witchy, lofi and more - 125+ animated overlay packs. Browse and download from Etsy."),
     resources: baseResources,

@@ -46,7 +46,10 @@ const websiteLd = {
   url: SITE.url,
   potentialAction: {
     "@type": "SearchAction",
-    target: `${SITE.url}/shop?category={search_term_string}`,
+    // `q` is the param the shop's search box actually reads. This pointed at
+    // `category`, which was never a free-text search and which the shop stopped
+    // reading entirely - so the advertised search URL did nothing.
+    target: `${SITE.url}/shop/?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
 };

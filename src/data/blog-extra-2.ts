@@ -9,10 +9,10 @@ import type { BlogPost } from "@/lib/types";
 const SHOP = "/shop";
 const ETSY = "https://cozyjsstudio.etsy.com";
 const OBS = "https://obsproject.com/";
-const CAT = SHOP + "?category=cat";
-const ROOM = SHOP + "?category=room";
-const WITCHY = SHOP + "?category=witchy";
-const SEASONAL = SHOP + "?category=seasonal";
+const CAT = "/collections/cat-overlays/";
+const ROOM = "/collections/cozy-room-overlays/";
+const WITCHY = "/collections/witchy-gothic-overlays/";
+const SEASONAL = "/collections/seasonal/";
 
 const IMG_CAT =
   "https://i.etsystatic.com/61635066/r/il/316113/7805031188/il_fullxfull.7805031188_mn58.jpg";
