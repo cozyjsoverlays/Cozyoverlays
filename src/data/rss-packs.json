@@ -1,5 +1,123 @@
 [
   {
+    "slug": "red-spider-lily-torii-animated-twitch-overlay-package",
+    "name": "Red Spider Lily Torii Animated Twitch Overlay Package",
+    "title": "Red Spider Lily Torii Animated Twitch Overlay Package | Japanese Shrine Gothic Anime Pack | Purple Moon, Bat Emotes | VTuber, OBS, Kick",
+    "category": "witchy",
+    "price": "$27.96",
+    "description": "Red Spider Lily Torii - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/858d31/9156217217/il_570xN.9156217217_857r.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4649418383",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels",
+      "Emotes"
+    ],
+    "isNew": true
+  },
+  {
+    "slug": "moonlit-rooftop-cat-animated-twitch-overlay-package",
+    "name": "Moonlit Rooftop Cat Animated Twitch Overlay Package",
+    "title": "Moonlit Rooftop Cat Animated Twitch Overlay Package | Cozy Lofi City Night Stream Pack | Navy & Gold, Emotes | VTuber, OBS, Kick, YouTube",
+    "category": "cat",
+    "price": "$27.96",
+    "description": "Moonlit Rooftop Cat - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/24290f/9157338845/il_570xN.9157338845_phjj.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4649539050",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels",
+      "Emotes"
+    ],
+    "isNew": true
+  },
+  {
+    "slug": "raven-crescent-moon-animated-twitch-overlay-package",
+    "name": "Raven Crescent Moon Animated Twitch Overlay Package",
+    "title": "Raven Crescent Moon Animated Twitch Overlay Package | Gothic Black & White Crow Stream Pack | Dark Celestial | VTuber, OBS, Kick, YouTube",
+    "category": "witchy",
+    "price": "$31.96",
+    "description": "Raven Crescent Moon - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/8cfb6d/9066105917/il_570xN.9066105917_7aro.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4637251744",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels"
+    ],
+    "isNew": true
+  },
+  {
+    "slug": "cupid-mailbox-animated-twitch-overlay-package",
+    "name": "Cupid Mailbox Animated Twitch Overlay Package",
+    "title": "Cupid Mailbox Animated Twitch Overlay Package | Valentine Love Letter Stream Pack | Cute Hedgehog, +100 Emotes | VTuber, OBS, Kick, YouTube",
+    "category": "seasonal",
+    "price": "$27.96",
+    "description": "Cupid Mailbox - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/ddfd45/9114173664/il_570xN.9114173664_3ao7.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4650140848",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels",
+      "Emotes"
+    ],
+    "isNew": true
+  },
+  {
+    "slug": "jelly-music-box-animated-twitch-overlay-package",
+    "name": "Jelly Music Box Animated Twitch Overlay Package",
+    "title": "Jelly Music Box Animated Twitch Overlay Package | Kawaii Holographic Pastel Stream Pack | +100 Emotes, Y2K | VTuber, OBS, Kick, YouTube",
+    "category": "frog",
+    "price": "$27.96",
+    "description": "Jelly Music Box - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/d1619c/9114149472/il_570xN.9114149472_ob61.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4650137732",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels",
+      "Emotes"
+    ],
+    "isNew": true
+  },
+  {
+    "slug": "cherry-fizz-machine-animated-twitch-overlay-package",
+    "name": "Cherry Fizz Machine Animated Twitch Overlay Package",
+    "title": "Cherry Fizz Machine Animated Twitch Overlay Package | Retro Soda Shop Stream Pack | Kawaii Cat, +100 Emotes | VTuber, OBS, Kick, YouTube",
+    "category": "cat",
+    "price": "$27.96",
+    "description": "Cherry Fizz Machine - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/f57d0f/9114162744/il_570xN.9114162744_nxuz.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4650145487",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels",
+      "Emotes"
+    ],
+    "isNew": true
+  },
+  {
+    "slug": "bubble-toss-animated-twitch-overlay-package",
+    "name": "Bubble Toss Animated Twitch Overlay Package",
+    "title": "Bubble Toss Animated Twitch Overlay Package | Kawaii Axolotl Ocean Stream Pack | Pastel Blue, +100 Emotes | VTuber, OBS, Kick, YouTube",
+    "category": "frog",
+    "price": "$27.96",
+    "description": "Bubble Toss - cozy animated overlays for Twitch, YouTube, Kick & TikTok: screens, alerts, panels & emotes.",
+    "image": "https://i.etsystatic.com/61635066/r/il/ec1d3f/9162353419/il_570xN.9162353419_4yye.jpg",
+    "etsy": "https://cozyjsstudio.etsy.com/listing/4650188933",
+    "features": [
+      "Animated Screens",
+      "Alerts",
+      "Panels",
+      "Emotes"
+    ],
+    "isNew": true
+  },
+  {
     "slug": "purple-christmas-animated-twitch-overlay-packs",
     "name": "Purple Christmas Animated Twitch Overlay Packs",
     "title": "Purple Christmas Animated Twitch Overlay Packs | Cozy Winter Stream | 5-in-1 Bundle | OBS Kick YouTube (Digital Download)",
