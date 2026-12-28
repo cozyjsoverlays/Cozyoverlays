@@ -35,7 +35,8 @@ export const CONTACT_EMAIL = "cozyjsstudio@gmail.com";
  * Fulfillment is manual: PayPal emails you each sale; send the pack to the
  * buyer's PayPal email.
  */
-export const PAYPAL_CLIENT_ID = "";
+export const PAYPAL_CLIENT_ID =
+  "BAApUgc7_t_via95lx3zYwXLAayCUid4gmV01pTAHRWDVaugqQGDIlAzdqXYoa4ptpi2OXdkVhF11mbhK0";
 
 /**
  * Email lead-magnet (Cozy Starter Pack popup). Static site = no server, so the
