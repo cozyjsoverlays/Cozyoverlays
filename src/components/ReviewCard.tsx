@@ -3,7 +3,7 @@ import type { Review } from "@/lib/types";
 
 export function ReviewCard({ review }: { review: Review }) {
   return (
-    <figure className="glass flex h-full flex-col gap-4 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-glow">
+    <figure className="glass flex h-full flex-col gap-4 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-ink-sm">
       <div className="flex items-center justify-between">
         <div className="flex gap-0.5" aria-label={`${review.stars} out of 5 stars`}>
           {Array.from({ length: review.stars }).map((_, i) => (

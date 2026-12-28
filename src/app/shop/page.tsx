@@ -72,7 +72,7 @@ export default async function ShopPage() {
                 <li key={c.slug}>
                   <Link
                     href={`/collections/${c.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-white/5 px-4 py-2 text-sm font-medium text-body transition-colors hover:border-lavender/40 hover:text-heading"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-subtle bg-surface-2 px-4 py-2 text-sm font-medium text-body transition-colors hover:border-lavender/40 hover:text-heading"
                   >
                     {c.name}
                     <span className="text-xs text-muted">{c.count}</span>

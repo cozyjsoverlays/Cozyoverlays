@@ -49,8 +49,8 @@ export function PackGrid() {
               className={clsx(
                 "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                 filter === f.id
-                  ? "border-transparent bg-accent-gradient text-base shadow-glow"
-                  : "border-subtle bg-white/5 text-body hover:border-lavender/40 hover:text-heading",
+                  ? "border-transparent bg-lavender text-paper shadow-ink-sm"
+                  : "border-subtle bg-surface-2 text-body hover:border-lavender/40 hover:text-heading",
               )}
             >
               {f.label}

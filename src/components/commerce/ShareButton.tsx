@@ -68,7 +68,7 @@ export function ShareButton({ slug, name, image }: ShareButtonProps) {
         aria-expanded={open}
         aria-label={`Share ${name}`}
         title="Share"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-subtle bg-white/5 text-heading transition-colors hover:border-lavender/50 hover:text-lavender"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-subtle bg-surface-2 text-heading transition-colors hover:border-lavender/50 hover:text-lavender"
       >
         <Share2 size={18} />
       </button>
@@ -82,7 +82,7 @@ export function ShareButton({ slug, name, image }: ShareButtonProps) {
         <button
           type="button"
           onClick={copy}
-          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-heading hover:bg-white/5"
+          className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-heading hover:bg-surface-2"
         >
           {copied ? <Check size={15} className="text-warm" /> : <Link2 size={15} />}
           {copied ? "Copied!" : "Copy link"}
@@ -93,7 +93,7 @@ export function ShareButton({ slug, name, image }: ShareButtonProps) {
             href={t.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-body hover:bg-white/5 hover:text-heading"
+            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-body hover:bg-surface-2 hover:text-heading"
           >
             {t.label}
           </a>

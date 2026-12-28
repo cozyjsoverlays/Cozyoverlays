@@ -10,7 +10,7 @@ export function TelegramBanner() {
           href={LINKS.telegram}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex flex-col items-center justify-between gap-5 overflow-hidden rounded-3xl border border-cyan/25 bg-gradient-to-r from-cyan/10 via-surface to-surface p-6 text-center transition-all hover:border-cyan/50 hover:shadow-glow-cyan md:flex-row md:p-8 md:text-left"
+          className="group relative flex flex-col items-center justify-between gap-5 overflow-hidden rounded-3xl border border-cyan/25 bg-gradient-to-r from-cyan/10 via-surface to-surface p-6 text-center transition-all hover:border-cyan/50 hover:shadow-ink-sm md:flex-row md:p-8 md:text-left"
         >
           <div
             aria-hidden

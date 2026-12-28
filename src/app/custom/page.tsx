@@ -59,7 +59,7 @@ export default function CustomPage() {
         <section className="relative isolate overflow-hidden pb-10 pt-32 md:pt-40">
           <AuroraBackground intense />
           <div className="container-page max-w-4xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-4 py-1.5 text-xs font-bold text-lavender">
+            <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-1.5 text-xs font-bold text-lavender">
               <Sparkles size={14} /> Custom Commission
             </span>
             <h1 className="mt-5 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
@@ -83,7 +83,7 @@ export default function CustomPage() {
               href={LINKS.etsyCustom}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-8 py-3.5 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-lavender px-8 py-3.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
             >
               Order the Custom Full Pack on Etsy <ExternalLink size={15} />
             </a>

@@ -30,7 +30,7 @@ export function NewsletterCTA() {
             href={LINKS.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-subtle bg-white/5 px-5 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/40 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-subtle bg-surface-2 px-5 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/40 sm:w-auto"
           >
             <Youtube size={16} className="text-pink" /> Watch on YouTube
           </a>
@@ -38,7 +38,7 @@ export function NewsletterCTA() {
             href={LINKS.etsy}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-5 py-3 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-lavender px-5 py-3 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5 sm:w-auto"
           >
             <EtsyIcon className="h-4 w-4" /> Shop on Etsy <ExternalLink size={14} />
           </a>

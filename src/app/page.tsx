@@ -13,6 +13,8 @@ import { BlogTeaser } from "@/components/BlogTeaser";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { Marquee } from "@/components/ui/Marquee";
+import { getAllProductsSync } from "@/lib/products";
 import { FAQ as FAQ_DATA } from "@/data/site";
 
 const faqLd = {
@@ -26,14 +28,30 @@ const faqLd = {
 };
 
 export default function HomePage() {
+  // Real catalog art for the hero collage: the best-looking covers we have,
+  // rather than stock decoration a visitor cannot click through to.
+  const shots = getAllProductsSync()
+    .filter((p) => p.image)
+    .slice(0, 4)
+    .map((p) => ({ src: p.image, alt: p.name, href: `/shop/${p.slug}/` }));
+
   return (
     <>
       <JsonLd data={faqLd} />
       <Nav />
       <main>
-        <Hero />
+        <Hero shots={shots} />
+        <Marquee
+          items={["Own it", "Brand it", "Stream it", "Instant download", "OBS ready"]}
+          tone="blue"
+        />
         <TrustBar />
         <FeaturedShop />
+        <Marquee
+          items={["Animated screens", "Alerts", "Panels", "Emotes", "Badges", "Twitch · Kick · YouTube"]}
+          tone="pink"
+          reverse
+        />
         <BrowseByAnimal />
         <Reviews />
         <HowItWorks />

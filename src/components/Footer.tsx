@@ -20,16 +20,16 @@ export function Footer() {
   const browse = CATEGORIES.slice(0, 6);
 
   return (
-    <footer className="relative overflow-hidden border-t border-subtle bg-surface/40">
+    <footer className="relative overflow-hidden border-t-3 border-ink bg-surface-2">
       <div
         aria-hidden
-        className="glow-blob absolute -top-32 left-1/2 h-72 w-[40rem] -translate-x-1/2 bg-lavender opacity-15"
+        className="absolute -top-24 left-1/2 h-56 w-[40rem] -translate-x-1/2 rotate-3 rounded-[40%] bg-pink/25"
       />
       <div className="container-page relative py-16">
         {/* Email capture - new drops + free overlay */}
-        <div className="mb-14 grid items-center gap-8 rounded-3xl border border-subtle bg-surface p-8 md:grid-cols-2 md:p-10">
+        <div className="ink-card mb-14 grid items-center gap-8 p-8 md:grid-cols-2 md:p-10">
           <div>
-            <h2 className="text-2xl font-extrabold text-heading">
+            <h2 className="font-display text-3xl font-black text-ink">
               Get new drops <span className="gradient-text">+ a free overlay</span>
             </h2>
             <p className="mt-2 max-w-md text-sm text-body">
@@ -54,7 +54,7 @@ export function Footer() {
           <div>
             <Link
               href="/#top"
-              className="flex items-center gap-2 text-lg font-extrabold text-heading"
+              className="font-display flex items-center gap-2 text-xl font-black text-ink"
             >
               <span aria-hidden>🐾</span>
               Cozy<span className="gradient-text">Overlays</span>
@@ -68,7 +68,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-subtle text-body transition-all hover:border-lavender/40 hover:text-heading hover:shadow-glow"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-3 border-ink bg-surface text-ink shadow-ink-sm transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:bg-pink hover:shadow-ink"
                   >
                     {s.icon}
                   </a>
@@ -116,7 +116,7 @@ export function Footer() {
           </FooterCol>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-subtle pt-6 text-sm text-muted sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t-3 border-ink pt-6 text-sm text-muted sm:flex-row">
           <p>© 2026 CozyOverlays / CozyJsStudio. All rights reserved.</p>
           <p>Made with 🐾 for streamers everywhere.</p>
         </div>
@@ -134,7 +134,7 @@ function FooterCol({
 }) {
   return (
     <div>
-      <h3 className="text-sm font-bold uppercase tracking-wide text-heading">
+      <h3 className="label text-ink">
         {title}
       </h3>
       <ul className="mt-4 flex flex-col gap-2.5">{children}</ul>

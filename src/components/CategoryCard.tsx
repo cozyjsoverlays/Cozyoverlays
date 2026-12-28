@@ -6,7 +6,7 @@ export function CategoryCard({ category }: { category: Category }) {
   return (
     <Link
       href={category.href}
-      className="glass group relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-glow"
+      className="glass group relative flex flex-col items-center gap-2 overflow-hidden rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-lavender/40 hover:shadow-ink-sm"
     >
       <ArrowUpRight
         size={16}

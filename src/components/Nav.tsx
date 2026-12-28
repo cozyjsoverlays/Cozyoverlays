@@ -25,8 +25,8 @@ export function Nav() {
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-subtle bg-base/80 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent",
+          ? "border-b-3 border-ink bg-surface shadow-ink-sm"
+          : "border-b-3 border-transparent bg-paper",
       )}
     >
       <nav
@@ -38,7 +38,7 @@ export function Nav() {
       >
         <Link
           href="/"
-          className="flex items-center gap-2 text-lg font-extrabold text-heading"
+          className="font-display flex items-center gap-2 text-xl font-black text-ink"
         >
           <span aria-hidden>🐾</span>
           <span>
@@ -52,7 +52,7 @@ export function Nav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-full px-3 py-2 text-sm font-medium text-body transition-colors hover:bg-white/5 hover:text-heading"
+                className="rounded-full px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-ink transition-colors hover:bg-pink"
               >
                 {link.label}
               </Link>
@@ -75,7 +75,7 @@ export function Nav() {
           <WishlistNavButton />
           <Link
             href="/shop"
-            className="group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-gradient bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-base shadow-glow transition-all hover:bg-[position:100%_50%] hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-ink"
           >
             <Sparkles size={15} /> Shop Now
           </Link>
@@ -88,7 +88,7 @@ export function Nav() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-heading hover:bg-white/5"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border-3 border-ink bg-surface text-ink"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
           >
@@ -99,14 +99,14 @@ export function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-subtle bg-base/95 backdrop-blur-xl lg:hidden">
+        <div className="border-t-3 border-ink bg-surface lg:hidden">
           <div className="container-page flex flex-col gap-1 py-4">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-medium text-body hover:bg-white/5 hover:text-heading"
+                className="rounded-xl px-3 py-3 text-sm font-extrabold uppercase tracking-wider text-ink hover:bg-pink"
               >
                 {link.label}
               </Link>
@@ -114,7 +114,7 @@ export function Nav() {
             <Link
               href="/shop"
               onClick={() => setOpen(false)}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-surface shadow-ink-sm"
             >
               <Sparkles size={15} /> Shop Now
             </Link>

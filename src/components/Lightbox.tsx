@@ -41,7 +41,7 @@ export function Lightbox({ pack, onClose }: LightboxProps) {
           aria-label={`${pack.name} preview`}
           onClick={onClose}
         >
-          <div className="absolute inset-0 bg-base/85 backdrop-blur-md" />
+          <div className="absolute inset-0 bg-paper/85" />
 
           <motion.div
             className="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-subtle bg-surface shadow-card"
@@ -55,7 +55,7 @@ export function Lightbox({ pack, onClose }: LightboxProps) {
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-base/60 text-heading backdrop-blur transition-colors hover:bg-base"
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper/60 text-heading transition-colors hover:bg-paper"
             >
               <X size={20} />
             </button>
@@ -92,7 +92,7 @@ export function Lightbox({ pack, onClose }: LightboxProps) {
                 href={pack.etsy}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-accent-gradient px-5 py-2.5 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lavender px-5 py-2.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
               >
                 Get Pack · {pack.price} <ExternalLink size={15} />
               </a>

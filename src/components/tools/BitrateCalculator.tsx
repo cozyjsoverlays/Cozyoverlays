@@ -62,7 +62,7 @@ export function BitrateCalculator() {
       onClick={onClick}
       className={clsx(
         "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
-        active ? "border-transparent bg-accent-gradient text-base" : "border-subtle bg-white/5 text-body hover:border-lavender/40",
+        active ? "border-transparent bg-lavender text-paper" : "border-subtle bg-surface-2 text-body hover:border-lavender/40",
       )}
     >
       {children}
@@ -137,7 +137,7 @@ export function BitrateCalculator() {
           <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-4 py-2 text-sm font-bold text-heading hover:border-lavender/40"
+            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-2 text-sm font-bold text-heading hover:border-lavender/40"
           >
             {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copied!" : "Copy OBS settings"}
           </button>

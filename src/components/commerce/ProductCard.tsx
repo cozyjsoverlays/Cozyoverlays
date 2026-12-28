@@ -59,7 +59,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
-      className="glass group relative flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover"
+      className="ink-card ink-card-hover group relative flex flex-col overflow-hidden"
     >
       {/* The whole card is one link to the pack page. Interactive controls
           below sit above it with a higher z-index so they still work. */}
@@ -71,7 +71,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
         <span className="sr-only">View {product.name}</span>
       </Link>
 
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
+      <div className="relative aspect-[4/3] w-full overflow-hidden border-b-3 border-ink bg-surface-2">
         {photos.map((src, i) => (
           <Image
             key={src}
@@ -104,17 +104,17 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
 
         <span className="absolute left-3 top-3 z-20 flex flex-wrap gap-1.5">
           {product.bestseller && (
-            <span className="rounded-full bg-accent-gradient px-2.5 py-1 text-[11px] font-bold text-base shadow-glow">
+            <span className="rounded-full border-2 border-ink bg-lavender px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-surface">
               ★ Bestseller
             </span>
           )}
           {product.isNew && (
-            <span className="rounded-full bg-pink px-2.5 py-1 text-[11px] font-bold text-base">
+            <span className="rounded-full border-2 border-ink bg-pink px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-ink">
               ✦ New
             </span>
           )}
           {saleOff !== null && (
-            <span className="rounded-full bg-warm px-2.5 py-1 text-[11px] font-bold text-base">
+            <span className="rounded-full border-2 border-ink bg-burgundy px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-surface">
               -{saleOff}%
             </span>
           )}
@@ -129,7 +129,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
             onOpenMedia(product);
           }}
           aria-label={`Open larger preview of ${product.name}`}
-          className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-base/70 px-2.5 py-1 text-[11px] font-bold text-heading opacity-0 backdrop-blur transition-opacity group-hover:opacity-100"
+          className="absolute bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-full border-2 border-ink bg-surface px-2.5 py-1 text-[11px] font-extrabold text-ink opacity-0 transition-opacity group-hover:opacity-100"
         >
           {product.video ? <Play size={12} /> : <Maximize2 size={12} />}
           {product.video ? "Preview" : "Expand"}
@@ -137,45 +137,44 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
 
         {/* Photo counter, so people know there's more to see */}
         {canFlip && (
-          <span className="absolute bottom-3 left-3 z-20 rounded-full bg-base/70 px-2.5 py-1 text-[11px] font-bold text-heading backdrop-blur">
+          <span className="absolute bottom-3 left-3 z-20 rounded-full border-2 border-ink bg-surface px-2.5 py-1 text-[11px] font-extrabold text-ink">
             {hover ? `${frame + 1}/${photos.length}` : `${photos.length} photos`}
           </span>
         )}
 
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base/70 via-transparent to-transparent"
-        />
       </div>
 
       <span className="absolute right-3 top-3 z-20">
         <WishlistButton slug={product.slug} name={product.name} />
       </span>
 
+      {/* Listing block, read top to bottom the way a marketplace row is:
+          what it is, then what it costs, then what you get, then the buttons.
+          The price is the loudest thing here on purpose. */}
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-base font-bold leading-snug text-heading transition-colors group-hover:text-lavender">
-            {product.name}
-          </h3>
-          <span className="flex shrink-0 flex-col items-end">
-            <span className="rounded-full border border-subtle bg-white/5 px-2.5 py-1 text-sm font-bold text-lavender">
-              {formatCents(product.priceCents, product.currency)}
-            </span>
-            {product.compareAtCents && (
-              <span className="mt-1 pr-1 text-xs text-muted line-through">
-                {formatCents(product.compareAtCents, product.currency)}
-              </span>
-            )}
+        <h3 className="line-clamp-2 min-h-[2.6em] text-sm font-bold leading-snug text-ink transition-colors group-hover:text-lavender">
+          {product.name}
+        </h3>
+
+        <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+          <span className="font-display text-2xl font-black leading-none text-burgundy">
+            {formatCents(product.priceCents, product.currency)}
           </span>
+          {product.compareAtCents && (
+            <span className="text-sm font-semibold text-muted line-through">
+              {formatCents(product.compareAtCents, product.currency)}
+            </span>
+          )}
+          <span className="label ml-auto text-muted">Instant download</span>
         </div>
 
-        <p className="mt-2 line-clamp-3 text-sm text-body">{product.description}</p>
+        <p className="mt-3 line-clamp-2 text-sm text-body">{product.description}</p>
 
-        <ul className="mt-4 flex flex-wrap gap-1.5">
+        <ul className="mt-3.5 flex flex-wrap gap-1.5">
           {product.features.map((f) => (
             <li
               key={f}
-              className="rounded-full border border-subtle bg-surface-2/60 px-2.5 py-1 text-[11px] font-medium text-muted"
+              className="rounded-full border-2 border-ink/70 bg-surface-2 px-2.5 py-0.5 text-[11px] font-bold text-ink"
             >
               {f}
             </li>

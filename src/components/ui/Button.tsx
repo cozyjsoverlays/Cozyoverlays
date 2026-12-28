@@ -13,15 +13,16 @@ interface ButtonProps {
 }
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-bold transition-all duration-300 focus-visible:outline-none";
+  "group relative inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink px-6 py-3 text-sm font-extrabold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent-gradient bg-[length:200%_auto] text-base shadow-glow hover:bg-[position:100%_50%] hover:shadow-glow-pink hover:-translate-y-0.5",
+    "bg-lavender text-surface shadow-ink hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-ink-lg",
   secondary:
-    "glass text-heading hover:border-lavender/40 hover:-translate-y-0.5 hover:shadow-glow",
-  ghost:
-    "text-body hover:text-heading hover:bg-white/5",
+    "bg-surface text-ink shadow-ink hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-ink-lg",
+  // Ghost is the only variant with no keyline - it sits inside other outlined
+  // elements, where a second black edge would read as a double border.
+  ghost: "border-transparent text-body hover:text-ink hover:bg-pink/25",
 };
 
 export function Button({
@@ -37,11 +38,6 @@ export function Button({
       <span className="relative z-10 inline-flex items-center gap-2">
         {children}
       </span>
-      {/* Shimmer sweep on hover */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/25 to-transparent group-hover:animate-shimmer"
-      />
     </>
   );
 

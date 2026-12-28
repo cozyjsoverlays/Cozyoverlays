@@ -89,7 +89,7 @@ export default function CollectionsIndexPage() {
                 <li key={c.slug}>
                   <Link
                     href={`/collections/${c.slug}`}
-                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-subtle bg-white/5 transition-colors hover:border-lavender/40"
+                    className="group flex h-full flex-col overflow-hidden rounded-2xl border border-subtle bg-surface-2 transition-colors hover:border-lavender/40"
                   >
                     {c.cover && (
                       <div className="relative aspect-[16/9] overflow-hidden">

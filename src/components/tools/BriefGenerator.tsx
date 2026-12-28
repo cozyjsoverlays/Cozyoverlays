@@ -142,8 +142,8 @@ export function BriefGenerator() {
       className={clsx(
         "rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors",
         sel[group].includes(val)
-          ? "border-transparent bg-accent-gradient text-base"
-          : "border-subtle bg-white/5 text-body hover:border-lavender/40 hover:text-heading",
+          ? "border-transparent bg-lavender text-paper"
+          : "border-subtle bg-surface-2 text-body hover:border-lavender/40 hover:text-heading",
       )}
     >
       {label}
@@ -248,7 +248,7 @@ export function BriefGenerator() {
       <button
         type="button"
         onClick={generate}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3.5 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-lavender px-6 py-3.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
       >
         <Sparkles size={16} /> Generate my overlay brief
       </button>
@@ -261,7 +261,7 @@ export function BriefGenerator() {
               <button
                 type="button"
                 onClick={copy}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-white/5 px-3 py-1.5 text-xs font-bold text-heading hover:border-lavender/40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface-2 px-3 py-1.5 text-xs font-bold text-heading hover:border-lavender/40"
               >
                 {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? "Copied" : "Copy"}
               </button>
@@ -272,7 +272,7 @@ export function BriefGenerator() {
                   "Custom overlay brief",
                 )}&body=${encodeURIComponent(brief)}`}
                 onClick={copy}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-white/5 px-3 py-1.5 text-xs font-bold text-heading hover:border-lavender/40"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-subtle bg-surface-2 px-3 py-1.5 text-xs font-bold text-heading hover:border-lavender/40"
               >
                 <Mail size={13} /> Email it
               </a>

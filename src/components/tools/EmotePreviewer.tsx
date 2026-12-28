@@ -99,7 +99,7 @@ export function EmotePreviewer() {
                   type="button"
                   onClick={() => remove(item.id)}
                   aria-label={`Remove ${item.name}`}
-                  className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-pink text-base shadow"
+                  className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-pink text-paper shadow"
                 >
                   <X size={13} />
                 </button>
@@ -133,7 +133,7 @@ export function EmotePreviewer() {
               onClick={() => setMode(m)}
               className={clsx(
                 "rounded-full px-4 py-1.5 text-sm font-bold capitalize transition-colors",
-                mode === m ? "bg-accent-gradient text-base" : "text-body hover:text-heading",
+                mode === m ? "bg-lavender text-paper" : "text-body hover:text-heading",
               )}
             >
               {m === "emote" ? "Emote sizes" : "Badge sizes"}
@@ -169,7 +169,7 @@ export function EmotePreviewer() {
           <button
             type="button"
             onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
-            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-4 py-2 text-sm font-bold text-heading hover:border-lavender/40"
+            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-2 text-sm font-bold text-heading hover:border-lavender/40"
           >
             {theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}
             {theme === "dark" ? "Light" : "Dark"} backgrounds

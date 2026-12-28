@@ -3,18 +3,24 @@
 @tailwind utilities;
 
 :root {
-  /* Original CozyOverlays palette */
-  --base: #0d0814;
-  --surface: #130d26;
-  --surface-2: #1a1230;
-  --lavender: #b088ff;
-  --pink: #ff6bd6;
-  --cyan: #46e5ff;
-  --warm: #46e5ff;
-  --heading: #f0ecfa;
-  --body: #c4bbd9;
-  --muted: #8a82a0;
-  --border-subtle: rgba(176, 136, 255, 0.12);
+  /* Collage palette - see tailwind.config.ts for the semantic names */
+  --paper: #f7f2e4;
+  --surface: #fffdf6;
+  --surface-2: #efe7d3;
+  --ink: #15101c;
+  --lavender: #6b4e9e;
+  --pink: #f291c4;
+  --burgundy: #7b2342;
+  --blue: #8e9bd8;
+  --cyan: #8e9bd8;
+  --warm: #7b2342;
+  --heading: #15101c;
+  --body: #3b3243;
+  --muted: #6e6478;
+  --border-subtle: rgba(21, 16, 28, 0.38);
+
+  /* Grid-paper rule spacing */
+  --grid: 26px;
 }
 
 @layer base {
@@ -28,16 +34,15 @@
   }
 
   body {
-    background-color: var(--base);
+    background-color: var(--paper);
     color: var(--body);
-    font-feature-settings: "ss01";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: rgba(176, 136, 255, 0.3);
-    color: var(--heading);
+    background: var(--pink);
+    color: var(--ink);
   }
 
   h1,
@@ -45,79 +50,129 @@
   h3,
   h4 {
     color: var(--heading);
-    letter-spacing: -0.02em;
-  }
-
-  /* Display serif for the biggest cozy moments (hero, section titles) */
-  h1 {
-    font-family: var(--font-fraunces), serif;
     letter-spacing: -0.01em;
   }
 
-  /* Focus visibility for accessibility */
+  /* The fat didone carries every headline in this layout, not just the hero. */
+  h1,
+  h2 {
+    font-family: var(--font-bodoni), Georgia, serif;
+    font-weight: 900;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--lavender);
+    outline: 3px solid var(--lavender);
     outline-offset: 3px;
     border-radius: 4px;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 12px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--base);
+    background: var(--surface-2);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(176, 136, 255, 0.25);
+    background: var(--lavender);
     border-radius: 999px;
-    border: 2px solid var(--base);
+    border: 3px solid var(--surface-2);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(176, 136, 255, 0.45);
+    background: var(--burgundy);
   }
 }
 
 @layer components {
-  /* Glass-morphism card */
+  /*
+   * Grid paper. The whole look sits on it, so it is a background rather than
+   * an element - sections can opt out with .no-grid.
+   */
+  .grid-paper {
+    background-image:
+      linear-gradient(var(--grid-line, rgba(21, 16, 28, 0.07)) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line, rgba(21, 16, 28, 0.07)) 1px, transparent 1px);
+    background-size: var(--grid) var(--grid);
+  }
+
+  /*
+   * The one card treatment: cream paper, a hard black keyline and an offset
+   * shadow. Replaces the old glass panels, which had no edge to speak of on a
+   * light background.
+   */
+  .ink-card {
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 1.25rem;
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+
+  .ink-card-hover {
+    transition:
+      transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      box-shadow 0.18s ease;
+  }
+  .ink-card-hover:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0 0 var(--ink);
+  }
+
+  /* Legacy name: components still ask for .glass in a few places. */
   .glass {
-    background: linear-gradient(
-      180deg,
-      rgba(26, 18, 48, 0.7) 0%,
-      rgba(19, 13, 38, 0.55) 100%
-    );
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--border-subtle);
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 1.25rem;
+    box-shadow: 4px 4px 0 0 var(--ink);
   }
 
+  /*
+   * Headline fill. Flat ink by default - on cream, a gradient headline reads
+   * as washed out next to 3px black keylines.
+   */
   .gradient-text {
-    background: linear-gradient(120deg, #b088ff 0%, #ff6bd6 55%, #46e5ff 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
+    color: var(--lavender);
   }
 
-  /* Soft radial glow helper */
+  .display {
+    font-family: var(--font-bodoni), Georgia, serif;
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  /* The quirky italic that breaks up an all-caps display line. */
+  .display-italic {
+    font-family: var(--font-bodoni), Georgia, serif;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+
+  /* Small all-caps labels: nav, eyebrows, buttons, ticker text. */
+  .label {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+  }
+
+  /* No blur left in the design, so the old blob helper is a flat disc. */
   .glow-blob {
     border-radius: 9999px;
-    filter: blur(70px);
-    opacity: 0.55;
-    will-change: transform;
+    opacity: 0.5;
   }
 
   .section-pad {
-    padding-top: clamp(4rem, 9vw, 8rem);
-    padding-bottom: clamp(4rem, 9vw, 8rem);
+    padding-top: clamp(3.5rem, 7vw, 6.5rem);
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
   }
 }
 
 @layer utilities {
   .container-page {
     width: 100%;
-    max-width: 80rem;
+    max-width: 82rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -128,19 +183,54 @@
     }
   }
 
-  /* Full-page film grain overlay */
+  /* Checkerboard block, used behind pull-quotes and banners. */
+  .checker {
+    background-image:
+      linear-gradient(45deg, var(--blue) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--blue) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--blue) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--blue) 75%);
+    background-size: 64px 64px;
+    background-position:
+      0 0,
+      0 32px,
+      32px -32px,
+      -32px 0;
+    background-color: var(--pink);
+  }
+
+  /* Sticker tilts. Applied to photo cards in the collage. */
+  .tilt-l {
+    transform: rotate(-3deg);
+  }
+  .tilt-r {
+    transform: rotate(2.5deg);
+  }
+  .tilt-l-sm {
+    transform: rotate(-1.5deg);
+  }
+  .tilt-r-sm {
+    transform: rotate(1.5deg);
+  }
+
+  /* Paper grain, much lighter than the old dark-theme film grain. */
   .grain::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.045;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Pauses the ticker strips on hover so the text can be read. */
+  .marquee-track:hover > * {
+    animation-play-state: paused;
   }
 }
 
-/* Respect reduced motion everywhere */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

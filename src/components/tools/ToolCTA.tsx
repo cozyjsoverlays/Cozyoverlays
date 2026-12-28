@@ -25,14 +25,14 @@ export function ToolCTA({ heading, text, href, label }: ToolCTAProps) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
         >
           {label} <ExternalLink size={15} />
         </a>
       ) : (
         <Link
           href={href}
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
         >
           {label} <ArrowRight size={15} />
         </Link>

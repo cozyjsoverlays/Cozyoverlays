@@ -15,11 +15,11 @@ export function CartButton() {
       type="button"
       onClick={openCart}
       aria-label={`Open cart${showCount ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-subtle text-body transition-all hover:border-lavender/40 hover:text-heading hover:shadow-glow"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-subtle text-body transition-all hover:border-lavender/40 hover:text-heading hover:shadow-ink-sm"
     >
       <ShoppingBag size={18} />
       {showCount && (
-        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-gradient px-1 text-[11px] font-bold text-base">
+        <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-lavender px-1 text-[11px] font-bold text-paper">
           {count}
         </span>
       )}

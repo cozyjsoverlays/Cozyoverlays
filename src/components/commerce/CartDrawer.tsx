@@ -41,7 +41,7 @@ export function CartDrawer() {
           aria-label="Shopping cart"
         >
           <div
-            className="absolute inset-0 bg-base/80 backdrop-blur-sm"
+            className="absolute inset-0 bg-paper/80"
             onClick={closeCart}
           />
 
@@ -60,7 +60,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-body hover:bg-white/5 hover:text-heading"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-body hover:bg-surface-2 hover:text-heading"
               >
                 <X size={20} />
               </button>
@@ -109,7 +109,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => remove(item.slug)}
                         aria-label={`Remove ${item.name}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-white/5 hover:text-pink"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-pink"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -130,7 +130,7 @@ export function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-gradient bg-[length:200%_auto] px-6 py-3 text-sm font-bold text-base shadow-glow transition-all hover:bg-[position:100%_50%]"
+                  className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-all"
                 >
                   Checkout <ArrowRight size={16} />
                 </Link>

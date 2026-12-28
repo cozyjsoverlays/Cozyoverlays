@@ -130,8 +130,8 @@ export function EmoteResizer() {
                 className={clsx(
                   "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
                   mode === m.key
-                    ? "border-transparent bg-accent-gradient text-base"
-                    : "border-subtle bg-white/5 text-body hover:border-lavender/40",
+                    ? "border-transparent bg-lavender text-paper"
+                    : "border-subtle bg-surface-2 text-body hover:border-lavender/40",
                 )}
               >
                 {m.label}
@@ -184,7 +184,7 @@ export function EmoteResizer() {
               type="button"
               onClick={downloadZip}
               disabled={busy || outputs.length === 0}
-              className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm disabled:opacity-50"
             >
               <Package size={16} /> Download all as .zip
             </button>

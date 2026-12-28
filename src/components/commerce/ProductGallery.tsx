@@ -45,7 +45,7 @@ export function ProductGallery({ product }: { product: ProductDTO }) {
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-base/70 px-3 py-1.5 text-xs font-bold text-heading backdrop-blur">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-paper/70 px-3 py-1.5 text-xs font-bold text-heading">
           {product.video && active === 0 ? <Play size={13} /> : <Maximize2 size={13} />}
           {product.video && active === 0 ? "Play preview" : "Expand"}
         </span>

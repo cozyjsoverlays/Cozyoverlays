@@ -42,7 +42,7 @@ export function ProductLightbox({ product, onClose }: ProductLightboxProps) {
           aria-label={`${product.name} preview`}
           onClick={onClose}
         >
-          <div className="absolute inset-0 bg-base/85 backdrop-blur-md" />
+          <div className="absolute inset-0 bg-paper/85" />
 
           <motion.div
             className="relative z-10 w-full max-w-3xl overflow-hidden rounded-2xl border border-subtle bg-surface shadow-card"
@@ -56,7 +56,7 @@ export function ProductLightbox({ product, onClose }: ProductLightboxProps) {
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-base/60 text-heading backdrop-blur transition-colors hover:bg-base"
+              className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper/60 text-heading transition-colors hover:bg-paper"
             >
               <X size={20} />
             </button>

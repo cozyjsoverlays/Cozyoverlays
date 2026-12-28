@@ -118,7 +118,7 @@ export default function CollectionPage({ params }: PageProps) {
               <li key={c.slug}>
                 <Link
                   href={`/collections/${c.slug}`}
-                  className="rounded-full border border-subtle bg-white/5 px-4 py-2 text-sm font-medium text-body transition-colors hover:border-lavender/40 hover:text-heading"
+                  className="rounded-full border border-subtle bg-surface-2 px-4 py-2 text-sm font-medium text-body transition-colors hover:border-lavender/40 hover:text-heading"
                 >
                   {c.name}
                 </Link>

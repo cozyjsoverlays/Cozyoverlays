@@ -111,7 +111,7 @@ export function PaletteGenerator() {
             onClick={() => setVibe(v.key)}
             className={clsx(
               "rounded-full border px-4 py-2 text-sm font-bold transition-colors",
-              vibe === v.key ? "border-transparent bg-accent-gradient text-base" : "border-subtle bg-white/5 text-body hover:border-lavender/40",
+              vibe === v.key ? "border-transparent bg-lavender text-paper" : "border-subtle bg-surface-2 text-body hover:border-lavender/40",
             )}
           >
             {v.label}
@@ -149,21 +149,21 @@ export function PaletteGenerator() {
         <button
           type="button"
           onClick={reshuffle}
-          className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow"
+          className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm"
         >
           <Shuffle size={16} /> Reshuffle
         </button>
         <button
           type="button"
           onClick={exportPng}
-          className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-5 py-3 text-sm font-bold text-heading hover:border-lavender/40"
+          className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-5 py-3 text-sm font-bold text-heading hover:border-lavender/40"
         >
           <ImageDown size={16} /> Export PNG
         </button>
         <button
           type="button"
           onClick={copyCss}
-          className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-5 py-3 text-sm font-bold text-heading hover:border-lavender/40"
+          className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-5 py-3 text-sm font-bold text-heading hover:border-lavender/40"
         >
           {copiedCss ? <Check size={16} /> : <Code2 size={16} />} {copiedCss ? "Copied!" : "Copy CSS"}
         </button>

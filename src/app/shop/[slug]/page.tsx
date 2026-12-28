@@ -154,17 +154,17 @@ export default async function ProductDetailPage({
               <div>
                 <span className="flex flex-wrap items-center gap-2">
                   {product.bestseller && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent-gradient px-3 py-1 text-xs font-bold text-base shadow-glow">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-lavender px-3 py-1 text-xs font-bold text-paper shadow-ink-sm">
                       ★ Bestseller
                     </span>
                   )}
                   {product.isNew && (
-                    <span className="rounded-full bg-pink px-3 py-1 text-xs font-bold text-base">
+                    <span className="rounded-full bg-pink px-3 py-1 text-xs font-bold text-paper">
                       ✦ New
                     </span>
                   )}
                   {saleOff !== null && (
-                    <span className="rounded-full bg-warm px-3 py-1 text-xs font-bold text-base">
+                    <span className="rounded-full bg-warm px-3 py-1 text-xs font-bold text-paper">
                       -{saleOff}% right now
                     </span>
                   )}
@@ -378,7 +378,7 @@ export default async function ProductDetailPage({
                 <li key={c.slug}>
                   <Link
                     href={`/collections/${c.slug}`}
-                    className="rounded-full border border-subtle bg-white/5 px-4 py-2 text-sm font-medium text-body transition-colors hover:border-lavender/40 hover:text-heading"
+                    className="rounded-full border border-subtle bg-surface-2 px-4 py-2 text-sm font-medium text-body transition-colors hover:border-lavender/40 hover:text-heading"
                   >
                     {c.name}
                   </Link>

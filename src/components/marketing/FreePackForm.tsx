@@ -68,7 +68,7 @@ export function FreePackForm() {
           type="button"
           onClick={submit}
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent-gradient px-7 py-3.5 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-lavender px-7 py-3.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           {status === "submitting" ? (
             <Loader2 size={16} className="animate-spin" />

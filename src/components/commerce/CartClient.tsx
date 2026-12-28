@@ -26,14 +26,14 @@ export function CartClient() {
   if (items.length === 0) {
     return (
       <div className="py-16 text-center">
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/5 text-muted">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface-2 text-muted">
           <ShoppingBag size={28} />
         </span>
         <h2 className="mt-5 text-xl font-extrabold text-heading">Your cart is empty</h2>
         <p className="mt-2 text-body">Find a cozy world for your channel.</p>
         <Link
           href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold shadow-glow"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold shadow-ink-sm"
         >
           Browse all packs <ArrowRight size={16} />
         </Link>
@@ -79,7 +79,7 @@ export function CartClient() {
               type="button"
               onClick={() => remove(i.slug)}
               aria-label={`Remove ${i.name} from cart`}
-              className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-white/5 hover:text-pink"
+              className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-pink"
             >
               <Trash2 size={16} />
             </button>
@@ -116,7 +116,7 @@ export function CartClient() {
         </div>
         <Link
           href="/checkout"
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold shadow-glow"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold shadow-ink-sm"
         >
           Checkout <ArrowRight size={16} />
         </Link>

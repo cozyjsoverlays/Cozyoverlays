@@ -77,18 +77,18 @@ export function PackCard({ pack, onOpen }: PackCardProps) {
 
         {/* Badges */}
         {pack.bestseller && (
-          <span className="absolute left-3 top-3 z-10 rounded-full bg-accent-gradient px-2.5 py-1 text-[11px] font-bold text-base shadow-glow">
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-lavender px-2.5 py-1 text-[11px] font-bold text-paper shadow-ink-sm">
             ★ Bestseller
           </span>
         )}
-        <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-base/70 px-2.5 py-1 text-[11px] font-bold text-heading opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
+        <span className="absolute right-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-paper/70 px-2.5 py-1 text-[11px] font-bold text-heading opacity-0 transition-opacity group-hover:opacity-100">
           {pack.video ? <Play size={12} /> : <Maximize2 size={12} />}
           {pack.video ? "Preview" : "View"}
         </span>
 
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-base/70 via-transparent to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-paper/70 via-transparent to-transparent"
         />
       </button>
 
@@ -98,7 +98,7 @@ export function PackCard({ pack, onOpen }: PackCardProps) {
           <h3 className="text-base font-bold leading-snug text-heading">
             {pack.name}
           </h3>
-          <span className="shrink-0 rounded-full border border-subtle bg-white/5 px-2.5 py-1 text-sm font-bold text-lavender">
+          <span className="shrink-0 rounded-full border border-subtle bg-surface-2 px-2.5 py-1 text-sm font-bold text-lavender">
             {pack.price}
           </span>
         </div>
@@ -120,7 +120,7 @@ export function PackCard({ pack, onOpen }: PackCardProps) {
           href={pack.etsy}
           target="_blank"
           rel="noopener noreferrer"
-          className="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-lavender/30 bg-lavender/10 px-5 py-2.5 text-sm font-bold text-heading transition-all hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-glow"
+          className="group/btn mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-lavender/30 bg-lavender/10 px-5 py-2.5 text-sm font-bold text-heading transition-all hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-ink-sm"
         >
           Get Pack
           <ExternalLink

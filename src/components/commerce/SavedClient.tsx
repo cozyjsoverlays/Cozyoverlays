@@ -66,7 +66,7 @@ export function SavedClient() {
         </p>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow"
+          className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm"
         >
           Browse the shop <ArrowRight size={16} />
         </Link>
@@ -90,7 +90,7 @@ export function SavedClient() {
           <button
             type="button"
             onClick={shareWishlist}
-            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-5 py-2.5 text-sm font-bold text-heading hover:border-lavender/50"
+            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-5 py-2.5 text-sm font-bold text-heading hover:border-lavender/50"
           >
             {copied ? <Check size={15} className="text-warm" /> : <Share2 size={15} />}
             {copied ? "Link copied!" : "Share my wishlist"}

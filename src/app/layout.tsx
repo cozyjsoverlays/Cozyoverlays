@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Fraunces } from "next/font/google";
+import { Archivo, Bodoni_Moda } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { SITE, LINKS, CONTACT_EMAIL } from "@/data/site";
@@ -41,17 +41,21 @@ const websiteLd = {
   },
 };
 
-const nunito = Nunito({
+// Grotesque for every piece of UI text: nav, labels, buttons, body copy.
+const archivo = Archivo({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-nunito",
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+// High-contrast didone for headlines. The collage look leans on both the
+// heavy weight and the italic, so both styles are loaded.
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-fraunces",
+  weight: ["700", "800", "900"],
+  style: ["normal", "italic"],
+  variable: "--font-bodoni",
   display: "swap",
 });
 
@@ -100,8 +104,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${nunito.variable} ${fraunces.variable}`}>
-      <body className="grain min-h-screen bg-base font-sans antialiased">
+    <html lang="en" className={`${archivo.variable} ${bodoni.variable}`}>
+      <body className="grain grid-paper min-h-screen bg-paper font-sans antialiased">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />
         {children}

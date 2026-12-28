@@ -14,11 +14,11 @@ export function WishlistNavButton() {
     <Link
       href="/saved"
       aria-label={`Saved packs${hydrated && count ? ` (${count})` : ""}`}
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-heading transition-colors hover:bg-white/5 hover:text-pink"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-heading transition-colors hover:bg-surface-2 hover:text-pink"
     >
       <Heart size={19} />
       {hydrated && count > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-pink px-1 text-[10px] font-bold leading-[18px] text-base">
+        <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-pink px-1 text-[10px] font-bold leading-[18px] text-paper">
           {count > 99 ? "99+" : count}
         </span>
       )}

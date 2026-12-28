@@ -136,7 +136,7 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
                 "rounded-full border px-3 py-1.5 text-xs font-bold transition-colors",
                 s.max === v
                   ? "border-lavender/60 bg-lavender/15 text-heading"
-                  : "border-subtle bg-white/5 text-body hover:border-lavender/40",
+                  : "border-subtle bg-surface-2 text-body hover:border-lavender/40",
               )}
             >
               Under ${v}
@@ -150,7 +150,7 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
               "rounded-full border px-3 py-1.5 text-xs font-bold transition-colors",
               s.sale
                 ? "border-pink/60 bg-pink/15 text-heading"
-                : "border-subtle bg-white/5 text-body hover:border-pink/40",
+                : "border-subtle bg-surface-2 text-body hover:border-pink/40",
             )}
           >
             On sale
@@ -209,7 +209,7 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
           <button
             type="button"
             onClick={() => setPanelOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-subtle bg-white/5 px-4 py-2.5 text-sm font-bold text-heading hover:border-lavender/40 lg:hidden"
+            className="inline-flex items-center gap-2 rounded-xl border border-subtle bg-surface-2 px-4 py-2.5 text-sm font-bold text-heading hover:border-lavender/40 lg:hidden"
           >
             <SlidersHorizontal size={15} /> Filters
             {activeCount > 0 && (
@@ -269,7 +269,7 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
                 <button
                   type="button"
                   onClick={() => setShown((n) => n + PAGE)}
-                  className="rounded-xl border border-subtle bg-white/5 px-6 py-3 text-sm font-bold text-heading transition-colors hover:border-lavender/40"
+                  className="rounded-xl border border-subtle bg-surface-2 px-6 py-3 text-sm font-bold text-heading transition-colors hover:border-lavender/40"
                 >
                   Show more ({results.length - shown} left)
                 </button>
@@ -354,7 +354,7 @@ function FacetGroup({
                 type="checkbox"
                 checked={selected.includes(o.id)}
                 onChange={() => onToggle(o.id)}
-                className="h-4 w-4 shrink-0 rounded border-subtle bg-white/5 accent-lavender"
+                className="h-4 w-4 shrink-0 rounded border-subtle bg-surface-2 accent-lavender"
               />
               <span className="flex-1">{o.label}</span>
               <span className="text-xs text-muted">{o.count}</span>

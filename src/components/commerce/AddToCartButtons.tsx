@@ -49,7 +49,7 @@ export function AddToCartButtons({
           rel="noopener noreferrer"
           aria-label={`Buy ${item.name} on Etsy`}
           className={clsx(
-            "group relative inline-flex w-full flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-gradient bg-[length:200%_auto] font-bold text-base shadow-glow transition-all hover:bg-[position:100%_50%] hover:-translate-y-0.5",
+            "group inline-flex w-full flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink bg-burgundy font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-ink",
             large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
           )}
         >
@@ -64,9 +64,7 @@ export function AddToCartButtons({
             className={clsx(
               "inline-flex flex-1 items-center justify-center gap-2 rounded-full border font-bold transition-all",
               large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-              added
-                ? "border-cyan/40 bg-cyan/10 text-cyan"
-                : "border-lavender/30 bg-lavender/10 text-heading hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-glow",
+              added ? "bg-blue text-ink" : "bg-surface text-ink hover:bg-pink",
             )}
           >
             {added ? (
@@ -91,11 +89,11 @@ export function AddToCartButtons({
         onClick={() => add(item)}
         aria-label={`Add ${item.name} to cart`}
         className={clsx(
-          "group inline-flex flex-1 items-center justify-center gap-2 rounded-full border font-bold transition-all",
+          "group inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink font-extrabold uppercase tracking-wider shadow-ink-sm transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-ink",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
           added
             ? "border-cyan/40 bg-cyan/10 text-cyan"
-            : "border-lavender/30 bg-lavender/10 text-heading hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-glow",
+            : "border-lavender/30 bg-lavender/10 text-heading hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-ink-sm",
         )}
       >
         {added ? (
@@ -114,7 +112,7 @@ export function AddToCartButtons({
         onClick={buyNow}
         aria-label={`Buy ${item.name} now`}
         className={clsx(
-          "relative inline-flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-full bg-accent-gradient bg-[length:200%_auto] font-bold text-base shadow-glow transition-all hover:bg-[position:100%_50%] hover:-translate-y-0.5",
+          "inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-ink",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
         )}
       >

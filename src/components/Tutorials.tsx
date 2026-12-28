@@ -31,10 +31,10 @@ export function Tutorials() {
                     aria-hidden
                     className="glow-blob absolute h-32 w-32 bg-pink opacity-30"
                   />
-                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-accent-gradient text-base shadow-glow transition-transform group-hover:scale-110">
-                    <Play size={26} className="ml-1 fill-base" />
+                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full bg-lavender text-paper shadow-ink-sm transition-transform group-hover:scale-110">
+                    <Play size={26} className="ml-1 fill-paper" />
                   </span>
-                  <span className="absolute left-3 top-3 rounded-full bg-base/70 px-2.5 py-1 text-[11px] font-bold text-heading backdrop-blur">
+                  <span className="absolute left-3 top-3 rounded-full bg-paper/70 px-2.5 py-1 text-[11px] font-bold text-heading">
                     {t.tag}
                   </span>
                 </div>
@@ -52,7 +52,7 @@ export function Tutorials() {
             href={LINKS.youtube}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-6 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/40 hover:shadow-glow"
+            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-6 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/40 hover:shadow-ink-sm"
           >
             <Youtube size={18} className="text-pink" />
             Watch All Tutorials on YouTube

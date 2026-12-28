@@ -52,7 +52,7 @@ export function DropZone({
         "flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed p-10 text-center transition-colors focus:outline-none focus:ring-2 focus:ring-lavender/40",
         over
           ? "border-lavender bg-lavender/10"
-          : "border-subtle bg-surface/40 hover:border-lavender/50 hover:bg-white/5",
+          : "border-subtle bg-surface/40 hover:border-lavender/50 hover:bg-surface-2",
       )}
     >
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-lavender/15 text-lavender">

@@ -128,7 +128,7 @@ export function SiteBuyButton({
         onClick={() => setOpen(true)}
         aria-label={`${label}: ${name}`}
         className={clsx(
-          "inline-flex w-full items-center justify-center gap-2 rounded-full border border-lavender/40 bg-lavender/10 font-bold text-heading transition-all hover:border-lavender/70 hover:bg-lavender/20 hover:shadow-glow",
+          "inline-flex w-full items-center justify-center gap-2 rounded-full border border-lavender/40 bg-lavender/10 font-bold text-heading transition-all hover:border-lavender/70 hover:bg-lavender/20 hover:shadow-ink-sm",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
         )}
       >
@@ -139,7 +139,7 @@ export function SiteBuyButton({
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[110] flex items-center justify-center bg-base/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[110] flex items-center justify-center bg-paper/85 p-4"
             role="dialog"
             aria-modal="true"
             aria-label={`Buy ${name}`}
@@ -153,7 +153,7 @@ export function SiteBuyButton({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
-                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-white/5 hover:text-heading"
+                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-heading"
               >
                 <X size={18} />
               </button>

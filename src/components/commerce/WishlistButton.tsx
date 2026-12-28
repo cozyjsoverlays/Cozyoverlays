@@ -31,8 +31,8 @@ export function WishlistButton({ slug, name, variant = "overlay" }: WishlistButt
       className={clsx(
         "inline-flex items-center justify-center rounded-full transition-all",
         variant === "overlay"
-          ? "h-9 w-9 bg-base/70 backdrop-blur hover:bg-base"
-          : "h-11 w-11 border border-subtle bg-white/5 hover:border-pink/50",
+          ? "h-9 w-9 bg-paper/70 hover:bg-paper"
+          : "h-11 w-11 border border-subtle bg-surface-2 hover:border-pink/50",
         saved ? "text-pink" : "text-heading hover:text-pink",
       )}
     >

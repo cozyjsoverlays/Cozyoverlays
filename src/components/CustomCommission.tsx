@@ -28,7 +28,7 @@ export function CustomCommission() {
 
             <div className="relative grid gap-10 lg:grid-cols-2 lg:items-center">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-3 py-1.5 text-xs font-bold text-lavender">
+                <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-3 py-1.5 text-xs font-bold text-lavender">
                   <Sparkles size={14} /> Custom Commission
                 </span>
                 <h2 className="mt-5 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight text-heading">
@@ -56,13 +56,13 @@ export function CustomCommission() {
                     href={LINKS.etsyCustom}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-accent-gradient px-6 py-3 text-sm font-bold text-base shadow-glow transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
                   >
                     Start a Commission <ExternalLink size={15} />
                   </a>
                   <a
                     href="/custom"
-                    className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-6 py-3 text-sm font-bold text-heading hover:border-lavender/40"
+                    className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-6 py-3 text-sm font-bold text-heading hover:border-lavender/40"
                   >
                     Build your brief
                   </a>

@@ -91,8 +91,8 @@ export function ProductGrid({
               className={clsx(
                 "rounded-full border px-4 py-2 text-sm font-medium transition-all",
                 filter === f.id
-                  ? "border-transparent bg-accent-gradient text-base shadow-glow"
-                  : "border-subtle bg-white/5 text-body hover:border-lavender/40 hover:text-heading",
+                  ? "border-transparent bg-lavender text-paper shadow-ink-sm"
+                  : "border-subtle bg-surface-2 text-body hover:border-lavender/40 hover:text-heading",
               )}
             >
               {f.label}
@@ -131,7 +131,7 @@ export function ProductGrid({
           <button
             type="button"
             onClick={() => setCount((c) => c + (pageSize ?? 12))}
-            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-white/5 px-7 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/50 hover:bg-white/10 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-7 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/50 hover:bg-surface-2 hover:-translate-y-0.5"
           >
             Load more packs
           </button>
