@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { ProductGrid } from "@/components/commerce/ProductGrid";
+import { MarketplaceBrowser } from "@/components/commerce/MarketplaceBrowser";
+import { buildMarketData } from "@/lib/marketplace";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Reveal } from "@/components/ui/Reveal";
 import Link from "next/link";
@@ -17,14 +18,18 @@ export const metadata: Metadata = {
 
 export default async function ShopPage() {
   const products = await getAllProducts();
+  // Facets are computed at build time so filtering stays instant in the browser.
+  const market = buildMarketData(products);
 
   // Collection pages were only reachable from each other, so neither shoppers
-  // nor crawlers could find them. Surface every non-empty one here.
+  // nor crawlers could find them. Link the biggest ones here and send the rest
+  // to /collections - all 36 chips pushed the marketplace itself below the fold.
   const packs = getCatalogPacks();
-  const collections = COLLECTIONS.map((c) => ({
+  const allCollections = COLLECTIONS.map((c) => ({
     ...c,
     count: packsInCollection(packs, c).length,
   })).filter((c) => c.count > 0);
+  const collections = [...allCollections].sort((a, b) => b.count - a.count).slice(0, 10);
 
   return (
     <>
@@ -59,7 +64,7 @@ export default async function ShopPage() {
                 href="/collections"
                 className="text-xs font-bold text-lavender transition-colors hover:text-pink"
               >
-                All {collections.length} collections
+                All {allCollections.length} collections
               </Link>
             </div>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -80,7 +85,7 @@ export default async function ShopPage() {
 
         <section className="section-pad pt-8">
           <div className="container-page">
-            <ProductGrid products={products} syncUrl />
+            <MarketplaceBrowser data={market} />
           </div>
         </section>
       </main>

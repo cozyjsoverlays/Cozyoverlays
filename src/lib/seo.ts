@@ -230,7 +230,9 @@ const NOUN_PATTERNS: Array<[RegExp, "badges" | "emotes" | "panels"]> = [
   [/\bemotes?\b/i, "emotes"],
 ];
 
-function packNoun(name: string): "badges" | "emotes" | "panels" | "overlay" {
+export type PackType = "badges" | "emotes" | "panels" | "overlay";
+
+export function packNoun(name: string): PackType {
   let best: "badges" | "emotes" | "panels" | "overlay" = "overlay";
   let bestAt = Infinity;
   for (const [re, noun] of NOUN_PATTERNS) {

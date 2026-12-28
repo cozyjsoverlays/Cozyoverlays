@@ -48,11 +48,18 @@ interface SiteBuyButtonProps {
   /** Display price like "$13.85". */
   price: string;
   large?: boolean;
+  /** Button text. Defaults to "Buy on Site"; the checkout page overrides it. */
+  label?: string;
 }
 
 type Stage = "idle" | "loading" | "ready" | "paid" | "error";
 
-export function SiteBuyButton({ name, price, large = false }: SiteBuyButtonProps) {
+export function SiteBuyButton({
+  name,
+  price,
+  large = false,
+  label = "Buy on Site",
+}: SiteBuyButtonProps) {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("idle");
   const boxRef = useRef<HTMLDivElement>(null);
@@ -119,13 +126,13 @@ export function SiteBuyButton({ name, price, large = false }: SiteBuyButtonProps
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Buy ${name} on this site`}
+        aria-label={`${label}: ${name}`}
         className={clsx(
           "inline-flex w-full items-center justify-center gap-2 rounded-full border border-lavender/40 bg-lavender/10 font-bold text-heading transition-all hover:border-lavender/70 hover:bg-lavender/20 hover:shadow-glow",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
         )}
       >
-        <CreditCard size={16} /> Buy on Site
+        <CreditCard size={16} /> {label}
       </button>
 
       {open &&
