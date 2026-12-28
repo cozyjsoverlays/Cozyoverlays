@@ -120,6 +120,10 @@ export const COLLECTIONS: Collection[] = [
       "Candlelight, spellbooks, black cats and drifting embers. Dark but warm, for cozy-gothic channels.",
     // "witch" needs word boundaries - without them it matches "twitch".
     pattern: "\\bwitch(y|es)?\\b|gothic|spooky",
+    // A pack can be catalogued witchy without saying so in its name or tags
+    // ("Animated Red Rose Rain Stream Overlay"), and would otherwise belong to
+    // no collection at all.
+    categories: ["witchy"],
   },
   {
     slug: "halloween-overlays",
