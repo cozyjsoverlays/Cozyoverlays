@@ -13,13 +13,13 @@ interface ButtonProps {
 }
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink px-6 py-3 text-sm font-extrabold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+  "group relative inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink px-6 py-3 text-sm font-extrabold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none press-3d";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-lavender text-surface shadow-ink hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-ink-lg",
+    "bg-lavender text-surface shadow-ink hover:-translate-y-[4px] hover:shadow-ink-lg",
   secondary:
-    "bg-surface text-ink shadow-ink hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-ink-lg",
+    "bg-surface text-ink shadow-ink hover:-translate-y-[4px] hover:shadow-ink-lg",
   // Ghost is the only variant with no keyline - it sits inside other outlined
   // elements, where a second black edge would read as a double border.
   ghost: "border-transparent text-body hover:text-ink hover:bg-pink/25",

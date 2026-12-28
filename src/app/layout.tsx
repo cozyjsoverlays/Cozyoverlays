@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Archivo, Bodoni_Moda } from "next/font/google";
+import { Archivo, Cinzel } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import { SITE, LINKS, CONTACT_EMAIL } from "@/data/site";
+import { REVIEW_SUMMARY } from "@/data/reviews";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -19,6 +20,15 @@ const organizationLd = {
     contactType: "customer support",
     email: CONTACT_EMAIL,
     availableLanguage: ["English"],
+  },
+  // The rating shown on the page and the rating in the markup have to be the
+  // same number, so both read from REVIEW_SUMMARY rather than a literal.
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: REVIEW_SUMMARY.average,
+    reviewCount: REVIEW_SUMMARY.count,
+    bestRating: "5",
+    worstRating: "1",
   },
   sameAs: [
     LINKS.etsy,
@@ -49,13 +59,13 @@ const archivo = Archivo({
   display: "swap",
 });
 
-// High-contrast didone for headlines. The collage look leans on both the
-// heavy weight and the italic, so both styles are loaded.
-const bodoni = Bodoni_Moda({
+// Cinzel: Roman inscriptional capitals. It carries the headlines, and its
+// flat-sided letterforms are what make the extruded 3D treatment read as a
+// solid edge rather than a smear.
+const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
-  style: ["normal", "italic"],
-  variable: "--font-bodoni",
+  weight: ["600", "700", "800", "900"],
+  variable: "--font-cinzel",
   display: "swap",
 });
 
@@ -66,7 +76,7 @@ export const metadata: Metadata = {
     template: "%s · CozyOverlays",
   },
   description:
-    "Cozy, animated stream overlay packs for Twitch, YouTube, Kick & TikTok by CozyJsStudio. Etsy Star Seller · 4.9★ from 140 reviews · 973+ sales · instant download.",
+    "Cozy, animated stream overlay packs for Twitch, YouTube, Kick & TikTok by CozyJsStudio. Etsy Star Seller · 4.9★ from 210 reviews · 1.6K+ sales · instant download.",
   keywords: [
     "stream overlays",
     "animated overlays",
@@ -83,7 +93,7 @@ export const metadata: Metadata = {
     url: SITE.url,
     title: "CozyOverlays - Stream Overlays That Feel Alive & Cozy",
     description:
-      "Animated overlay packs for Twitch, YouTube, Kick & TikTok. Etsy Star Seller · 4.9★ · 973+ sales.",
+      "Animated overlay packs for Twitch, YouTube, Kick & TikTok. Etsy Star Seller · 4.9★ · 1.6K+ sales.",
     siteName: SITE.name,
     images: [{ url: SITE.avatar, width: 180, height: 180, alt: "CozyJsStudio" }],
   },
@@ -91,7 +101,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "CozyOverlays - Stream Overlays That Feel Alive & Cozy",
     description:
-      "Animated overlay packs for Twitch, YouTube, Kick & TikTok. Etsy Star Seller · 4.9★ · 973+ sales.",
+      "Animated overlay packs for Twitch, YouTube, Kick & TikTok. Etsy Star Seller · 4.9★ · 1.6K+ sales.",
     creator: "@Cozyjsstudio",
     images: [SITE.avatar],
   },
@@ -104,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${bodoni.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${cinzel.variable}`}>
       <body className="grain grid-paper min-h-screen bg-paper font-sans antialiased">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />

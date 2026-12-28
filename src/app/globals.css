@@ -56,8 +56,9 @@
   /* The fat didone carries every headline in this layout, not just the hero. */
   h1,
   h2 {
-    font-family: var(--font-bodoni), Georgia, serif;
-    font-weight: 900;
+    font-family: var(--font-cinzel), Georgia, serif;
+    font-weight: 800;
+    letter-spacing: 0.01em;
   }
 
   :focus-visible {
@@ -99,29 +100,35 @@
    * shadow. Replaces the old glass panels, which had no edge to speak of on a
    * light background.
    */
-  .ink-card {
-    background: var(--surface);
+  /*
+   * The one raised surface. A top-to-bottom gradient gives the face its dome,
+   * the inset highlight catches the light, and the solid lip under the
+   * ambient shadow is what reads as thickness.
+   */
+  .ink-card,
+  .glass {
+    background: linear-gradient(180deg, #fffdf6 0%, #f2e9d8 100%);
     border: 3px solid var(--ink);
-    border-radius: 1.25rem;
-    box-shadow: 4px 4px 0 0 var(--ink);
+    border-radius: 1.5rem;
+    box-shadow:
+      0 6px 0 0 var(--ink),
+      0 16px 26px -10px rgba(21, 16, 28, 0.32),
+      inset 0 3px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -7px 0 rgba(21, 16, 28, 0.05);
   }
 
   .ink-card-hover {
     transition:
-      transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
-      box-shadow 0.18s ease;
+      transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      box-shadow 0.2s ease;
   }
   .ink-card-hover:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 7px 7px 0 0 var(--ink);
-  }
-
-  /* Legacy name: components still ask for .glass in a few places. */
-  .glass {
-    background: var(--surface);
-    border: 3px solid var(--ink);
-    border-radius: 1.25rem;
-    box-shadow: 4px 4px 0 0 var(--ink);
+    transform: translateY(-5px);
+    box-shadow:
+      0 11px 0 0 var(--ink),
+      0 28px 44px -12px rgba(21, 16, 28, 0.38),
+      inset 0 3px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -7px 0 rgba(21, 16, 28, 0.05);
   }
 
   /*
@@ -133,19 +140,61 @@
   }
 
   .display {
-    font-family: var(--font-bodoni), Georgia, serif;
+    font-family: var(--font-cinzel), Georgia, serif;
     font-weight: 900;
-    line-height: 0.92;
-    letter-spacing: -0.02em;
+    line-height: 1.02;
+    letter-spacing: 0.015em;
+    text-transform: uppercase;
   }
 
-  /* The quirky italic that breaks up an all-caps display line. */
-  .display-italic {
-    font-family: var(--font-bodoni), Georgia, serif;
-    font-weight: 700;
-    font-style: italic;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
+  /*
+   * Carved headline. Six stacked solid shadows build the extruded side of the
+   * letter, then one blurred shadow drops it onto the page. Cinzel's flat
+   * stems are what make the stack read as a solid edge instead of a smear.
+   */
+  .text-3d {
+    color: var(--surface);
+    /* Without the stroke the cream letter face vanishes into the cream page -
+       the outline is what holds the shape, exactly as the extrusion needs. */
+    -webkit-text-stroke: 2.5px var(--ink);
+    paint-order: stroke fill;
+    text-shadow:
+      1px 1px 0 var(--ink),
+      2px 2px 0 var(--ink),
+      3px 3px 0 var(--ink),
+      4px 4px 0 var(--ink),
+      5px 5px 0 var(--ink),
+      6px 6px 0 var(--ink),
+      8px 11px 16px rgba(21, 16, 28, 0.3);
+  }
+
+  /* Same carve, in the accent colour, for the word that should sing. */
+  .text-3d-accent {
+    color: var(--pink);
+    -webkit-text-stroke: 2.5px var(--burgundy);
+    paint-order: stroke fill;
+    text-shadow:
+      1px 1px 0 var(--burgundy),
+      2px 2px 0 var(--burgundy),
+      3px 3px 0 var(--burgundy),
+      4px 4px 0 var(--burgundy),
+      5px 5px 0 var(--burgundy),
+      6px 6px 0 var(--burgundy),
+      8px 11px 16px rgba(123, 35, 66, 0.32);
+  }
+
+  /* A button pressed down meets the page: the lip collapses as it travels. */
+  .press-3d {
+    transition:
+      transform 0.12s ease,
+      box-shadow 0.12s ease;
+  }
+  .press-3d:active {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 0 var(--ink),
+      0 2px 5px -2px rgba(21, 16, 28, 0.3),
+      inset 0 2px 0 rgba(255, 255, 255, 0.35);
   }
 
   /* Small all-caps labels: nav, eyebrows, buttons, ticker text. */

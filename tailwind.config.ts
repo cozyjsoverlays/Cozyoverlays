@@ -42,21 +42,25 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
-        display: ["var(--font-bodoni)", "Georgia", "serif"],
+        display: ["var(--font-cinzel)", "Georgia", "serif"],
       },
       borderWidth: {
         3: "3px",
       },
       boxShadow: {
-        // Hard offset shadows instead of glows - this style has no blur.
-        ink: "4px 4px 0 0 #15101C",
-        "ink-lg": "7px 7px 0 0 #15101C",
-        "ink-sm": "2px 2px 0 0 #15101C",
-        card: "4px 4px 0 0 #15101C",
-        "card-hover": "7px 7px 0 0 #15101C",
-        glow: "4px 4px 0 0 #15101C",
-        "glow-pink": "4px 4px 0 0 #7B2342",
-        "glow-cyan": "4px 4px 0 0 #6B4E9E",
+        // Every raised surface is the same recipe: a solid lip that gives the
+        // edge its thickness, a soft ambient shadow underneath, and an inner
+        // top highlight so the face looks domed rather than flat.
+        "ink-sm":
+          "0 3px 0 0 #15101C, 0 5px 10px -3px rgba(21,16,28,.30), inset 0 2px 0 rgba(255,255,255,.45)",
+        ink: "0 6px 0 0 #15101C, 0 14px 24px -8px rgba(21,16,28,.34), inset 0 3px 0 rgba(255,255,255,.5)",
+        "ink-lg":
+          "0 10px 0 0 #15101C, 0 26px 44px -12px rgba(21,16,28,.38), inset 0 3px 0 rgba(255,255,255,.55)",
+        card: "0 6px 0 0 #15101C, 0 14px 24px -8px rgba(21,16,28,.30)",
+        "card-hover": "0 11px 0 0 #15101C, 0 28px 46px -12px rgba(21,16,28,.38)",
+        glow: "0 6px 0 0 #15101C, 0 14px 24px -8px rgba(21,16,28,.34)",
+        "glow-pink": "0 6px 0 0 #7B2342, 0 14px 24px -8px rgba(123,35,66,.40)",
+        "glow-cyan": "0 6px 0 0 #6B4E9E, 0 14px 24px -8px rgba(107,78,158,.40)",
       },
       backgroundImage: {
         "accent-gradient":

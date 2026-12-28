@@ -74,16 +74,16 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_STATS = [
-  "973+ happy streamers",
+  "1.6K+ happy streamers",
   "⚡ Instant download",
-  "4.9★ from 140 reviews",
+  "4.9★ from 210 reviews",
   "🎮 OBS & Streamlabs ready",
-  "🌍 170+ unique packs",
+  "🌍 475+ unique packs",
 ] as const;
 
 export const TRUST_ITEMS = [
   "⭐ Etsy Star Seller",
-  "140 Reviews · 4.9 avg",
+  "210 Reviews · 4.9 avg",
   "⚡ Instant secure download",
   "OBS & Streamlabs",
   ".WEBM + .PNG included",
@@ -100,9 +100,9 @@ export const COMPATIBILITY = [
 ] as const;
 
 export const ABOUT_CHIPS = [
-  "170+ Unique Packs",
+  "475+ Unique Packs",
   "4.9★ Star Seller",
-  "973 Sales",
+  "1.6K Sales",
   "Instant Delivery",
   "Custom Commissions",
   "Worldwide",

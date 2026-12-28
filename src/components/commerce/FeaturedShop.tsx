@@ -21,7 +21,7 @@ export async function FeaturedShop() {
         />
 
         <div className="mt-10">
-          <ProductGrid products={products} showFilters pageSize={12} />
+          <ProductGrid products={products} showFilters={false} pageSize={24} />
         </div>
       </div>
     </section>

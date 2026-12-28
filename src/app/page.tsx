@@ -2,7 +2,6 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { TrustBar } from "@/components/TrustBar";
 import { FeaturedShop } from "@/components/commerce/FeaturedShop";
-import { BrowseByAnimal } from "@/components/BrowseByAnimal";
 import { Reviews } from "@/components/Reviews";
 import { HowItWorks } from "@/components/HowItWorks";
 import { Compatibility } from "@/components/Compatibility";
@@ -52,7 +51,6 @@ export default function HomePage() {
           tone="pink"
           reverse
         />
-        <BrowseByAnimal />
         <Reviews />
         <HowItWorks />
         <Compatibility />

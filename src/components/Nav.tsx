@@ -75,7 +75,7 @@ export function Nav() {
           <WishlistNavButton />
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all hover:-translate-x-[2px] hover:-translate-y-[2px] hover:shadow-ink"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink"
           >
             <Sparkles size={15} /> Shop Now
           </Link>
