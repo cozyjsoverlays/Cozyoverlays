@@ -6,9 +6,17 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { ProductGallery } from "@/components/commerce/ProductGallery";
-import { RelatedProducts } from "@/components/commerce/RelatedProducts";
+import {
+  KeepBrowsing,
+  type BrowseGroup,
+} from "@/components/commerce/KeepBrowsing";
 import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
-import { getProductBySlug, getAllProducts, getCatalogPacks } from "@/lib/products";
+import {
+  getProductBySlug,
+  getAllProducts,
+  getCatalogPacks,
+  type ProductDTO,
+} from "@/lib/products";
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
 import { formatCents } from "@/lib/money";
 import { COMPATIBILITY, BUY_ON_ETSY, SITE } from "@/data/site";
@@ -79,13 +87,6 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const all = await getAllProducts();
-  const related = all
-    .filter((p) => p.slug !== product.slug && p.category === product.category)
-    .slice(0, 3);
-  const relatedFallback =
-    related.length > 0
-      ? related
-      : all.filter((p) => p.slug !== product.slug).slice(0, 3);
 
   // Every collection this pack belongs to. These links are what makes the
   // collection pages findable: without them each theme page is an island with
@@ -94,6 +95,65 @@ export default async function ProductDetailPage({
   const inCollections = COLLECTIONS.filter((c) =>
     packsInCollection(packs, c).some((p) => p.slug === product.slug),
   );
+
+  // Other packs to carry the reader onward, in widening circles: the
+  // collection this pack sits in, then its theme, then the shop at large.
+  // Each pack appears once - `take` remembers what earlier groups used -
+  // and every one of these is a real link in the HTML, which is also what
+  // stops the deeper catalogue from being reachable by sitemap alone.
+  const used = new Set<string>([product.slug]);
+  const take = (candidates: ProductDTO[], n: number) => {
+    const out: ProductDTO[] = [];
+    for (const p of candidates) {
+      if (out.length >= n) break;
+      if (used.has(p.slug)) continue;
+      used.add(p.slug);
+      out.push(p);
+    }
+    return out;
+  };
+
+  const homeCollection = inCollections[0] ?? null;
+  const collectionSlugs = new Set(
+    homeCollection
+      ? packsInCollection(packs, homeCollection).map((p) => p.slug)
+      : [],
+  );
+
+  const browseGroups: BrowseGroup[] = [
+    {
+      id: "theme",
+      title: `More ${product.category} packs`,
+      products: take(
+        all.filter((p) => p.category === product.category),
+        6,
+      ),
+    },
+    homeCollection
+      ? {
+          id: "collection",
+          title: homeCollection.name,
+          href: `/collections/${homeCollection.slug}/`,
+          products: take(
+            all.filter((p) => collectionSlugs.has(p.slug)),
+            6,
+          ),
+        }
+      : null,
+    {
+      id: "shop",
+      title: "Fresh from the shop",
+      href: "/shop/",
+      products: take(
+        [...all].sort(
+          (a, b) =>
+            Number(b.isNew) - Number(a.isNew) ||
+            Number(b.bestseller) - Number(a.bestseller),
+        ),
+        6,
+      ),
+    },
+  ].filter((g): g is BrowseGroup => g !== null && g.products.length > 0);
 
   const canonical = `${SITE.url}/shop/${product.slug}`;
   const saleOff =
@@ -388,15 +448,10 @@ export default async function ProductDetailPage({
           </section>
         )}
 
-        {/* Related */}
+        {/* Keep browsing */}
         <section className="section-pad border-t border-subtle pt-16">
           <div className="container-page">
-            <h2 className="text-2xl font-extrabold text-heading">
-              You might also love
-            </h2>
-            <div className="mt-8">
-              <RelatedProducts products={relatedFallback} />
-            </div>
+            <KeepBrowsing groups={browseGroups} />
           </div>
         </section>
       </main>

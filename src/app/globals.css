@@ -471,6 +471,21 @@
     opacity: 0.3;
   }
 
+  /* Groups of packs sliding in as the reader reaches them. The armed state
+     is added by JavaScript after mount, never rendered - so with no script,
+     or for a crawler, every group is simply visible. */
+  .reveal-armed {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .reveal-armed.reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   /* One icon is shown at a time, chosen by the theme on <html>. Doing this
      in CSS means the right one is correct in the very first frame, before
      any JavaScript has run. */
