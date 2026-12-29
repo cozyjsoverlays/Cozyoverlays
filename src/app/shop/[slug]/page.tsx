@@ -381,8 +381,16 @@ export default async function ProductDetailPage({
                         /^[A-Z0-9][^a-z]*$|includes|package|what will you get/i.test(line);
                       if (isBullet) {
                         return (
-                          <p key={i} className="pl-1 text-sm text-body">
-                            {line}
+                          <p
+                            key={i}
+                            className="flex items-start gap-2 pl-1 text-sm text-body"
+                          >
+                            <Check
+                              size={16}
+                              className="mt-[3px] shrink-0 text-lavender"
+                              aria-hidden
+                            />
+                            <span>{line.replace(/^[✅✔•\-*]\s*/, "")}</span>
                           </p>
                         );
                       }

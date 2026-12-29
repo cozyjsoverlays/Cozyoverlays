@@ -111,7 +111,7 @@ export const HERO_STATS = [
   "⚡ Instant download",
   "4.9★ from 210 reviews",
   "🎮 OBS & Streamlabs ready",
-  "🌍 475+ unique packs",
+  "💜 475+ unique packs",
 ] as const;
 
 export const TRUST_ITEMS = [
