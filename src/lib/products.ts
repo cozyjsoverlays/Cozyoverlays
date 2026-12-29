@@ -1,5 +1,6 @@
 import { PACKS } from "@/data/packs";
 import rssPacks from "@/data/rss-packs.json";
+import packMedia from "@/data/pack-media.json";
 import type { Pack } from "@/lib/types";
 import { packTags } from "@/lib/seo";
 import { affiliateEtsyUrl } from "@/lib/etsy-url";
@@ -148,7 +149,33 @@ function standardDetails(p: Pack): string {
   ].join("\n");
 }
 
+/**
+ * Photos and video pulled from the Etsy listing by scripts/sync-media.mjs,
+ * keyed by listing id. It is an overlay because both catalogue sources are
+ * generated - packs.ts from the CSV, rss-packs.json from the feed - so media
+ * written into either would be lost on the next sync. The RSS feed in
+ * particular carries one thumbnail and no video, which is why its packs need
+ * this to show a listing properly.
+ */
+const MEDIA = packMedia as Record<
+  string,
+  { images?: string[]; video?: string | null }
+>;
+
+function mediaFor(etsy: string | undefined) {
+  const id = String(etsy ?? "").match(/\/listing\/(\d+)/)?.[1];
+  return id ? MEDIA[id] : undefined;
+}
+
 function packToDTO(p: Pack): ProductDTO {
+  const extra = mediaFor(p.etsy);
+  // The catalogue wins where it already has more: a hand-checked CSV row
+  // should not be thinned out by a listing that has since lost photos.
+  const images =
+    (p.images?.length ?? 0) >= (extra?.images?.length ?? 0)
+      ? (p.images ?? [])
+      : (extra?.images ?? []);
+
   return {
     id: p.slug,
     slug: p.slug,
@@ -162,8 +189,8 @@ function packToDTO(p: Pack): ProductDTO {
     compareAtCents: p.compareAt ? priceToCents(p.compareAt) : null,
     currency: "USD",
     image: p.image,
-    images: p.images?.length ? p.images : [p.image],
-    video: p.video ?? null,
+    images: images.length ? images : [p.image],
+    video: p.video ?? extra?.video ?? null,
     features: p.features,
     bestseller: p.bestseller ?? false,
     isNew: p.isNew ?? false,

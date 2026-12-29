@@ -18,7 +18,8 @@
     "db:reset": "prisma migrate reset",
     "import:packs": "npx tsx scripts/import-packs.ts",
     "upload:files": "npx tsx scripts/upload-files.ts",
-    "check:urls": "node scripts/check-urls.mjs"
+    "check:urls": "node scripts/check-urls.mjs",
+    "sync:media": "node scripts/sync-media.mjs"
   },
   "prisma": {
     "seed": "npx tsx prisma/seed.ts"

@@ -169,7 +169,11 @@ async function main() {
     const title = decode(rawTitle.replace(/<!\[CDATA\[|\]\]>/g, "").trim());
     if (!title) continue;
 
-    const image = (item.match(/https:\/\/i\.etsystatic\.com\/[^\s"'<>]+?\.jpg/) || [])[0] || "";
+    // The feed hands over a 570px thumbnail. Etsy serves every size from the
+    // same path, so the cover is stored full size - it fills a hero on the
+    // product page, where 570px was being stretched.
+    const image = ((item.match(/https:\/\/i\.etsystatic\.com\/[^\s"'<>]+?\.jpg/) || [])[0] || "")
+      .replace(/il_[0-9a-zA-Z]+x[0-9a-zA-Z]+(?=\.)/, "il_fullxfull");
     const priceMatch = item.match(/(\d+\.\d{2})\s*USD/i) || item.match(/\$(\d+\.\d{2})/);
     const price = priceMatch ? `$${parseFloat(priceMatch[1]).toFixed(2)}` : "$0.00";
 
