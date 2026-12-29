@@ -12,6 +12,19 @@
  * 130 packs that arrived that way were showing a single 570px cover. That is
  * what this fixes.
  *
+ * BEFORE REACHING FOR THIS: Etsy's own listings CSV export carries
+ * IMAGE1..IMAGE10, and scripts/csv-to-packs.ts already reads them. That is
+ * how 200 of the 272 packs got their photos. Re-exporting the CSV is the
+ * cleaner fix for the 72 packs still on a single photo - no fetching at all,
+ * straight from the shop's own export:
+ *
+ *   Etsy Shop Manager -> Settings -> Options -> Download Data
+ *   -> "Currently for sale listings" -> save over scripts/etsy-listings.csv
+ *   -> npx tsx scripts/csv-to-packs.ts
+ *
+ * The CSV has no video column, which is the one thing it cannot give you.
+ * That is what this script is for.
+ *
  * Two routes, best first:
  *   1. The Etsy Open API, when ETSY_API_KEY is set. Documented, stable, and
  *      the images come back as structured data.
