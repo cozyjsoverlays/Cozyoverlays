@@ -14,6 +14,7 @@
 
 /* ---- jelly: soft pink game console + stickers (current) ---------- */
 [data-theme="jelly"] {
+  color-scheme: light;
   --c-paper: 253 230 234; /* #FDE6EA  console shell         */
   --c-surface: 255 248 249; /* #FFF8F9  card face           */
   --c-surface-2: 248 207 216; /* #F8CFD8  recessed panel    */
@@ -74,6 +75,7 @@
 
 /* ---- collage: the previous cream-paper theme, kept intact -------- */
 [data-theme="collage"] {
+  color-scheme: light;
   --c-paper: 247 242 228;
   --c-surface: 255 253 246;
   --c-surface-2: 239 231 211;
@@ -129,6 +131,7 @@
 
 /* ---- aurora: the original dark theme, recovered from git ---------- */
 [data-theme="aurora"] {
+  color-scheme: dark;
   --c-paper: 13 8 20; /* #0D0814  the page                  */
   --c-surface: 19 13 38; /* #130D26  glass panel            */
   --c-surface-2: 26 18 48; /* #1A1230                       */
@@ -179,6 +182,60 @@
   --title-depth: 0;
 
   --grain-opacity: 0.05;
+}
+
+/* ---- aurora-light: the same design, lit from the other side ------ */
+[data-theme="aurora-light"] {
+  color-scheme: light;
+
+  --c-paper: 250 247 255; /* #FAF7FF                                   */
+  --c-surface: 255 255 255; /* #FFFFFF  glass                          */
+  --c-surface-2: 241 234 254; /* #F1EAFE                               */
+
+  --c-ink: 26 16 38; /* #1A1026   17.3:1 on paper                      */
+  --c-heading: 26 16 38;
+  --c-body: 74 63 92; /* #4A3F5C    9.2:1                              */
+  --c-muted: 103 92 125; /* #675C7D  5.8:1                             */
+
+  /* Darkened accents: same hues, readable weight. */
+  --c-lavender: 109 40 217; /* #6D28D9  6.7:1  links, accent words      */
+  --c-pink: 190 24 93; /* #BE185D       5.7:1                          */
+  --c-cyan: 14 116 144; /* #0E7490      5.1:1                          */
+  --c-blue: 14 116 144;
+  --c-burgundy: 190 24 93; /* prices                                   */
+  --c-warm: 190 24 93;
+  --c-plum: 109 40 217;
+
+  --c-primary: 109 40 217;
+  --c-on-primary: 255 255 255; /* 7.1:1 on the purple                  */
+  --c-on-accent: 255 255 255; /* 6.0:1 on the pink                     */
+
+  --c-line: 226 214 247;
+  --w-edge: 1px;
+  --border-subtle: rgb(109 40 217 / 0.16);
+
+  --ring: 0 0 0 0 rgb(0 0 0 / 0);
+  --shade: 76 29 149;
+
+  --sh-sm: 0 2px 10px -2px rgb(var(--shade) / 0.1);
+  --sh: 0 10px 30px -10px rgb(var(--shade) / 0.16);
+  --sh-lg: 0 24px 60px -16px rgb(var(--shade) / 0.2);
+  --sh-pink: 0 10px 30px -10px rgb(190 24 93 / 0.22);
+  --sh-cyan: 0 10px 30px -10px rgb(14 116 144 / 0.2);
+
+  --btn-lip: 0 0 0 0 rgb(0 0 0 / 0);
+  --btn-lip-down: 0 0 0 0 rgb(0 0 0 / 0);
+
+  --card-face: linear-gradient(180deg, rgb(255 255 255 / 0.92) 0%, rgb(250 247 255 / 0.78) 100%);
+  /* The gradient keeps the purple -> pink -> cyan run, pitched dark enough
+     to hold up as display type on a pale page (5.4, 4.3 and 3.5 to 1). */
+  --accent-gradient: linear-gradient(120deg, #7c3aed 0%, #db2777 55%, #0891b2 100%);
+
+  --title-fill: #1a1026;
+  --title-stroke: 26 16 38;
+  --title-depth: 0;
+
+  --grain-opacity: 0.025;
 }
 
 /* Solid aliases, for plain CSS that wants a colour and not a channel list. */
@@ -388,33 +445,60 @@
   }
 
   /* aurora: frosted glass over the dark page, the way it originally was. */
-  [data-theme="aurora"] .ink-card,
-  [data-theme="aurora"] .glass {
+  [data-theme^="aurora"] .ink-card,
+  [data-theme^="aurora"] .glass {
     border-radius: 1.25rem;
     border-color: var(--border-subtle);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
-  [data-theme="aurora"] .ink-card-hover:hover {
+  [data-theme^="aurora"] .ink-card-hover:hover {
     transform: translateY(-4px);
     border-color: rgb(176 136 255 / 0.3);
   }
 
   /* No page texture on the dark theme - the aurora wash is the background. */
-  [data-theme="aurora"] .grid-paper {
+  [data-theme^="aurora"] .grid-paper {
     background-image: none;
   }
 
   /* The original glow helper really was a blur, not a flat disc. */
-  [data-theme="aurora"] .glow-blob {
+  [data-theme^="aurora"] .glow-blob {
     filter: blur(70px);
     opacity: 0.55;
+  }
+  [data-theme="aurora-light"] .glow-blob {
+    opacity: 0.3;
+  }
+
+  /* One icon is shown at a time, chosen by the theme on <html>. Doing this
+     in CSS means the right one is correct in the very first frame, before
+     any JavaScript has run. */
+  .mode-toggle__sun,
+  .mode-toggle__moon {
+    display: none;
+  }
+  [data-theme="aurora"] .mode-toggle__sun,
+  [data-theme="aurora-light"] .mode-toggle__moon {
+    display: block;
+  }
+
+  /* Switching mode repaints the whole page, so the surfaces are eased
+     rather than snapped. Text colour is left alone - easing it reads as a
+     flicker - and the reduced-motion block below turns this off. */
+  [data-theme^="aurora"] body,
+  [data-theme^="aurora"] .ink-card,
+  [data-theme^="aurora"] .glass,
+  [data-theme^="aurora"] header {
+    transition:
+      background-color 0.22s ease,
+      border-color 0.22s ease;
   }
 
   /* Gradient lettering was this theme's signature; the flat accent colour
      the light themes use would throw that away. */
-  [data-theme="aurora"] .gradient-text,
-  [data-theme="aurora"] .text-3d-accent {
+  [data-theme^="aurora"] .gradient-text,
+  [data-theme^="aurora"] .text-3d-accent {
     background: var(--accent-gradient);
     background-size: 200% auto;
     -webkit-background-clip: text;
@@ -425,8 +509,8 @@
     text-shadow: none;
   }
   /* ...and the carved outline goes with it. */
-  [data-theme="aurora"] .text-3d,
-  [data-theme="aurora"] .title-pop {
+  [data-theme^="aurora"] .text-3d,
+  [data-theme^="aurora"] .title-pop {
     color: var(--heading);
     -webkit-text-stroke: 0;
     text-shadow: none;
@@ -434,7 +518,7 @@
 
   /* Stickers, charms, window chrome and the loading pill belong to the
      jelly theme. The CSS removes them so the other two render as they did. */
-  [data-theme="aurora"] .load-pill,
+  [data-theme^="aurora"] .load-pill,
   [data-theme="collage"] .load-pill {
     display: none;
   }
@@ -625,7 +709,7 @@
       var(--ring),
       0 2px 6px -3px rgb(var(--shade) / 0.3);
   }
-  [data-theme="aurora"] .press-3d:active {
+  [data-theme^="aurora"] .press-3d:active {
     transform: translateY(2px);
     box-shadow: var(--sh-sm);
   }

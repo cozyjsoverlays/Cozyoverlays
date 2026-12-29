@@ -8,6 +8,7 @@ import { CartButton } from "@/components/commerce/CartButton";
 import { WishlistNavButton } from "@/components/commerce/WishlistNavButton";
 import { EtsyIcon } from "@/components/icons";
 import { Charms } from "@/components/ui/Charms";
+import { ModeToggle } from "@/components/ui/ModeToggle";
 import { clsx } from "@/lib/clsx";
 
 export function Nav() {
@@ -53,7 +54,7 @@ export function Nav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-full px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-on-accent transition-colors hover:bg-pink"
+                className="rounded-full px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-ink transition-colors hover:bg-pink"
               >
                 {link.label}
               </Link>
@@ -72,6 +73,7 @@ export function Nav() {
             <EtsyIcon className="h-3.5 w-3.5" /> Also on Etsy
             <ArrowUpRight size={12} />
           </a>
+          <ModeToggle />
           {!BUY_ON_ETSY && <CartButton />}
           <WishlistNavButton />
           <Link
@@ -84,6 +86,7 @@ export function Nav() {
 
         {/* Mobile actions */}
         <div className="flex items-center gap-2 lg:hidden">
+          <ModeToggle />
           {!BUY_ON_ETSY && <CartButton />}
           <WishlistNavButton />
           <button
@@ -109,7 +112,7 @@ export function Nav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-sm font-extrabold uppercase tracking-wider text-on-accent hover:bg-pink"
+                className="rounded-xl px-3 py-3 text-sm font-extrabold uppercase tracking-wider text-ink hover:bg-pink"
               >
                 {link.label}
               </Link>

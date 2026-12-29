@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { Archivo, Cinzel } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
-import { SITE, LINKS, CONTACT_EMAIL, THEME } from "@/data/site";
+import {
+  SITE,
+  LINKS,
+  CONTACT_EMAIL,
+  THEME,
+  MODE_THEMES,
+  MODE_STORAGE_KEY,
+} from "@/data/site";
 import { REVIEW_SUMMARY } from "@/data/reviews";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -120,11 +127,33 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
+    // The boot script below rewrites data-theme before React hydrates, so
+    // React is told not to complain that the markup it finds has moved on.
     <html
       lang="en"
       data-theme={THEME}
       className={`${archivo.variable} ${displayFont.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        {/*
+          Runs before the first paint: without it the page would render in
+          the build-time theme and then jump to the visitor's own, which is
+          the white flash every dark-mode site is judged by. It is a few
+          lines inline on purpose - a module would arrive too late.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{
+var P=${JSON.stringify(MODE_THEMES)},d=document.documentElement;
+if(d.dataset.theme!==P.dark&&d.dataset.theme!==P.light)return;
+var m=localStorage.getItem(${JSON.stringify(MODE_STORAGE_KEY)});
+if(m!=='dark'&&m!=='light')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+d.dataset.theme=P[m];
+}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="grain grid-paper min-h-screen bg-paper font-sans antialiased">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />

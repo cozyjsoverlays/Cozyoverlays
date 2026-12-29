@@ -54,7 +54,7 @@ export function SavedClient() {
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center gap-5 py-20 text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-pink/15 text-on-accent">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-pink/15 text-ink">
           <Heart size={30} />
         </span>
         <h1 className="text-2xl font-extrabold text-heading">

@@ -14,7 +14,24 @@ import type { FaqEntry } from "@/lib/types";
  * changing this word really does restore a previous design, not a tinted
  * version of the current one.
  */
-export const THEME: "aurora" | "collage" | "jelly" = "aurora";
+export const THEME: "aurora" | "collage" | "jelly" | "aurora-light" = "aurora";
+
+/**
+ * The two themes the header's dark/light switch moves between.
+ *
+ * Mode and theme are deliberately not the same thing. A theme is a whole
+ * design; a mode is which way up it is lit. Only the aurora pair has both
+ * halves, so the switch hides itself under `collage` and `jelly`, which
+ * are light-only designs rather than light modes of something else.
+ *
+ * To make the cream collage look the light half instead, change one word
+ * here - nothing else needs to know.
+ */
+export const MODE_THEMES = { dark: "aurora", light: "aurora-light" } as const;
+export type Mode = keyof typeof MODE_THEMES;
+
+/** Where a visitor's choice is remembered. */
+export const MODE_STORAGE_KEY = "co-mode";
 
 export const SITE = {
   name: "CozyOverlays",

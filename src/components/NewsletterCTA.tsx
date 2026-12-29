@@ -22,7 +22,7 @@ export function NewsletterCTA() {
             href={LINKS.telegram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-5 py-3 text-sm font-bold text-on-accent transition-all hover:bg-cyan/20 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-5 py-3 text-sm font-bold text-ink transition-all hover:bg-cyan/20 sm:w-auto"
           >
             <Send size={16} /> Join Telegram
           </a>

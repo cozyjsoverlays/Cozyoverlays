@@ -141,7 +141,7 @@ export function EmoteResizer() {
 
           {/* Warnings */}
           {notSquare && (
-            <p className="inline-flex items-center gap-2 rounded-xl bg-pink/10 px-4 py-2.5 text-sm text-on-accent">
+            <p className="inline-flex items-center gap-2 rounded-xl bg-pink/10 px-4 py-2.5 text-sm text-ink">
               <AlertTriangle size={15} /> Your image isn&apos;t square ({srcDims!.w}×{srcDims!.h}). It&apos;s been centered with transparent padding - for best results, start from a square canvas.
             </p>
           )}

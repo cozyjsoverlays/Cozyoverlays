@@ -64,7 +64,7 @@ export function AddToCartButtons({
             className={clsx(
               "inline-flex flex-1 items-center justify-center gap-2 rounded-full border font-bold transition-all",
               large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-              added ? "bg-blue text-on-accent" : "bg-surface text-on-accent hover:bg-pink",
+              added ? "bg-blue text-on-accent" : "bg-surface text-ink hover:bg-pink",
             )}
           >
             {added ? (
@@ -92,7 +92,7 @@ export function AddToCartButtons({
           "group inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink font-extrabold uppercase tracking-wider shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
           added
-            ? "border-cyan/40 bg-cyan/10 text-on-accent"
+            ? "border-cyan/40 bg-cyan/10 text-ink"
             : "border-lavender/30 bg-lavender/10 text-heading hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-ink-sm",
         )}
       >

@@ -75,7 +75,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-3 border-ink bg-surface text-on-accent shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:bg-pink hover:shadow-ink"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border-3 border-ink bg-surface text-ink shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:bg-pink hover:shadow-ink"
                   >
                     {s.icon}
                   </a>

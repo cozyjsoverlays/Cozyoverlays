@@ -160,7 +160,7 @@ export function SiteBuyButton({
 
               {stage === "paid" ? (
                 <div className="py-4 text-center">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan/15 text-on-accent">
+                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan/15 text-ink">
                     <CheckCircle2 size={30} />
                   </span>
                   <h2 className="mt-4 text-xl font-extrabold text-heading">
@@ -193,7 +193,7 @@ export function SiteBuyButton({
                       </p>
                     )}
                     {stage === "error" && (
-                      <p className="rounded-xl bg-pink/10 px-4 py-3 text-sm text-on-accent">
+                      <p className="rounded-xl bg-pink/10 px-4 py-3 text-sm text-ink">
                         Couldn&apos;t load PayPal checkout. Please try again - or
                         use the &quot;Buy on Etsy&quot; button instead.
                       </p>
