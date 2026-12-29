@@ -17,7 +17,7 @@ export function TelegramBanner() {
             className="glow-blob absolute -right-10 top-1/2 h-40 w-40 -translate-y-1/2 bg-cyan opacity-30"
           />
           <div className="relative flex items-center gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan/40 bg-cyan/10 text-ink">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan/40 bg-cyan/10 text-on-accent">
               <Send size={22} />
             </span>
             <div>
@@ -29,7 +29,7 @@ export function TelegramBanner() {
               </p>
             </div>
           </div>
-          <span className="relative inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-5 py-2.5 text-sm font-bold text-ink transition-all group-hover:bg-cyan/20">
+          <span className="relative inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-cyan/10 px-5 py-2.5 text-sm font-bold text-on-accent transition-all group-hover:bg-cyan/20">
             Join Our Telegram
             <ArrowRight
               size={16}

@@ -57,6 +57,10 @@ const config: Config = {
         primary: c("primary"),
         "on-primary": c("on-primary"),
 
+        // Text that sits on a bright accent block rather than on the page.
+        // On a light theme it equals the ink; on the dark theme it inverts.
+        "on-accent": c("on-accent"),
+
         // Text
         heading: c("heading"),
         body: c("body"),

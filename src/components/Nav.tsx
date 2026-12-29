@@ -53,7 +53,7 @@ export function Nav() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="rounded-full px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-ink transition-colors hover:bg-pink"
+                className="rounded-full px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-on-accent transition-colors hover:bg-pink"
               >
                 {link.label}
               </Link>
@@ -109,7 +109,7 @@ export function Nav() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-sm font-extrabold uppercase tracking-wider text-ink hover:bg-pink"
+                className="rounded-xl px-3 py-3 text-sm font-extrabold uppercase tracking-wider text-on-accent hover:bg-pink"
               >
                 {link.label}
               </Link>

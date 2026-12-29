@@ -67,6 +67,8 @@
   --title-stroke: 142 74 158;
   --title-depth: 0.26;
 
+  --c-on-accent: 58 21 38;
+
   --grain-opacity: 0.02;
 }
 
@@ -120,7 +122,63 @@
   --title-stroke: 21 16 28;
   --title-depth: 0.3;
 
+  --c-on-accent: 21 16 28;
+
   --grain-opacity: 0.035;
+}
+
+/* ---- aurora: the original dark theme, recovered from git ---------- */
+[data-theme="aurora"] {
+  --c-paper: 13 8 20; /* #0D0814  the page                  */
+  --c-surface: 19 13 38; /* #130D26  glass panel            */
+  --c-surface-2: 26 18 48; /* #1A1230                       */
+
+  /* On a dark page the ink is the light colour. */
+  --c-ink: 240 236 250; /* #F0ECFA                          */
+  --c-heading: 240 236 250; /* #F0ECFA                      */
+  --c-body: 196 187 217; /* #C4BBD9                         */
+  --c-muted: 138 130 160; /* #8A82A0                        */
+
+  --c-lavender: 176 136 255; /* #B088FF                     */
+  --c-pink: 255 107 214; /* #FF6BD6                         */
+  --c-cyan: 70 229 255; /* #46E5FF                          */
+  --c-blue: 70 229 255; /* alias                            */
+  --c-burgundy: 70 229 255; /* the original price accent    */
+  --c-warm: 70 229 255; /* alias                            */
+  --c-plum: 176 136 255;
+
+  --c-primary: 176 136 255;
+  --c-on-primary: 13 8 20;
+  /* ...and on a bright accent block the text goes dark. */
+  --c-on-accent: 13 8 20;
+
+  /* Hairline edges, not outlines: this theme separates by light, not line. */
+  --c-line: 46 34 72;
+  --w-edge: 1px;
+  --border-subtle: rgb(176 136 255 / 0.12);
+
+  --ring: 0 0 0 0 rgb(0 0 0 / 0);
+  --shade: 0 0 0;
+
+  --sh-sm: 0 2px 10px -2px rgb(0 0 0 / 0.5);
+  --sh: 0 10px 30px -10px rgb(0 0 0 / 0.65);
+  --sh-lg: 0 24px 60px -16px rgb(0 0 0 / 0.7);
+  --sh-pink: 0 10px 30px -10px rgb(255 107 214 / 0.35);
+  --sh-cyan: 0 10px 30px -10px rgb(70 229 255 / 0.3);
+
+  --btn-lip: 0 0 0 0 rgb(0 0 0 / 0);
+  --btn-lip-down: 0 0 0 0 rgb(0 0 0 / 0);
+
+  --card-face: linear-gradient(180deg, rgb(26 18 48 / 0.7) 0%, rgb(19 13 38 / 0.55) 100%);
+  --accent-gradient: linear-gradient(120deg, #b088ff 0%, #ff6bd6 55%, #46e5ff 100%);
+
+  /* No carved headline here - the original relied on the gradient, not an
+     outline, so the fill is plain and the stroke is switched off below. */
+  --title-fill: #f0ecfa;
+  --title-stroke: 240 236 250;
+  --title-depth: 0;
+
+  --grain-opacity: 0.05;
 }
 
 /* Solid aliases, for plain CSS that wants a colour and not a channel list. */
@@ -329,6 +387,58 @@
     border-radius: 1.35rem;
   }
 
+  /* aurora: frosted glass over the dark page, the way it originally was. */
+  [data-theme="aurora"] .ink-card,
+  [data-theme="aurora"] .glass {
+    border-radius: 1.25rem;
+    border-color: var(--border-subtle);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  [data-theme="aurora"] .ink-card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgb(176 136 255 / 0.3);
+  }
+
+  /* No page texture on the dark theme - the aurora wash is the background. */
+  [data-theme="aurora"] .grid-paper {
+    background-image: none;
+  }
+
+  /* The original glow helper really was a blur, not a flat disc. */
+  [data-theme="aurora"] .glow-blob {
+    filter: blur(70px);
+    opacity: 0.55;
+  }
+
+  /* Gradient lettering was this theme's signature; the flat accent colour
+     the light themes use would throw that away. */
+  [data-theme="aurora"] .gradient-text,
+  [data-theme="aurora"] .text-3d-accent {
+    background: var(--accent-gradient);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+  /* ...and the carved outline goes with it. */
+  [data-theme="aurora"] .text-3d,
+  [data-theme="aurora"] .title-pop {
+    color: var(--heading);
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+  }
+
+  /* Stickers, charms, window chrome and the loading pill belong to the
+     jelly theme. The CSS removes them so the other two render as they did. */
+  [data-theme="aurora"] .load-pill,
+  [data-theme="collage"] .load-pill {
+    display: none;
+  }
+
   .ink-card-hover {
     transition:
       transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2),
@@ -515,6 +625,11 @@
       var(--ring),
       0 2px 6px -3px rgb(var(--shade) / 0.3);
   }
+  [data-theme="aurora"] .press-3d:active {
+    transform: translateY(2px);
+    box-shadow: var(--sh-sm);
+  }
+
   /* A hover lift would fight the 3px press, so it is damped here. */
   [data-theme="jelly"] .press-3d:hover {
     transform: translateY(-2px);

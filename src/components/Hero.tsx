@@ -107,7 +107,7 @@ export function Hero({ shots = [] }: { shots?: HeroShot[] }) {
           </div>
 
           {/* Headline column, held clear of the pinned art. */}
-          <div className="relative mx-auto max-w-xl px-0 text-center sm:px-[13%] lg:px-[16%]">
+          <div className="relative mx-auto max-w-[20rem] px-0 text-center sm:max-w-[20rem] lg:max-w-[33rem]">
             <span className="label inline-flex items-center gap-2 rounded-full border-3 border-ink bg-surface px-4 py-1.5 text-ink shadow-ink-sm">
               <Star size={13} className="fill-burgundy text-burgundy" />
               4.9 · 1.6K+ streamers
@@ -120,7 +120,7 @@ export function Hero({ shots = [] }: { shots?: HeroShot[] }) {
               </span>
             </span>
 
-            <h1 className="display mt-7 text-balance text-[clamp(2.3rem,7.5vw,4.6rem)]">
+            <h1 className="display mt-7 text-balance text-[clamp(2.1rem,7vw,4.2rem)]">
               <span className="text-3d block">Cozy</span>
               <span className="text-3d-accent mt-1 block">Overlays</span>
               <span className="mt-5 block font-sans text-[0.26em] font-extrabold uppercase tracking-[0.3em] text-ink">

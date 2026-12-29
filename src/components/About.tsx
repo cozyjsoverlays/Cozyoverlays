@@ -35,7 +35,7 @@ export function About() {
               <span className="rounded-full border border-subtle bg-surface-2 px-3 py-1 text-xs font-bold text-body">
                 Est. 2025
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-pink/30 bg-pink/10 px-3 py-1 text-xs font-bold text-ink">
+              <span className="inline-flex items-center gap-1 rounded-full border border-pink/30 bg-pink/10 px-3 py-1 text-xs font-bold text-on-accent">
                 <Star size={12} className="fill-pink" /> Star Seller
               </span>
             </div>

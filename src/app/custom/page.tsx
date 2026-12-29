@@ -75,7 +75,7 @@ export default function CustomPage() {
                 $399.50
               </span>
               <span className="text-5xl font-extrabold text-warm">$99.87</span>
-              <span className="rounded-full bg-pink/15 px-3 py-1 text-sm font-bold text-ink">
+              <span className="rounded-full bg-pink/15 px-3 py-1 text-sm font-bold text-on-accent">
                 -75%
               </span>
             </div>

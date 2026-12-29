@@ -26,7 +26,7 @@ const variants: Record<Variant, string> = {
     "bg-surface text-ink shadow-ink hover:-translate-y-[4px] hover:shadow-ink-lg",
   // Ghost is the only variant with no keyline - it sits inside other outlined
   // elements, where a second black edge would read as a double border.
-  ghost: "border-transparent text-body hover:text-ink hover:bg-pink/25",
+  ghost: "border-transparent text-body hover:text-on-accent hover:bg-pink/25",
 };
 
 export function Button({

@@ -25,8 +25,8 @@ interface MarqueeProps {
 }
 
 const TONES: Record<NonNullable<MarqueeProps["tone"]>, string> = {
-  pink: "bg-pink text-ink",
-  blue: "bg-blue text-ink",
+  pink: "bg-pink text-on-accent",
+  blue: "bg-blue text-on-accent",
   purple: "bg-primary text-on-primary",
   burgundy: "bg-burgundy text-surface",
   cream: "bg-surface-2 text-ink",

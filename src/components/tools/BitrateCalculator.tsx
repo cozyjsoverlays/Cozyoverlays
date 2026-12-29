@@ -126,9 +126,9 @@ export function BitrateCalculator() {
         <p
           className={clsx(
             "mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium",
-            result.verdict.tone === "ok" && "bg-cyan/10 text-ink",
+            result.verdict.tone === "ok" && "bg-cyan/10 text-on-accent",
             result.verdict.tone === "warn" && "bg-lavender/10 text-ink",
-            result.verdict.tone === "bad" && "bg-pink/10 text-ink",
+            result.verdict.tone === "bad" && "bg-pink/10 text-on-accent",
           )}
         >
           <Zap size={15} /> {result.verdict.text}

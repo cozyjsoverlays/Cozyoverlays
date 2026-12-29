@@ -1,4 +1,5 @@
 import { Sticker, type StickerName } from "@/components/ui/Stickers";
+import { THEME } from "@/data/site";
 
 /**
  * Charms hanging off the underside of the header, the way a strap hangs from
@@ -18,6 +19,9 @@ const CHARMS: { name: StickerName; size: number; drop: number; swing: number; le
 ];
 
 export function Charms() {
+  // Jelly only - the strings would hang off nothing under the other themes.
+  if (THEME !== "jelly") return null;
+
   return (
     <div
       aria-hidden

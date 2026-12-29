@@ -3,14 +3,18 @@ import type { FaqEntry } from "@/lib/types";
 /**
  * The site's visual theme. This one line is the whole switch.
  *
+ *   "aurora"  the original look: dark plum page, frosted glass panels,
+ *             pink -> purple -> cyan gradient lettering
+ *   "collage" cream paper, heavy black outlines, flat purple/pink blocks
  *   "jelly"   soft pink game-console plastic with die-cut stickers
- *   "collage" the previous cream-paper look, in purple/pink/burgundy/blue
  *
- * It sets `data-theme` on <html>, which selects a palette in globals.css and
- * picks the display font in layout.tsx. Every colour, border, shadow and
- * headline treatment follows from it, so nothing else has to change.
+ * It sets `data-theme` on <html>, which selects a palette in globals.css.
+ * Every colour, border, shadow and headline treatment follows from it, and
+ * the jelly theme's stickers and charms render only under that theme - so
+ * changing this word really does restore a previous design, not a tinted
+ * version of the current one.
  */
-export const THEME: "jelly" | "collage" = "jelly";
+export const THEME: "aurora" | "collage" | "jelly" = "aurora";
 
 export const SITE = {
   name: "CozyOverlays",

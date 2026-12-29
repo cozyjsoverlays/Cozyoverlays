@@ -1,4 +1,5 @@
 import { clsx } from "@/lib/clsx";
+import { THEME } from "@/data/site";
 
 /**
  * Die-cut stickers.
@@ -208,6 +209,10 @@ export function Sticker({
   animate = true,
   className,
 }: StickerProps) {
+  // Stickers are the jelly theme's own language. Under the other themes the
+  // component renders nothing, so switching THEME really does restore them.
+  if (THEME !== "jelly") return null;
+
   const art = ART[name];
 
   return (

@@ -120,7 +120,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
             </span>
           )}
           {product.isNew && (
-            <span className="rounded-full border-2 border-ink bg-pink px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-ink">
+            <span className="rounded-full border-2 border-ink bg-pink px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-on-accent">
               ✦ New
             </span>
           )}

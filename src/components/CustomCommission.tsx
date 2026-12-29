@@ -60,7 +60,7 @@ export function CustomCommission() {
                   <span className="text-4xl font-extrabold text-heading">
                     $99.87
                   </span>
-                  <span className="rounded-full bg-pink/15 px-2.5 py-1 text-xs font-bold text-ink">
+                  <span className="rounded-full bg-pink/15 px-2.5 py-1 text-xs font-bold text-on-accent">
                     -75%
                   </span>
                 </div>
