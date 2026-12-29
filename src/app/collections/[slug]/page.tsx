@@ -14,7 +14,8 @@ import {
   getCollection,
   packsInCollection,
 } from "@/data/collections";
-import { getAllProductsSync, getCatalogPacks } from "@/lib/products";
+import { getAllProductsSync, getCatalogPacks, toCardProduct } from "@/lib/products";
+import { collectionDescription, metaTitle } from "@/lib/meta";
 import { SITE } from "@/data/site";
 
 interface PageProps {
@@ -28,16 +29,26 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: PageProps): Metadata {
   const c = getCollection(params.slug);
   if (!c) return { title: "Collection not found" };
+  const packs = packsInCollection(getCatalogPacks(), c);
+  const description = collectionDescription(c.blurb, packs.length);
+  const images = packs.slice(0, 1).map((p) => ({ url: p.image, alt: p.name }));
   return {
-    title: `${c.name} - Animated Stream Overlay Packs`,
-    description: c.blurb,
+    title: metaTitle(c.metaTitle ?? `Animated ${c.name}`),
+    description,
     keywords: collectionKeywords(c),
     alternates: { canonical: `/collections/${c.slug}` },
     openGraph: {
       type: "website",
       title: `${c.name} · CozyOverlays`,
-      description: c.blurb,
-      url: `${SITE.url}/collections/${c.slug}`,
+      description,
+      url: `${SITE.url}/collections/${c.slug}/`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${c.name} · CozyOverlays`,
+      description,
+      images,
     },
   };
 }
@@ -47,7 +58,9 @@ export default function CollectionPage({ params }: PageProps) {
   if (!collection) notFound();
 
   const slugs = new Set(packsInCollection(getCatalogPacks(), collection).map((p) => p.slug));
-  const products = getAllProductsSync().filter((p) => slugs.has(p.slug));
+  const products = getAllProductsSync()
+    .filter((p) => slugs.has(p.slug))
+    .map(toCardProduct);
   const [lead, highlight] = collectionHeading(collection.name);
 
   const collectionLd = {
@@ -55,7 +68,7 @@ export default function CollectionPage({ params }: PageProps) {
     "@type": "CollectionPage",
     name: collection.name,
     description: collection.blurb,
-    url: `${SITE.url}/collections/${collection.slug}`,
+    url: `${SITE.url}/collections/${collection.slug}/`,
   };
 
   return (

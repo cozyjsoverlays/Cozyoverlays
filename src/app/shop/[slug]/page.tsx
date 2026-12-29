@@ -16,6 +16,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { WishlistButton } from "@/components/commerce/WishlistButton";
 import { ShareButton } from "@/components/commerce/ShareButton";
 import { packKeywords } from "@/lib/seo";
+import { MAX_DESCRIPTION, clip, metaTitle, packTitles } from "@/lib/meta";
+
+const TITLES = packTitles(getCatalogPacks());
 
 // Prerender every product page as static HTML at build time (great for SEO and
 // crawl coverage). The catalog is static data, so no database is needed.
@@ -31,15 +34,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
   if (!product) return { title: "Pack not found" };
-  // Use the real Etsy listing title - it's already keyword-optimised - but keep
-  // it short enough for a search result.
-  const title =
-    product.title.length > 65
-      ? `${product.name} - Animated Stream Overlay`
-      : product.title;
+  // Short enough to show in full in a search result. The full Etsy listing
+  // title is on the page itself, under "About this pack".
+  const title = TITLES.get(product.slug) ?? product.name;
+  const description = clip(product.description, MAX_DESCRIPTION);
   return {
-    title,
-    description: product.description,
+    title: metaTitle(title),
+    description,
     // The shop's own Etsy tags first (most accurate), then the search phrases
     // people actually type for this subject in both word orders.
     keywords: [
@@ -50,14 +51,14 @@ export async function generateMetadata({
     openGraph: {
       type: "website",
       title,
-      description: product.description,
-      url: `${SITE.url}/shop/${product.slug}`,
+      description,
+      url: `${SITE.url}/shop/${product.slug}/`,
       images: product.images.slice(0, 4).map((url) => ({ url, alt: product.name })),
     },
     twitter: {
       card: "summary_large_image",
       title,
-      description: product.description,
+      description,
       images: [product.image],
     },
   };
@@ -95,7 +96,7 @@ export default async function ProductDetailPage({
     packsInCollection(packs, c).some((p) => p.slug === product.slug),
   );
 
-  const canonical = `${SITE.url}/shop/${product.slug}`;
+  const canonical = `${SITE.url}/shop/${product.slug}/`;
   const saleOff =
     product.compareAtCents && product.compareAtCents > product.priceCents
       ? Math.round(100 - (product.priceCents / product.compareAtCents) * 100)
@@ -103,7 +104,8 @@ export default async function ProductDetailPage({
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.title || product.name,
+    name: product.name,
+    sku: product.slug,
     description: product.details || product.description,
     image: product.images,
     brand: { "@type": "Brand", name: SITE.shop },
@@ -111,7 +113,9 @@ export default async function ProductDetailPage({
     ...(product.tags.length ? { keywords: product.tags.join(", ") } : {}),
     offers: {
       "@type": "Offer",
-      url: product.etsyUrl || canonical,
+      // Some packs have no exact listing link yet, only the shop's front page,
+      // which is not a page for this product.
+      url: product.etsyUrl?.includes("/listing/") ? product.etsyUrl : canonical,
       priceCurrency: product.currency || "USD",
       price: (product.priceCents / 100).toFixed(2),
       availability: "https://schema.org/InStock",
@@ -123,7 +127,7 @@ export default async function ProductDetailPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE.url}/shop` },
+      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE.url}/shop/` },
       { "@type": "ListItem", position: 3, name: product.name, item: canonical },
     ],
   };
@@ -171,14 +175,6 @@ export default async function ProductDetailPage({
                 </span>
                 <h1 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] font-extrabold leading-tight text-heading">
                   {product.name}
-                  {/* The full Etsy listing title. Shortened above so the page
-                      reads well, but kept here in full so a shopper searching
-                      the exact Etsy title still lands on this page. Screen
-                      readers get it too - it is the real product name, so it
-                      is accessible text rather than hidden keyword stuffing. */}
-                  {product.title !== product.name && (
-                    <span className="sr-only"> - {product.title}</span>
-                  )}
                 </h1>
                 <p className="mt-4 text-lg text-body">{product.description}</p>
 
@@ -308,6 +304,13 @@ export default async function ProductDetailPage({
                 <h2 className="text-xl font-extrabold text-heading">
                   About this pack
                 </h2>
+                {/* The exact Etsy title, visible, so a shopper who searches
+                    for it finds this page and can see it is the same pack. */}
+                {product.title !== product.name && (
+                  <p className="mt-3 text-sm text-muted">
+                    Listed on Etsy as: {product.title}
+                  </p>
+                )}
                 <div className="mt-5 flex flex-col gap-3">
                   {product.details
                     .split("\n")

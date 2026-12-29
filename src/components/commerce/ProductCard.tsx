@@ -19,6 +19,9 @@ interface ProductCardProps {
 export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
   const [hover, setHover] = useState(false);
   const [frame, setFrame] = useState(0);
+  // The other photos are only needed for the hover slideshow. Rendering them up
+  // front put over 1,100 images in the HTML of the largest collection.
+  const [primed, setPrimed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const photos = product.images.length ? product.images : [product.image];
@@ -39,6 +42,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
 
   const handleEnter = () => {
     setHover(true);
+    setPrimed(true);
     if (product.video && videoRef.current) {
       videoRef.current.currentTime = 0;
       void videoRef.current.play().catch(() => {});
@@ -72,7 +76,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
       </Link>
 
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-black/40">
-        {photos.map((src, i) => (
+        {(primed ? photos : photos.slice(0, 1)).map((src, i) => (
           <Image
             key={src}
             src={src}

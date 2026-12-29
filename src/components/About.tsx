@@ -48,7 +48,7 @@ export function About() {
                 belongs to you.
               </p>
               <p>
-                Since 2025 we&apos;ve shipped 122 unique packs to streamers in
+                Since 2025 we&apos;ve shipped hundreds of unique packs to streamers in
                 every corner of the world - earning Etsy Star Seller status and a
                 4.9-star average from real creators. No bloated templates, no
                 stock clip-art. Just cozy, clean, stream-ready design.

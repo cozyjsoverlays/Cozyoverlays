@@ -7,11 +7,12 @@ import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
 import { EmotePreviewer } from "@/components/tools/EmotePreviewer";
 import { TOOL_CTA } from "@/lib/tools-config";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Twitch Emote & Badge Previewer - See Every Size in Real Chat (Free)",
+  title: "Free Twitch Emote & Badge Previewer",
   description:
-    "Free Twitch emote tester: drop in your emote or sub badge and preview it at 112, 56 and 28px in real Twitch, Discord and YouTube chat mockups (light & dark). Runs in your browser - nothing uploaded.",
+    "Test a Twitch emote or sub badge at 112, 56 and 28px in Twitch, Discord and YouTube chat mockups, light and dark. Free, and nothing is uploaded.",
   keywords: [
     "twitch emote previewer",
     "emote tester",
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
     title: "Twitch Emote & Badge Previewer (Free) · CozyOverlays",
     description:
       "Preview your emote at every Twitch size in real chat mockups. No login, nothing uploaded.",
-    url: `${SITE.url}/free-tools/emote-previewer`,
+    url: `${SITE.url}/free-tools/emote-previewer/`,
+    images: [SHARE_IMAGE],
   },
 };
 

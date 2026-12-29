@@ -1,10 +1,10 @@
-import { getAllProducts } from "@/lib/products";
+import { getAllProducts, toCardProduct } from "@/lib/products";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export async function FeaturedShop() {
   // The homepage shows the whole shop - filterable, revealed via "Load more".
-  const products = await getAllProducts();
+  const products = (await getAllProducts()).map(toCardProduct);
 
   return (
     <section id="shop" className="section-pad">

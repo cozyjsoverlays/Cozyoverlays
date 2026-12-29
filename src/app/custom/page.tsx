@@ -7,18 +7,20 @@ import { BriefGenerator } from "@/components/tools/BriefGenerator";
 import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LINKS, SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Custom Animated Stream Overlay Commission - Your Channel, Bespoke",
+  title: "Custom Animated Stream Overlay Commission",
   description:
-    "Commission a fully custom animated overlay pack - screens, alerts, emotes and badges built around your character and vibe. Full pack bundle now $99.87 (was $399.50).",
+    "Commission a fully custom animated overlay pack - screens, alerts, emotes and badges built around your character. Full bundle now $99.87.",
   alternates: { canonical: "/custom" },
   openGraph: {
     type: "website",
     title: "Custom Overlay Commission · CozyOverlays",
     description:
       "A fully bespoke animated overlay pack for your channel - $99.87 (was $399.50).",
-    url: `${SITE.url}/custom`,
+    url: `${SITE.url}/custom/`,
+    images: [SHARE_IMAGE],
   },
 };
 
