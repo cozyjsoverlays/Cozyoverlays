@@ -328,6 +328,36 @@
 
 @layer components {
   /* ================================================================
+     THE FOOTER'S NIGHT SKY
+     The element carries data-theme="aurora", which redefines the colour
+     channels; the solid aliases were already resolved on :root, so the two
+     that plain CSS reads in here are pointed at the footer's own.
+     ================================================================ */
+  .footer-night {
+    --heading: rgb(var(--c-heading));
+    --burgundy: rgb(var(--c-burgundy));
+    color: rgb(var(--c-body));
+    background: linear-gradient(180deg, #130d26 0%, #1a1035 45%, #34185c 74%, #7b3590 100%);
+  }
+  .footer-night input {
+    border-color: rgb(var(--c-lavender) / 0.45);
+  }
+  .footer-cat-tail {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: footer-tail 4.5s ease-in-out infinite;
+  }
+  @keyframes footer-tail {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(14deg);
+    }
+  }
+
+  /* ================================================================
      THE PAGE SURFACE
      Jelly: moulded console plastic - a wide rounded seam down each
      side, hairline inset rules, speaker perforations and four screws.
