@@ -76,12 +76,22 @@ function catalogue() {
     if (id && !out.has(id)) out.set(id, { id, slug });
   };
 
+  // Take every listing link, then name it from the nearest slug above it.
+  // Pairing the two inside one regex missed any object whose fields sat far
+  // apart - it found 27 of 60 - and a missed listing is a pack that never
+  // gets its photos.
   const ts = fs.readFileSync(path.join(ROOT, "src/data/packs.ts"), "utf8");
-  // slug and etsy sit in the same object literal; pair them in order.
-  for (const m of ts.matchAll(
-    /slug:\s*"([^"]+)"[\s\S]{0,4000}?etsy:\s*"([^"]+)"/g,
-  )) {
-    add(m[1], m[2]);
+  const slugAt = [...ts.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => ({
+    i: m.index,
+    slug: m[1],
+  }));
+  for (const m of ts.matchAll(/etsy:\s*"([^"]*\/listing\/\d+[^"]*)"/g)) {
+    let name = "unknown";
+    for (const s of slugAt) {
+      if (s.i > m.index) break;
+      name = s.slug;
+    }
+    add(name, m[1]);
   }
 
   const rssRaw = JSON.parse(
@@ -133,6 +143,9 @@ async function viaPage(id) {
   const res = await fetch(`https://www.etsy.com/listing/${id}`, {
     headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" },
   });
+  if (res.status === 403) {
+    throw new Error("HTTP 403 - Etsy refused this client");
+  }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = await res.text();
 
@@ -195,11 +208,19 @@ for (const [i, pack] of todo.entries()) {
     console.warn(`  ${String(i + 1).padStart(3)}/${todo.length}  ${pack.slug}  FAILED: ${err.message}`);
     // Etsy refusing ten in a row means the route is blocked, not that ten
     // listings are odd. Stop rather than hammer it for another two hours.
-    if (run >= 10) {
+    // Say it on the first one. Grinding through ten identical refusals
+    // tells nobody anything and takes ten seconds to do it.
+    if (!KEY && String(err.message).includes("403")) {
       console.error(
-        "\nTen failures in a row - stopping. If these are 403s, Etsy is " +
-          "refusing this client; set ETSY_API_KEY and run again.",
+        "\nEtsy refuses its public listing pages for this client, so that " +
+          "route is not usable here.\nMake a key at " +
+          "https://www.etsy.com/developers/your-apps then run:\n" +
+          "  ETSY_API_KEY=... npm run sync:media",
       );
+      break;
+    }
+    if (run >= 10) {
+      console.error("\nTen failures in a row - stopping.");
       break;
     }
   }
