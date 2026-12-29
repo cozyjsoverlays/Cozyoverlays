@@ -25,23 +25,13 @@ export function ModeToggle({ className }: { className?: string }) {
     if (!switchable) return;
     setMode(modeOf(document.documentElement.dataset.theme));
 
-    // Follow the system only while the visitor has not chosen for themselves.
-    const mq = window.matchMedia("(prefers-color-scheme: light)");
-    const onSystem = (e: MediaQueryListEvent) => {
-      if (localStorage.getItem(MODE_STORAGE_KEY)) return;
-      const next: Mode = e.matches ? "light" : "dark";
-      document.documentElement.dataset.theme = MODE_THEMES[next];
-      setMode(next);
-    };
-    mq.addEventListener("change", onSystem);
-    return () => mq.removeEventListener("change", onSystem);
   }, [switchable]);
 
   if (!switchable) return null;
 
   function toggle() {
-    // Read the live attribute rather than state: the boot script and the
-    // system listener both write to it, so it is the one source of truth.
+    // Read the live attribute rather than state: the boot script writes to
+    // it before React runs, so it is the one source of truth.
     const next: Mode =
       modeOf(document.documentElement.dataset.theme) === "dark"
         ? "light"

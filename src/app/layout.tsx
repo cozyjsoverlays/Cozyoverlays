@@ -148,8 +148,7 @@ export default function RootLayout({
 var P=${JSON.stringify(MODE_THEMES)},d=document.documentElement;
 if(d.dataset.theme!==P.dark&&d.dataset.theme!==P.light)return;
 var m=localStorage.getItem(${JSON.stringify(MODE_STORAGE_KEY)});
-if(m!=='dark'&&m!=='light')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
-d.dataset.theme=P[m];
+if(m==='light'||m==='dark')d.dataset.theme=P[m];
 }catch(e){}})()`,
           }}
         />

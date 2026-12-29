@@ -197,39 +197,43 @@
   --c-body: 74 63 92; /* #4A3F5C    9.2:1                              */
   --c-muted: 103 92 125; /* #675C7D  5.8:1                             */
 
-  /* Darkened accents: same hues, readable weight. */
-  --c-lavender: 109 40 217; /* #6D28D9  6.7:1  links, accent words      */
-  --c-pink: 190 24 93; /* #BE185D       5.7:1                          */
-  --c-cyan: 14 116 144; /* #0E7490      5.1:1                          */
-  --c-blue: 14 116 144;
-  --c-burgundy: 190 24 93; /* prices                                   */
-  --c-warm: 190 24 93;
-  --c-plum: 109 40 217;
+  /* The original accents, lightness lowered and nothing else touched.
+     #B088FF, #FF6BD6 and #46E5FF read at 2.5, 2.4 and 1.4 to 1 on a pale
+     page, so they cannot carry text here; these keep their hue and
+     saturation exactly and drop only in lightness until they can. */
+  --c-lavender: 126 60 255; /* #7E3CFF  hue 260, was #B088FF   4.98:1  */
+  --c-pink: 203 0 147; /* #CB0093       hue 317, was #FF6BD6   5.00:1  */
+  --c-cyan: 0 118 138; /* #00768A       hue 188, was #46E5FF   5.01:1  */
+  --c-blue: 0 118 138;
+  --c-burgundy: 203 0 147; /* prices                                   */
+  --c-warm: 203 0 147;
+  --c-plum: 126 60 255;
 
-  --c-primary: 109 40 217;
-  --c-on-primary: 255 255 255; /* 7.1:1 on the purple                  */
-  --c-on-accent: 255 255 255; /* 6.0:1 on the pink                     */
+  --c-primary: 126 60 255;
+  --c-on-primary: 255 255 255; /* 5.3:1 on the purple                  */
+  --c-on-accent: 255 255 255; /* 5.3:1 on the pink                     */
 
   --c-line: 226 214 247;
   --w-edge: 1px;
-  --border-subtle: rgb(109 40 217 / 0.16);
+  --border-subtle: rgb(126 60 255 / 0.16);
 
   --ring: 0 0 0 0 rgb(0 0 0 / 0);
-  --shade: 76 29 149;
+  --shade: 70 20 160;
 
   --sh-sm: 0 2px 10px -2px rgb(var(--shade) / 0.1);
   --sh: 0 10px 30px -10px rgb(var(--shade) / 0.16);
   --sh-lg: 0 24px 60px -16px rgb(var(--shade) / 0.2);
-  --sh-pink: 0 10px 30px -10px rgb(190 24 93 / 0.22);
-  --sh-cyan: 0 10px 30px -10px rgb(14 116 144 / 0.2);
+  --sh-pink: 0 10px 30px -10px rgb(203 0 147 / 0.22);
+  --sh-cyan: 0 10px 30px -10px rgb(0 118 138 / 0.2);
 
   --btn-lip: 0 0 0 0 rgb(0 0 0 / 0);
   --btn-lip-down: 0 0 0 0 rgb(0 0 0 / 0);
 
   --card-face: linear-gradient(180deg, rgb(255 255 255 / 0.92) 0%, rgb(250 247 255 / 0.78) 100%);
-  /* The gradient keeps the purple -> pink -> cyan run, pitched dark enough
-     to hold up as display type on a pale page (5.4, 4.3 and 3.5 to 1). */
-  --accent-gradient: linear-gradient(120deg, #7c3aed 0%, #db2777 55%, #0891b2 100%);
+  /* The same three stops as the dark theme, at their light-mode lightness,
+     so the headline runs through the brand's own purple, magenta and cyan
+     rather than through three substitutes. */
+  --accent-gradient: linear-gradient(120deg, #7e3cff 0%, #cb0093 55%, #00768a 100%);
 
   --title-fill: #1a1026;
   --title-stroke: 26 16 38;
