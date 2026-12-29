@@ -69,7 +69,8 @@ export function paypalOrder(items: CartItem[]) {
 
 interface SiteBuyButtonProps {
   items: CartItem[];
-  onPaid: () => void;
+  /** Called once the money has moved, with PayPal's order id. */
+  onPaid: (orderId: string) => void;
 }
 
 type Stage = "loading" | "ready" | "error";
@@ -109,9 +110,12 @@ export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
             style: { shape: "pill", label: "pay", height: 45 },
             createOrder: (_d: unknown, actions: { order: { create: (o: unknown) => Promise<string> } }) =>
               actions.order.create(paypalOrder(items)),
-            onApprove: (_d: unknown, actions: { order: { capture: () => Promise<unknown> } }) =>
+            onApprove: (
+              data: { orderID?: string },
+              actions: { order: { capture: () => Promise<unknown> } },
+            ) =>
               // Even if the buyer closed this window meanwhile: the money moved.
-              actions.order.capture().then(() => paid.current()),
+              actions.order.capture().then(() => paid.current(data?.orderID ?? "")),
             onError: () => {
               if (!cancelled) setStage("error");
             },

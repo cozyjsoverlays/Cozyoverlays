@@ -9,6 +9,8 @@ import {
   THEME,
   MODE_THEMES,
   MODE_STORAGE_KEY,
+  GA_ID,
+  GA_HOSTS,
 } from "@/data/site";
 import { REVIEW_SUMMARY } from "@/data/reviews";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
@@ -152,13 +154,20 @@ if(m==='light'||m==='dark')d.dataset.theme=P[m];
 }catch(e){}})()`,
           }}
         />
+        {/* Google's own off switch, so that previews and tests on any other
+            address never count as visits or sales. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(!${JSON.stringify(GA_HOSTS)}.includes(location.hostname))window[${JSON.stringify(`ga-disable-${GA_ID}`)}]=true`,
+          }}
+        />
       </head>
       <body className="grain grid-paper min-h-screen bg-paper font-sans antialiased">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />
         {children}
         <CartDrawer />
-        <GoogleAnalytics gaId="G-6GX8B1FJVT" />
+        <GoogleAnalytics gaId={GA_ID} />
       </body>
     </html>
   );

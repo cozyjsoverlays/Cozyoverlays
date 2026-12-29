@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Plus } from "lucide-react";
 import { cartItem, useCart, type BundlePack } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 import { clsx } from "@/lib/clsx";
+import { trackAddToBundle } from "@/lib/analytics";
 import { ETSY_SHOP_URL, PAYPAL_CLIENT_ID } from "@/data/site";
 import { EtsyIcon } from "@/components/icons";
 
@@ -48,8 +49,11 @@ export function AddToCartButtons({ pack, variant = "card" }: AddToCartButtonsPro
         <button
           type="button"
           onClick={() => {
-            if (!added) add(cartItem(pack));
-            else if (onPage) remove(pack.slug);
+            if (!added) {
+              const item = cartItem(pack);
+              add(item);
+              trackAddToBundle(item);
+            } else if (onPage) remove(pack.slug);
             else openCart();
           }}
           aria-label={

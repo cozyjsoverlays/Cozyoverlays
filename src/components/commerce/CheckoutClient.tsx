@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, CheckCircle2, ShoppingBag, Info } from "lucide-react";
 import { cartRegularCents, cartSubtotalCents, useCart, type CartItem } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 import { formatCents } from "@/lib/money";
+import { trackCheckout, trackPurchase } from "@/lib/analytics";
 import { packThumbAlt } from "@/lib/seo";
 import { PAYPAL_CLIENT_ID, CONTACT_EMAIL, LINKS } from "@/data/site";
 import { SiteBuyButton } from "@/components/commerce/SiteBuyButton";
@@ -26,6 +27,14 @@ export function CheckoutClient() {
   const hydrated = useHydrated();
   // The packs just paid for: the bundle itself is emptied after payment.
   const [paid, setPaid] = useState<CartItem[] | null>(null);
+
+  // Counted once per visit to this page, whatever changes in the bundle.
+  const counted = useRef(false);
+  useEffect(() => {
+    if (!hydrated || counted.current || items.length === 0) return;
+    counted.current = true;
+    trackCheckout(items);
+  }, [hydrated, items]);
 
   if (!hydrated) {
     return <div className="py-20 text-center text-muted">Loading your order...</div>;
@@ -143,9 +152,11 @@ export function CheckoutClient() {
           {PAYPAL_CLIENT_ID ? (
             <SiteBuyButton
               items={items}
-              onPaid={() => {
+              onPaid={(orderId) => {
                 setPaid(items);
                 clear();
+                // Without an id Analytics could count the sale twice or not at all.
+                trackPurchase(items, orderId || `site-${Date.now()}`);
               }}
             />
           ) : (

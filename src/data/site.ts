@@ -38,6 +38,11 @@ export type Mode = keyof typeof MODE_THEMES;
 /** Where a visitor's choice is remembered. */
 export const MODE_STORAGE_KEY = "co-mode";
 
+/** Google Analytics property of the live site. */
+export const GA_ID = "G-6GX8B1FJVT";
+/** Only visits to these addresses are counted. */
+export const GA_HOSTS = ["cozyoverlays.com", "www.cozyoverlays.com"];
+
 export const SITE = {
   name: "CozyOverlays",
   shop: "CozyJsStudio",
