@@ -136,14 +136,89 @@ export const COMPATIBILITY = [
   "StreamElements",
 ] as const;
 
-export const ABOUT_CHIPS = [
-  "475+ Unique Packs",
-  "4.9★ Star Seller",
-  "1.6K Sales",
-  "Digital Delivery",
-  "Custom Commissions",
-  "Worldwide",
-] as const;
+interface AboutPoint {
+  name: string;
+  text: string;
+  link?: { label: string; href: string };
+}
+
+/** The "Who are we?" section of the home page. */
+export const ABOUT: {
+  image: { src: string; alt: string };
+  intro: string;
+  groups: { title: string; points: AboutPoint[] }[];
+  closing: string;
+} = {
+  image: {
+    src: "/studio/who-we-are.jpg",
+    alt: "The CozyJsStudio mascot, a purple-haired cat girl in a headset, setting up the Moonlit Rooftop Cat overlay pack at her desk",
+  },
+  intro:
+    "CozyJsStudio is a tiny independent studio obsessed with one thing: making streams feel warm. Every pack starts as its own little world and becomes a living, animated overlay that looks like it belongs to you.",
+  groups: [
+    {
+      title: "Streamers already trust us",
+      points: [
+        {
+          name: "Etsy Star Seller",
+          text: "the badge Etsy gives to shops with great reviews, quick replies and orders on time.",
+        },
+        {
+          name: "4.9 stars from 210 reviews",
+          text: "every one of them written by a buyer on Etsy.",
+          link: { label: "Read the reviews", href: "/#reviews" },
+        },
+        {
+          name: "1.6K+ sales since 2025",
+          text: "to streamers all over the world, on Twitch, Kick, YouTube and TikTok.",
+        },
+      ],
+    },
+    {
+      title: "A world for every channel",
+      points: [
+        {
+          name: "Full stream packs",
+          text: "screens, alerts, panels, emotes and badges that all match.",
+          link: { label: "See the bundles", href: "/bundles/" },
+        },
+        {
+          name: "Cute and cozy",
+          text: "forest cats, foxes, pandas, frogs and soft pink sakura.",
+          link: { label: "See the animals", href: "/collections/cute-animals/" },
+        },
+        {
+          name: "Dark and magical",
+          text: "candlelight, spellbooks, black cats and deep night skies.",
+          link: { label: "See the witchy packs", href: "/collections/witchy-gothic-overlays/" },
+        },
+        {
+          name: "Made just for you",
+          text: "your own character, colors and emotes in a custom pack.",
+          link: { label: "Ask for a custom pack", href: "/custom/" },
+        },
+      ],
+    },
+    {
+      title: "What you can count on",
+      points: [
+        {
+          name: "Files that just work",
+          text: "animated .WEBM and static .PNG, ready for OBS Studio, Streamlabs and StreamElements.",
+        },
+        {
+          name: "No design skills needed",
+          text: "drop the files into your scenes and go live.",
+        },
+        {
+          name: "A real person answers",
+          text: "if something does not work, write to us and we help you fix it.",
+        },
+      ],
+    },
+  ],
+  closing: "Pick the world your channel lives in, and we will help you bring it to life.",
+};
 
 export const HOW_IT_WORKS = [
   {
