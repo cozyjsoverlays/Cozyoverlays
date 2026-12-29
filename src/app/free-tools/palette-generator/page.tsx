@@ -63,6 +63,7 @@ export default function PaletteGeneratorPage() {
       <JsonLd data={appLd} />
       <JsonLd data={faqLd(FAQS)} />
       <ToolLayout
+        slug="palette-generator"
         eyebrow="Free Tool"
         title={
           <>

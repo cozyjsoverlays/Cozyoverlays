@@ -67,6 +67,7 @@ export default function BitrateCalculatorPage() {
       <JsonLd data={appLd} />
       <JsonLd data={faqLd(FAQS)} />
       <ToolLayout
+        slug="bitrate-calculator"
         eyebrow="Free Tool"
         title={
           <>

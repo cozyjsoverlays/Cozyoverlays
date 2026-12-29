@@ -8,7 +8,7 @@ import type { Pack } from "@/lib/types";
 export interface Collection {
   slug: string;
   name: string;
-  /** Search-result title, where "Animated <name>" would not be right. */
+  /** Search-result title, where the one collectionTitle() builds is not the best. */
   metaTitle?: string;
   blurb: string;
   /** Regex tested against the pack name. */
@@ -21,6 +21,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "twitch-bundles",
     name: "Twitch Overlay Bundles",
+    metaTitle: "Twitch Overlay Packages & Bundles",
     blurb: "Complete animated bundles - screens, alerts, panels and more in one cozy set.",
     pattern: "package|bundle",
   },
@@ -44,7 +45,8 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "vtuber",
-    name: "Cozy VTuber Overlays",
+    name: "VTuber Overlays & Backgrounds",
+    metaTitle: "VTuber Backgrounds & Stream Overlays",
     blurb: "Scenes and frames that flatter a model instead of fighting it.",
     pattern: "vtuber",
   },
@@ -56,7 +58,8 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "tiktok-bundles",
-    name: "TikTok Overlay Bundles",
+    name: "TikTok Live Overlays",
+    metaTitle: "TikTok Overlays for TikTok Live Streams",
     blurb: "Vertical 9:16 packs built for TikTok Live's mobile-first stage.",
     pattern: "tiktok",
   },
@@ -86,18 +89,26 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     slug: "badges-bits-icons",
-    name: "Badges, Bits & Icons",
-    metaTitle: "Twitch Sub Badges, Bit Badges & Icons",
+    name: "Twitch Sub Badges & Bit Badges",
+    metaTitle: "Twitch Badges: Sub Badges & Bit Badges",
     blurb: "Sub badges, bit badges and channel-point icons your chat will collect.",
     pattern: "badge|bits\\b|icon",
   },
   {
     slug: "channel-points",
-    name: "Channel Point Icons",
-    metaTitle: "Twitch Channel Point Icons",
+    name: "Twitch Channel Point Icons",
+    metaTitle: "Twitch Channel Points Reward Icons",
     blurb:
       "Custom channel-point reward icons so your redeem menu looks like the rest of your channel, not Twitch's defaults.",
     pattern: "channel[ -]?point",
+  },
+  {
+    slug: "starting-soon-screens",
+    name: "Starting Soon & Twitch Screens",
+    metaTitle: "Starting Soon Screens for Twitch & Kick",
+    blurb:
+      "Animated Starting Soon, Be Right Back, Ending and Offline screens that keep your chat around while you set up.",
+    pattern: "twitch screens|animated screens|starting soon",
   },
 
   // Theme collections. Each one is a landing page for how shoppers actually
@@ -113,6 +124,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "kawaii-overlays",
     name: "Kawaii & Pastel Overlays",
+    metaTitle: "Cute, Kawaii & Pastel Twitch Overlays",
     blurb:
       "Cute, soft and pastel: rounded art, gentle colours and friendly mascots for channels that want to feel welcoming.",
     pattern: "kawaii|pastel|cute|chibi",
@@ -160,6 +172,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "cozy-room-overlays",
     name: "Cozy Room & Bedroom Overlays",
+    metaTitle: "Cozy Twitch Overlays: Rooms & Bedrooms",
     blurb:
       "Lofi bedrooms, coffee corners, balconies and reading nooks. Scene-based packs that give your stream a place to live.",
     // "\\broom\\b" so "mushroom" doesn't land here.
@@ -252,7 +265,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "emote-packs",
     name: "Twitch Emotes",
-    metaTitle: "Cute & Cozy Twitch Emote Packs",
+    metaTitle: "Cute Twitch Emotes & Emote Packs",
     blurb:
       "Emote sets in every size Twitch needs (112, 56 and 28 px), ready to upload.",
     pattern: "\\bemotes?\\b",
@@ -260,7 +273,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "panel-packs",
     name: "Twitch Panels",
-    metaTitle: "Cozy Twitch Profile Panels",
+    metaTitle: "Twitch Panels: Cute & Cozy Panel Packs",
     blurb:
       "Matching profile panels so your channel page looks designed, not assembled.",
     pattern: "\\bpanels?\\b",
@@ -273,6 +286,27 @@ export const COLLECTIONS: Collection[] = [
     pattern: "custom",
   },
 ];
+
+/**
+ * Search-result title of a collection. People search "witchy twitch overlay",
+ * so the platform goes in even where the page heading leaves it out. "Animated"
+ * goes in front when there is room left for it.
+ */
+export function collectionTitle(c: Collection): string {
+  if (c.metaTitle) return c.metaTitle;
+  const title = /twitch/i.test(c.name) ? c.name : c.name.replace(/\bOverlays\b/, "Twitch Overlays");
+  return title.length <= 36 ? `Animated ${title}` : title;
+}
+
+/** Collections that say what a pack is sold as, not what it looks like. */
+const BROAD = new Set(["twitch-bundles", "cute-animals", "seasonal", "custom"]);
+
+export const isBroadCollection = (c: Collection) => BROAD.has(c.slug);
+
+/** The one collection that best places a pack in the shop, for its breadcrumb. */
+export function mainCollection(inside: readonly Collection[]): Collection | null {
+  return inside.find((c) => !isBroadCollection(c)) ?? inside[0] ?? null;
+}
 
 export function getCollection(slug: string): Collection | undefined {
   return COLLECTIONS.find((c) => c.slug === slug);

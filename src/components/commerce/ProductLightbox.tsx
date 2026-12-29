@@ -6,7 +6,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { ProductDTO } from "@/lib/products";
-import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
+import { TileButtons } from "@/components/commerce/BuyButtons";
 import { SitePrice } from "@/components/commerce/SitePrice";
 import { packGalleryAlt, packImageAlt } from "@/lib/seo";
 import { etsyImage } from "@/lib/etsy-image";
@@ -207,10 +207,7 @@ export function ProductLightbox({ product, onClose }: ProductLightboxProps) {
                 </div>
                 <SitePrice pack={product} className="shrink-0 text-xl" />
               </div>
-              <AddToCartButtons
-                pack={product}
-                variant="detail"
-              />
+              <TileButtons pack={product} />
             </div>
           </motion.div>
         </motion.div>

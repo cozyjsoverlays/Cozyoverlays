@@ -80,6 +80,7 @@ export const EXTRA_POSTS_2: BlogPost[] = [
   {
     slug: "how-often-should-you-stream",
     title: "How Often Should You Stream? A Schedule That Actually Grows You",
+    metaTitle: "How Often Should You Stream? A Schedule That Grows You",
     excerpt:
       "Consistency beats marathon sessions. Here's how to build a streaming schedule you can keep - and that helps you grow.",
     date: "May 16, 2026",
@@ -170,7 +171,7 @@ export const EXTRA_POSTS_2: BlogPost[] = [
     heroImage: IMG_DRAGON,
     body: [
       { paragraphs: ["Early viewers often land on your Starting Soon screen - and decide whether to wait. A great one keeps them around until you go live."] },
-      { heading: "Give them something to watch", paragraphs: ["A static image is dead air. An animated Starting Soon screen with gentle motion holds attention. Every [pack]("+SHOP+") includes one - see the [Dragon Sakura set](/shop/dragon-sakura-animated-stream-package)."] },
+      { heading: "Give them something to watch", paragraphs: ["A static image is dead air. An animated Starting Soon screen with gentle motion holds attention. Every [pack]("+SHOP+") includes one - see the [Dragon Sakura set](/shop/dragon-sakura-animated-stream-package). Only need the screens? Browse our [Starting Soon screens](/collections/starting-soon-screens)."] },
       { heading: "Add music and a countdown", paragraphs: ["Lofi and a timer make waiting feel intentional, not awkward. Pair it with a cozy animated scene for the full effect."] },
       { heading: "Tease what's coming", paragraphs: ["A line about today's stream gives people a reason to stay. Keep your visuals on-brand with a matching [overlay]("+SHOP+")."] },
     ],
@@ -230,7 +231,7 @@ export const EXTRA_POSTS_2: BlogPost[] = [
     heroImage: IMG_WOLF,
     body: [
       { paragraphs: ["Breaks are inevitable - dead air during them isn't. A warm, animated BRB screen keeps your stream feeling alive while you grab water."] },
-      { heading: "Keep it animated and on-brand", paragraphs: ["A looping scene with gentle motion beats a frozen image. Every [pack]("+SHOP+") includes a matching BRB screen so your break still looks intentional."] },
+      { heading: "Keep it animated and on-brand", paragraphs: ["A looping scene with gentle motion beats a frozen image. Every [pack]("+SHOP+") includes a matching BRB screen so your break still looks intentional. You can also get [BRB and Starting Soon screens](/collections/starting-soon-screens) on their own."] },
       { heading: "Add music and a timer", paragraphs: ["Lofi plus a 'back in 5' note tells viewers it's worth waiting."] },
       { heading: "Match it to your whole look", paragraphs: ["Your BRB should feel like the same world as your main overlay. Grab the full set on [Etsy]("+ETSY+")."] },
     ],

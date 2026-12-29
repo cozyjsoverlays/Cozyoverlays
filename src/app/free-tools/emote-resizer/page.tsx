@@ -68,6 +68,7 @@ export default function EmoteResizerPage() {
       <JsonLd data={appLd} />
       <JsonLd data={faqLd(FAQS)} />
       <ToolLayout
+        slug="emote-resizer"
         eyebrow="Free Tool"
         title={
           <>

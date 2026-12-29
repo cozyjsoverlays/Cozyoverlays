@@ -1,5 +1,6 @@
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
-import { getCatalogPacks, toCardProduct, type ProductDTO } from "@/lib/products";
+import { getCatalogPacks, type ProductDTO } from "@/lib/products";
+import { withRating, type RatedProduct } from "@/lib/reviews";
 import { packNoun, type PackType } from "@/lib/seo";
 
 /**
@@ -18,7 +19,7 @@ export const PACK_TYPES: Array<{ id: PackType; label: string }> = [
   { id: "panels", label: "Panels" },
 ];
 
-export interface MarketItem extends ProductDTO {
+export interface MarketItem extends RatedProduct {
   /** What the pack is, for the type filter. */
   type: PackType;
   /** Slugs of every collection it belongs to, for the theme filter. */
@@ -62,7 +63,7 @@ export function buildMarketData(products: ProductDTO[]): MarketData {
   const items: MarketItem[] = products.map((p) => {
     const themes = themesBySlug.get(p.slug) ?? [];
     return {
-      ...toCardProduct(p),
+      ...withRating(p),
       type: packNoun(p.name),
       themes,
       // Title and tags carry the seller's own keywords, so searching "crow"

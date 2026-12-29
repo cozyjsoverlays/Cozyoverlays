@@ -443,7 +443,7 @@ export const EXTRA_POSTS_4: BlogPost[] = [
       { heading: "Lofi is the default for a reason", paragraphs: ["It's unobtrusive, loops without fatigue, and fits cozy channels. It also doesn't fight your voice when you start talking over it."] },
       { heading: "Keep it quiet", paragraphs: ["Waiting music should sit noticeably below your voice level - around -25dB in OBS is a common starting point. If viewers reach for their volume slider, it's too loud."] },
       { heading: "Fade it when you start", paragraphs: ["Duck or stop the music when you switch to your Main scene. Music continuing under conversation is the most common audio annoyance on small streams."] },
-      { heading: "Match the sound to the screen", paragraphs: ["A rainy lofi bedroom scene with soft piano is a coherent moment; the same music over a neon cyberpunk screen isn't. Pick your [screens](" + SHOP + ") and your playlist together."] },
+      { heading: "Match the sound to the screen", paragraphs: ["A rainy lofi bedroom scene with soft piano is a coherent moment; the same music over a neon cyberpunk screen isn't. Pick your [Starting Soon screen](/collections/starting-soon-screens) and your playlist together."] },
     ],
     cta: shopCta("Screens worth waiting on", "Animated Starting Soon scenes that make the wait feel intentional."),
     resources: baseResources,

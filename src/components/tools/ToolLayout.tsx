@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import { getTool } from "@/lib/tools-config";
 
 interface ToolLayoutProps {
+  /** The tool's address under /free-tools/. */
+  slug: string;
   eyebrow?: string;
   title: ReactNode;
   subtitle: string;
@@ -13,7 +15,7 @@ interface ToolLayoutProps {
 }
 
 /** Shared page shell for every free tool: nav, cozy hero, breadcrumb, footer. */
-export function ToolLayout({ eyebrow = "Free Tool", title, subtitle, children }: ToolLayoutProps) {
+export function ToolLayout({ slug, eyebrow = "Free Tool", title, subtitle, children }: ToolLayoutProps) {
   return (
     <>
       <Nav />
@@ -21,12 +23,12 @@ export function ToolLayout({ eyebrow = "Free Tool", title, subtitle, children }:
         <section className="relative isolate overflow-hidden pb-6 pt-32 md:pt-40">
           <AuroraBackground />
           <div className="container-page max-w-4xl">
-            <Link
-              href="/free-tools"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
-            >
-              <ArrowLeft size={15} /> All free tools
-            </Link>
+            <Breadcrumbs
+              trail={[
+                { name: "Free Tools", path: "/free-tools/" },
+                { name: getTool(slug)?.name ?? eyebrow, path: `/free-tools/${slug}/` },
+              ]}
+            />
             <span className="mt-6 block text-xs font-bold uppercase tracking-[0.2em] text-lavender">
               {eyebrow}
             </span>

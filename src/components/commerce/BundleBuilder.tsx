@@ -45,7 +45,7 @@ export function BundleBuilder({ megas, packs }: BundleBuilderProps) {
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
           {megas.map((pack, i) => (
             <li key={pack.slug}>
-              <PackTile pack={pack} eager={i < 3} />
+              <PackTile pack={pack} eager={i < 3} buttons />
             </li>
           ))}
         </ul>
@@ -80,7 +80,7 @@ export function BundleBuilder({ megas, packs }: BundleBuilderProps) {
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
           {groups.slice(0, shown).map((g) => (
             <li key={g.key}>
-              <PackTile pack={g.lead} options={g.options} />
+              <PackTile pack={g.lead} options={g.options} buttons />
             </li>
           ))}
         </ul>

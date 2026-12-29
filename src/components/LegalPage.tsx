@@ -1,5 +1,6 @@
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 
 interface LegalSection {
@@ -8,10 +9,12 @@ interface LegalSection {
 }
 
 export function LegalPage({
+  path,
   title,
   updated,
   sections,
 }: {
+  path: string;
   title: string;
   updated: string;
   sections: LegalSection[];
@@ -23,7 +26,8 @@ export function LegalPage({
         <section className="relative isolate overflow-hidden pb-8 pt-36 md:pt-44">
           <AuroraBackground />
           <div className="container-page max-w-3xl">
-            <h1 className="text-[clamp(2rem,5vw,3rem)] font-extrabold leading-tight text-heading">
+            <Breadcrumbs trail={[{ name: title, path }]} />
+            <h1 className="mt-4 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-tight text-heading">
               {title}
             </h1>
             <p className="mt-3 text-sm text-muted">Last updated {updated}</p>

@@ -9,6 +9,7 @@ import { CustomCommission } from "@/components/CustomCommission";
 import { About } from "@/components/About";
 import { Tutorials } from "@/components/Tutorials";
 import { BlogTeaser } from "@/components/BlogTeaser";
+import { BestSellingRow } from "@/components/BestSellingRow";
 import { BundleOffers } from "@/components/BundleOffers";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
@@ -46,6 +47,7 @@ export default function HomePage() {
           tone="blue"
         />
         <TrustBar />
+        <BestSellingRow />
         <BundleOffers />
         <FeaturedShop />
         <Marquee

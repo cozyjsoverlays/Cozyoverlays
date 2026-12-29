@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, ArrowRight, ExternalLink, BookOpen } from "lucide-react";
+import { Clock, ArrowRight, ExternalLink, BookOpen } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { NewsletterCTA } from "@/components/NewsletterCTA";
 import { BlogCard } from "@/components/BlogCard";
 import { RichText } from "@/components/blog/RichText";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BLOG_POSTS, getPost } from "@/data/blog";
 import { SITE } from "@/data/site";
@@ -27,7 +28,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!post) return { title: "Post not found" };
   const image = post.heroImage ?? SITE.avatar;
   return {
-    title: metaTitle(post.title),
+    title: metaTitle(post.metaTitle ?? post.title),
     description: clip(post.excerpt, MAX_DESCRIPTION),
     keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}` },
@@ -88,12 +89,12 @@ export default function BlogPostPage({ params }: PageProps) {
             <AuroraBackground />
             <div className="container-page max-w-3xl">
               <Reveal>
-                <Link
-                  href="/blog"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
-                >
-                  <ArrowLeft size={15} /> All articles
-                </Link>
+                <Breadcrumbs
+                  trail={[
+                    { name: "Blog", path: "/blog/" },
+                    { name: post.title, path: `/blog/${post.slug}/` },
+                  ]}
+                />
                 <div className="mt-6 flex items-center gap-3 text-xs text-muted">
                   <span className="rounded-full border border-subtle bg-lavender/10 px-2.5 py-1 font-bold text-ink">
                     {post.tag}

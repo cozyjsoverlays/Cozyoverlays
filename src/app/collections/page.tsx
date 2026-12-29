@@ -5,6 +5,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Reveal } from "@/components/ui/Reveal";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
 import { getCatalogPacks } from "@/lib/products";
@@ -14,7 +15,7 @@ import { SHARE_IMAGE } from "@/lib/meta";
 import { etsyImage } from "@/lib/etsy-image";
 
 export const metadata: Metadata = {
-  title: "Animated Stream Overlays by Theme",
+  title: "Animated Twitch Overlays by Theme",
   description:
     "Browse animated Twitch, YouTube and Kick overlays by theme: sakura, witchy, cozy rooms, lofi, halloween, cats, foxes, frogs and more.",
   keywords: [
@@ -51,12 +52,12 @@ export default function CollectionsIndexPage() {
     "@type": "CollectionPage",
     name: "Overlay Collections",
     description: metadata.description,
-    url: `${SITE.url}/collections`,
+    url: `${SITE.url}/collections/`,
     hasPart: collections.map((c) => ({
       "@type": "CollectionPage",
       name: c.name,
       description: c.blurb,
-      url: `${SITE.url}/collections/${c.slug}`,
+      url: `${SITE.url}/collections/${c.slug}/`,
     })),
   };
 
@@ -69,11 +70,9 @@ export default function CollectionsIndexPage() {
           <AuroraBackground />
           <div className="container-page text-center">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
-                Collections
-              </span>
+              <Breadcrumbs center trail={[{ name: "Collections", path: "/collections/" }]} />
               <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
-                Find your <span className="gradient-text">theme</span>
+                Twitch overlays <span className="gradient-text">by theme</span>
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-body">
                 {collections.length} collections across {packs.length} animated

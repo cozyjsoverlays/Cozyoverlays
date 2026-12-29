@@ -75,9 +75,18 @@ function PackVideo({ product, src }: { product: ProductDTO; src: string }) {
 
   return (
     <>
+      {/* The videos are wider than the frame: the cover, blurred, fills the rest. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={etsyImage(product.image, "thumb")}
+        alt=""
+        aria-hidden
+        className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl brightness-75"
+      />
       <video
         ref={ref}
         src={src}
+        // Shown until the video plays, and all there is without motion.
         poster={etsyImage(product.image, "large")}
         muted
         loop
@@ -86,7 +95,7 @@ function PackVideo({ product, src }: { product: ProductDTO; src: string }) {
         onPlay={() => setPaused(false)}
         onPause={() => setPaused(true)}
         aria-label={`Animated preview of the ${product.name} stream overlay pack`}
-        className="absolute inset-0 h-full w-full bg-[#0d0814] object-contain"
+        className="absolute inset-0 h-full w-full object-contain"
       />
       <PauseButton
         paused={paused}

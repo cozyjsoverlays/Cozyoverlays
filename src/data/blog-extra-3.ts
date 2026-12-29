@@ -177,6 +177,7 @@ export const EXTRA_POSTS_3: BlogPost[] = [
   {
     slug: "stream-overlay-file-formats",
     title: "WEBM, GIF, PNG or MP4? The Right File Format for Stream Overlays",
+    metaTitle: "WEBM, GIF, PNG or MP4? File Formats for Stream Overlays",
     excerpt:
       "Only some formats keep transparency. Here's which to use for screens, alerts, emotes and panels - and what to avoid.",
     date: "Jul 14, 2026",
@@ -410,6 +411,7 @@ export const EXTRA_POSTS_3: BlogPost[] = [
   {
     slug: "streaming-with-a-slow-internet-connection",
     title: "Streaming With a Slow Internet Connection: What Actually Works",
+    metaTitle: "Streaming With Slow Internet: What Actually Works",
     excerpt:
       "You don't need fibre to stream. Here's how to get a stable stream out of a modest upload.",
     date: "Aug 5, 2026",

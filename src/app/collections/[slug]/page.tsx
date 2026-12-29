@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   COLLECTIONS,
   collectionHeading,
   collectionKeywords,
+  collectionTitle,
   getCollection,
   packsInCollection,
 } from "@/data/collections";
-import { getAllProductsSync, getCatalogPacks, toCardProduct } from "@/lib/products";
+import { getAllProductsSync, getCatalogPacks } from "@/lib/products";
+import { withRating } from "@/lib/reviews";
 import { collectionDescription, metaTitle } from "@/lib/meta";
 import { SITE } from "@/data/site";
 
@@ -33,7 +35,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   const description = collectionDescription(c.blurb, packs.length);
   const images = packs.slice(0, 1).map((p) => ({ url: p.image, alt: p.name }));
   return {
-    title: metaTitle(c.metaTitle ?? `Animated ${c.name}`),
+    title: metaTitle(collectionTitle(c)),
     description,
     keywords: collectionKeywords(c),
     alternates: { canonical: `/collections/${c.slug}` },
@@ -60,7 +62,7 @@ export default function CollectionPage({ params }: PageProps) {
   const slugs = new Set(packsInCollection(getCatalogPacks(), collection).map((p) => p.slug));
   const products = getAllProductsSync()
     .filter((p) => slugs.has(p.slug))
-    .map(toCardProduct);
+    .map(withRating);
   const [lead, highlight] = collectionHeading(collection.name);
 
   const collectionLd = {
@@ -79,12 +81,13 @@ export default function CollectionPage({ params }: PageProps) {
         <section className="relative isolate overflow-hidden pb-8 pt-36 md:pt-44">
           <AuroraBackground />
           <div className="container-page text-center">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
-            >
-              <ArrowLeft size={15} /> All packs
-            </Link>
+            <Breadcrumbs
+              center
+              trail={[
+                { name: "Collections", path: "/collections/" },
+                { name: collection.name, path: `/collections/${collection.slug}/` },
+              ]}
+            />
             <h1 className="title-pop mt-5 text-[clamp(2.2rem,6vw,3.6rem)] font-extrabold leading-tight text-heading">
               {lead}{" "}
               <span className="gradient-text">{highlight}</span>

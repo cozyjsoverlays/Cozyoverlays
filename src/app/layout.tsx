@@ -11,9 +11,11 @@ import {
   MODE_STORAGE_KEY,
   GA_ID,
   GA_HOSTS,
+  SITE_SALE_PERCENT,
 } from "@/data/site";
 import { REVIEW_SUMMARY } from "@/data/reviews";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
+import { QuickView } from "@/components/commerce/QuickView";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 const organizationLd = {
@@ -87,11 +89,10 @@ const displayFont = Cinzel({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "CozyOverlays - Animated Stream Overlay Packs for Twitch & More",
+    default: "Animated Twitch Overlays & Stream Overlays · CozyOverlays",
     template: "%s · CozyOverlays",
   },
-  description:
-    "Cozy, animated stream overlay packs for Twitch, YouTube, Kick & TikTok by CozyJsStudio. Etsy Star Seller · 4.9★ from 210 reviews · 1.6K+ sales · instant download.",
+  description: `Cozy animated Twitch overlays, alerts, panels & emotes for OBS, Kick, YouTube & TikTok. ${SITE_SALE_PERCENT}% off here. ${REVIEW_SUMMARY.average}★ from ${REVIEW_SUMMARY.count} Etsy reviews.`,
   keywords: [
     "stream overlays",
     "animated overlays",
@@ -167,6 +168,7 @@ if(m==='light'||m==='dark')d.dataset.theme=P[m];
         <JsonLd data={websiteLd} />
         {children}
         <CartDrawer />
+        <QuickView />
         <GoogleAnalytics gaId={GA_ID} />
       </body>
     </html>

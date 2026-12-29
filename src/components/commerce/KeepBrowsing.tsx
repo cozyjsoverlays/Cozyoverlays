@@ -1,18 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { ProductDTO } from "@/lib/products";
-import { ProductCard } from "@/components/commerce/ProductCard";
-import { ProductLightbox } from "@/components/commerce/ProductLightbox";
+import type { RatedProduct } from "@/lib/reviews";
+import { PackTile } from "@/components/commerce/PackTile";
 
 export interface BrowseGroup {
   id: string;
   title: string;
   /** Where the full set lives, when there is more than fits here. */
   href?: string;
-  products: ProductDTO[];
+  products: RatedProduct[];
 }
 
 /**
@@ -27,7 +26,6 @@ export interface BrowseGroup {
  * the first paint is never seen.
  */
 export function KeepBrowsing({ groups }: { groups: BrowseGroup[] }) {
-  const [active, setActive] = useState<ProductDTO | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -94,15 +92,13 @@ export function KeepBrowsing({ groups }: { groups: BrowseGroup[] }) {
             )}
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
             {group.products.map((product) => (
-              <ProductCard
-                key={product.slug}
-                product={product}
-                onOpenMedia={setActive}
-              />
+              <li key={product.slug}>
+                <PackTile pack={product} />
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
       ))}
 
@@ -114,8 +110,6 @@ export function KeepBrowsing({ groups }: { groups: BrowseGroup[] }) {
           Browse every pack <ArrowRight size={16} />
         </Link>
       </div>
-
-      <ProductLightbox product={active} onClose={() => setActive(null)} />
     </div>
   );
 }

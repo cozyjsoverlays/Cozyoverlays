@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function RefundPolicyPage() {
   return (
     <LegalPage
+      path="/refund-policy/"
       title="Refund Policy"
       updated="June 2026"
       sections={[

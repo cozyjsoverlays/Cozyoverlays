@@ -61,6 +61,8 @@ export interface Category {
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Search-result title, for a `title` that Google would cut. */
+  metaTitle?: string;
   excerpt: string;
   date: string;
   /** ISO date (YYYY-MM-DD) for SEO structured data + <time>. */

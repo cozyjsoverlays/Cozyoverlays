@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Home } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { BestSellerGrid } from "@/components/commerce/BestSellerGrid";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { COLLECTIONS } from "@/data/collections";
 import { SITE, THEME } from "@/data/site";
@@ -59,21 +59,10 @@ const pageLd = {
   },
 };
 
-const breadcrumbLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
-    { "@type": "ListItem", position: 2, name: "Collections", item: `${SITE.url}/collections/` },
-    { "@type": "ListItem", position: 3, name: "Best Sellers", item: URL },
-  ],
-};
-
 export default function BestSellersPage() {
   return (
     <>
       <JsonLd data={pageLd} />
-      <JsonLd data={breadcrumbLd} />
       <Nav />
       <main className="pt-20">
         {/* A night picture in both modes, so it takes the dark palette. */}
@@ -93,23 +82,12 @@ export default function BestSellersPage() {
             className="absolute inset-0 -z-10 bg-gradient-to-r from-paper/85 via-paper/45 to-paper/5"
           />
           <div className="container-page">
-            <nav aria-label="Breadcrumb">
-              <ol className="flex items-center gap-3 text-sm font-semibold text-ink">
-                <li>
-                  <Link href="/" aria-label="Home" className="block hover:text-pink">
-                    <Home size={18} aria-hidden />
-                  </Link>
-                </li>
-                <li aria-hidden className="text-body">/</li>
-                <li>
-                  <Link href="/collections" className="hover:text-pink">
-                    Collections
-                  </Link>
-                </li>
-                <li aria-hidden className="text-body">/</li>
-                <li aria-current="page">Best Sellers</li>
-              </ol>
-            </nav>
+            <Breadcrumbs
+              trail={[
+                { name: "Collections", path: "/collections/" },
+                { name: "Best Sellers", path: "/collections/best-sellers/" },
+              ]}
+            />
             <h1 className="mt-4 text-[clamp(2.8rem,8vw,5.5rem)] font-extrabold leading-none text-heading">
               Best Sellers
             </h1>

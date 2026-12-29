@@ -68,6 +68,7 @@ export default function OverlayBriefPage() {
       <JsonLd data={appLd} />
       <JsonLd data={faqLd(FAQS)} />
       <ToolLayout
+        slug="overlay-brief"
         eyebrow="Free Tool"
         title={
           <>

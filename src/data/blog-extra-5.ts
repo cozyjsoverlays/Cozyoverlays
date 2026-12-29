@@ -112,6 +112,7 @@ export const EXTRA_POSTS_5: BlogPost[] = [
   {
     slug: "streaming-on-youtube-vs-twitch",
     title: "Streaming on YouTube vs Twitch: Which Is Better for a Small Channel?",
+    metaTitle: "YouTube vs Twitch: Which Is Better for a Small Channel?",
     excerpt:
       "Discovery, monetization and community differ sharply. Here's how to choose based on your content.",
     date: "Oct 16, 2026",

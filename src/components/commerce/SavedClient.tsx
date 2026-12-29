@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Heart, Share2, Check, ArrowRight } from "lucide-react";
 import { getAllProductsSync, getCatalogPacks } from "@/lib/products";
+import { withRating } from "@/lib/reviews";
 import { useWishlist } from "@/lib/wishlist";
 import { useHydrated } from "@/lib/use-hydrated";
 import { ProductGrid } from "@/components/commerce/ProductGrid";
@@ -31,7 +32,8 @@ export function SavedClient() {
     const all = getAllProductsSync();
     return activeSlugs
       .map((s) => all.find((p) => p.slug === s))
-      .filter((p): p is NonNullable<typeof p> => Boolean(p));
+      .filter((p): p is NonNullable<typeof p> => Boolean(p))
+      .map(withRating);
   }, [activeSlugs]);
 
   function shareWishlist() {

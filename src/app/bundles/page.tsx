@@ -3,6 +3,7 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { BundleBuilder } from "@/components/commerce/BundleBuilder";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE, SITE_SALE_PERCENT } from "@/data/site";
 import { bundlePacks, megaBundles } from "@/lib/bundles";
@@ -15,7 +16,7 @@ const DESCRIPTION = `Build your own Twitch overlay bundle and save ${SITE_SALE_P
 const IMAGES = [{ url: MEGAS[0].image, alt: MEGAS[0].name }];
 
 export const metadata: Metadata = {
-  title: metaTitle("Twitch Overlay Bundles"),
+  title: metaTitle(`Twitch Overlay Bundles, ${SITE_SALE_PERCENT}% Off`),
   description: DESCRIPTION,
   keywords: [
     "twitch overlay bundle",
@@ -56,26 +57,17 @@ const pageLd = {
   },
 };
 
-const breadcrumbLd = {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}/` },
-    { "@type": "ListItem", position: 2, name: "Bundles", item: URL },
-  ],
-};
-
 export default function BundlesPage() {
   return (
     <>
       <JsonLd data={pageLd} />
-      <JsonLd data={breadcrumbLd} />
       <Nav />
       <main>
         <section className="relative isolate overflow-hidden pb-6 pt-32 md:pt-40">
           <AuroraBackground />
           <div className="container-page text-center">
-            <h1 className="title-pop text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
+            <Breadcrumbs center trail={[{ name: "Bundles", path: "/bundles/" }]} />
+            <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
               Bundle up, <span className="gradient-text">save {SITE_SALE_PERCENT}%</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-body">

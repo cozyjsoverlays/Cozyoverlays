@@ -1021,3 +1021,98 @@
     }
   }
 }
+
+/* ================================================================
+   THE QUICK VIEW (QuickView.tsx)
+   A sheet from the bottom on a phone, a two-column window elsewhere:
+   the photos stay put while the right side scrolls.
+   ================================================================ */
+.quick-view {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 92dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: rgb(var(--c-surface));
+  overflow: hidden;
+}
+.quick-view::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+html:has(.quick-view[open]) {
+  overflow: hidden;
+}
+.quick-view__body {
+  max-height: 92dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.quick-view__media {
+  padding: 0.75rem 0.75rem 0;
+}
+.quick-view__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.25rem 1.25rem 2rem;
+}
+@media (min-width: 768px) {
+  .quick-view {
+    inset: 0;
+    width: min(68rem, 94vw);
+    height: fit-content;
+    margin: auto;
+    border-radius: 1.75rem;
+  }
+  .quick-view__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .quick-view__media {
+    padding: 1.25rem 0 1.25rem 1.25rem;
+  }
+  .quick-view__info {
+    max-height: min(92dvh, 44rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2.25rem 2rem 2rem;
+  }
+  /* Keeps the price clear of the close button. */
+  .quick-view__info > :first-child {
+    padding-right: 2.25rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quick-view[open] {
+    animation: filter-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ================================================================
+   FOLDING SECTIONS (ProductDetails.tsx)
+   Plain <details>. Where the browser can animate to the height of the
+   content they glide open; elsewhere they simply open.
+   ================================================================ */
+.fold > summary::-webkit-details-marker {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold {
+    interpolate-size: allow-keywords;
+  }
+  .fold::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.3s allow-discrete;
+  }
+  .fold[open]::details-content {
+    height: auto;
+  }
+}

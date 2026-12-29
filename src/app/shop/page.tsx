@@ -6,14 +6,16 @@ import { buildMarketData } from "@/lib/marketplace";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Reveal } from "@/components/ui/Reveal";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { metaTitle } from "@/lib/meta";
 import { getAllProducts, getCatalogPacks } from "@/lib/products";
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
 import { SITE_SALE_PERCENT } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Shop - Animated Stream Overlay Packs",
+  title: metaTitle("OBS Overlays & Stream Overlay Packages"),
   description:
-    `Browse cozy, animated stream overlay packs for Twitch, YouTube, Kick & TikTok. ${SITE_SALE_PERCENT}% off every pack you buy here with PayPal, or buy on Etsy.`,
+    `Shop cozy animated OBS overlays and stream overlay packages for Twitch, YouTube, Kick & TikTok. ${SITE_SALE_PERCENT}% off every pack you buy here with PayPal, or buy on Etsy.`,
   alternates: { canonical: "/shop" },
 };
 
@@ -40,11 +42,9 @@ export default async function ShopPage() {
           <AuroraBackground />
           <div className="container-page text-center">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
-                The Shop
-              </span>
+              <Breadcrumbs center trail={[{ name: "Shop", path: "/shop/" }]} />
               <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
-                Every cozy pack,{" "}
+                Cozy stream overlays,{" "}
                 <span className="gradient-text">one click away</span>
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-body">

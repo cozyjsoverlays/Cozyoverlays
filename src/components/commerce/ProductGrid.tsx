@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, LayoutGroup } from "framer-motion";
-import type { ProductDTO } from "@/lib/products";
-import { ProductCard } from "@/components/commerce/ProductCard";
-import { ProductLightbox } from "@/components/commerce/ProductLightbox";
+import { PackTile } from "@/components/commerce/PackTile";
 import { clsx } from "@/lib/clsx";
 import { groupPacks } from "@/lib/group-packs";
+import type { RatedProduct } from "@/lib/reviews";
 
 export const PRODUCT_FILTERS: { id: string; label: string }[] = [
   { id: "all", label: "All" },
@@ -22,7 +20,7 @@ export const PRODUCT_FILTERS: { id: string; label: string }[] = [
 ];
 
 interface ProductGridProps {
-  products: ProductDTO[];
+  products: RatedProduct[];
   initialCategory?: string;
   /** Sync the active filter to the URL query (used on the /shop page). */
   syncUrl?: boolean;
@@ -44,7 +42,6 @@ export function ProductGrid({
     ? initialCategory
     : "all";
   const [filter, setFilter] = useState(validInitial);
-  const [active, setActive] = useState<ProductDTO | null>(null);
   const [count, setCount] = useState(pageSize ?? Infinity);
 
   // On the static /shop page, read the ?category= deep-link from the URL on
@@ -103,25 +100,18 @@ export function ProductGrid({
         </div>
       )}
 
-      <LayoutGroup>
-        <div
-          className={clsx(
-            "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
-            showFilters && "mt-10",
-          )}
-        >
-          <AnimatePresence mode="popLayout">
-            {visible.map((g) => (
-              <ProductCard
-                key={g.key}
-                product={g.lead}
-                options={g.options}
-                onOpenMedia={setActive}
-              />
-            ))}
-          </AnimatePresence>
-        </div>
-      </LayoutGroup>
+      <ul
+        className={clsx(
+          "grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4",
+          showFilters && "mt-10",
+        )}
+      >
+        {visible.map((g) => (
+          <li key={g.key}>
+            <PackTile pack={g.lead} options={g.options} />
+          </li>
+        ))}
+      </ul>
 
       {visible.length === 0 && (
         <p className="mt-10 text-center text-body">
@@ -143,8 +133,6 @@ export function ProductGrid({
           </span>
         </div>
       )}
-
-      <ProductLightbox product={active} onClose={() => setActive(null)} />
     </>
   );
 }

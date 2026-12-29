@@ -5,12 +5,13 @@ import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { BriefGenerator } from "@/components/tools/BriefGenerator";
 import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LINKS, SITE } from "@/data/site";
 import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Custom Animated Stream Overlay Commission",
+  title: "Custom Twitch Overlays & Emotes, Made for You",
   description:
     "Commission a fully custom animated overlay pack - screens, alerts, emotes and badges built around your character. Full bundle now $99.87.",
   alternates: { canonical: "/custom" },
@@ -61,12 +62,13 @@ export default function CustomPage() {
         <section className="relative isolate overflow-hidden pb-10 pt-32 md:pt-40">
           <AuroraBackground intense />
           <div className="container-page max-w-4xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-1.5 text-xs font-bold text-ink">
+            <Breadcrumbs center trail={[{ name: "Custom", path: "/custom/" }]} />
+            <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-1.5 text-xs font-bold text-ink">
               <Sparkles size={14} /> Custom Commission
             </span>
             <h1 className="title-pop mt-5 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
-              A cozy world built{" "}
-              <span className="gradient-text">just for your channel</span>
+              Custom Twitch overlays{" "}
+              <span className="gradient-text">built for your channel</span>
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-body">
               Your character, your palette, your vibe - a complete animated pack

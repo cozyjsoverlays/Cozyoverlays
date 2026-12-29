@@ -5,10 +5,11 @@ import { BlogCard } from "@/components/BlogCard";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { Reveal } from "@/components/ui/Reveal";
 import { NewsletterCTA } from "@/components/NewsletterCTA";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { BLOG_POSTS } from "@/data/blog";
 
 export const metadata: Metadata = {
-  title: "Blog - Stream Setup Guides & Studio Stories",
+  title: "Stream Setup Guides & OBS Tips",
   description:
     "Guides, tips, and behind-the-scenes stories from CozyJsStudio - OBS setup, choosing overlays, and the making of our cozy packs.",
   alternates: { canonical: "/blog" },
@@ -23,9 +24,7 @@ export default function BlogIndexPage() {
           <AuroraBackground />
           <div className="container-page text-center">
             <Reveal>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
-                The CozyOverlays Blog
-              </span>
+              <Breadcrumbs center trail={[{ name: "Blog", path: "/blog/" }]} />
               <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
                 Stream craft, <span className="gradient-text">cozy style</span>
               </h1>

@@ -4,6 +4,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ToolCTA } from "@/components/tools/ToolCTA";
 import { TOOLS, TOOL_CTA } from "@/lib/tools-config";
@@ -30,7 +31,7 @@ export default function FreeToolsPage() {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Free Tools for Streamers",
-    url: `${SITE.url}/free-tools`,
+    url: `${SITE.url}/free-tools/`,
     description:
       "Free, no-login browser tools for streamers by CozyJsStudio - emote & badge previewer, resizer and more.",
   };
@@ -43,9 +44,7 @@ export default function FreeToolsPage() {
         <section className="relative isolate overflow-hidden pb-8 pt-32 md:pt-40">
           <AuroraBackground />
           <div className="container-page max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
-              Free for streamers
-            </span>
+            <Breadcrumbs center trail={[{ name: "Free Tools", path: "/free-tools/" }]} />
             <h1 className="title-pop mt-4 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
               Free Tools for{" "}
               <span className="gradient-text">Streamers</span>

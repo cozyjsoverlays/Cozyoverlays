@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { Check, ArrowLeft, Shield, Mail, Download } from "lucide-react";
+import { BadgeCheck, Mail, ShieldCheck } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
@@ -11,29 +11,30 @@ import {
   KeepBrowsing,
   type BrowseGroup,
 } from "@/components/commerce/KeepBrowsing";
-import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
+import { BuyButtons } from "@/components/commerce/BuyButtons";
 import { PackReviews } from "@/components/commerce/PackReviews";
-import { SitePrice } from "@/components/commerce/SitePrice";
-import { StarRating } from "@/components/commerce/StarRating";
+import { PackTitle } from "@/components/commerce/PackTitle";
+import { PairsWellWith } from "@/components/commerce/PairsWellWith";
+import { ProductDetails } from "@/components/commerce/ProductDetails";
+import { ShareRow } from "@/components/commerce/ShareRow";
+import { StickyBuy } from "@/components/commerce/StickyBuy";
 import { VariantSwatches } from "@/components/commerce/VariantSwatches";
 import {
   getProductBySlug,
   getAllProducts,
   getCatalogPacks,
-  toCardProduct,
-  type ProductDTO,
 } from "@/lib/products";
-import { COLLECTIONS, packsInCollection } from "@/data/collections";
+import { COLLECTIONS, mainCollection, packsInCollection } from "@/data/collections";
 import { REVIEW_SUMMARY } from "@/data/reviews";
-import { reviewsForPack } from "@/lib/reviews";
+import { pairsFor } from "@/lib/pairs";
+import { reviewsForPack, withRating, type RatedProduct } from "@/lib/reviews";
 import { formatCents } from "@/lib/money";
-import { percentOff } from "@/lib/site-price";
 import { packsInBundle } from "@/lib/bundles";
 import { familyOf } from "@/data/families";
-import { COMPATIBILITY, LINKS, SITE } from "@/data/site";
+import { LINKS, SITE } from "@/data/site";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WishlistButton } from "@/components/commerce/WishlistButton";
-import { ShareButton } from "@/components/commerce/ShareButton";
 import { packKeywords } from "@/lib/seo";
 import { etsyImage } from "@/lib/etsy-image";
 import { MAX_DESCRIPTION, clip, metaTitle, packShortName, packTitles } from "@/lib/meta";
@@ -84,11 +85,11 @@ export async function generateMetadata({
   };
 }
 
-const INCLUDED = [
-  "Transparent .WEBM animated files",
-  "Static .PNG versions included",
-  "Sized for Twitch, YouTube, Kick & TikTok",
-  "Paid here: files by email. On Etsy: instant download",
+/** Said next to the buy buttons, where people hesitate. */
+const REASSURANCE = [
+  { icon: Mail, text: "Files by email after PayPal, instant download on Etsy" },
+  { icon: BadgeCheck, text: "Paid once, no subscription" },
+  { icon: ShieldCheck, text: "Secure PayPal checkout" },
 ];
 
 export default async function ProductDetailPage({
@@ -99,7 +100,8 @@ export default async function ProductDetailPage({
   const product = await getProductBySlug(params.slug);
   if (!product) notFound();
 
-  const all = (await getAllProducts()).map(toCardProduct);
+  const all = (await getAllProducts()).map(withRating);
+  const rated = withRating(product);
 
   // Every collection this pack belongs to. These links are what makes the
   // collection pages findable: without them each theme page is an island with
@@ -117,8 +119,8 @@ export default async function ProductDetailPage({
   // Versions of one design count as one: they link to each other already.
   const design = (slug: string) => familyOf(slug)?.id ?? slug;
   const used = new Set<string>([design(product.slug)]);
-  const take = (candidates: ProductDTO[], n: number) => {
-    const out: ProductDTO[] = [];
+  const take = (candidates: RatedProduct[], n: number) => {
+    const out: RatedProduct[] = [];
     for (const p of candidates) {
       if (out.length >= n) break;
       if (used.has(design(p.slug))) continue;
@@ -148,7 +150,7 @@ export default async function ProductDetailPage({
       title: `More ${product.category} packs`,
       products: take(
         all.filter((p) => p.category === product.category),
-        6,
+        4,
       ),
     },
     homeCollection
@@ -158,7 +160,7 @@ export default async function ProductDetailPage({
           href: `/collections/${homeCollection.slug}/`,
           products: take(
             all.filter((p) => collectionSlugs.has(p.slug)),
-            6,
+            4,
           ),
         }
       : null,
@@ -172,7 +174,7 @@ export default async function ProductDetailPage({
             Number(b.isNew) - Number(a.isNew) ||
             Number(b.bestseller) - Number(a.bestseller),
         ),
-        6,
+        4,
       ),
     },
   ].filter((g): g is BrowseGroup => g !== null && g.products.length > 0);
@@ -180,7 +182,6 @@ export default async function ProductDetailPage({
   const reviews = reviewsForPack(product.slug, product.category);
 
   const canonical = `${SITE.url}/shop/${product.slug}/`;
-  const saleOff = percentOff(product);
   // No rating here: Google does not accept ratings taken from another site.
   const productLd = {
     "@context": "https://schema.org",
@@ -202,120 +203,71 @@ export default async function ProductDetailPage({
       seller: { "@type": "Organization", name: SITE.name },
     },
   };
-  const breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
-      { "@type": "ListItem", position: 2, name: "Shop", item: `${SITE.url}/shop/` },
-      { "@type": "ListItem", position: 3, name: product.name, item: canonical },
-    ],
-  };
+  const theme = mainCollection(inCollections);
 
   return (
     <>
       <JsonLd data={productLd} />
-      <JsonLd data={breadcrumbLd} />
       <Nav />
       <main>
-        <section className="relative isolate overflow-hidden pb-12 pt-32 md:pt-40">
+        <section className="relative isolate pb-12 pt-32 md:pt-40">
           <AuroraBackground />
           <div className="container-page">
-            <Link
-              href="/shop"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
-            >
-              <ArrowLeft size={15} /> Back to shop
-            </Link>
+            <Breadcrumbs
+              trail={[
+                { name: "Shop", path: "/shop/" },
+                ...(theme ? [{ name: theme.name, path: `/collections/${theme.slug}/` }] : []),
+                {
+                  name: TITLES.get(product.slug) ?? product.name,
+                  path: `/shop/${product.slug}/`,
+                },
+              ]}
+            />
 
-            <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
-              {/* Gallery */}
-              <div>
+            <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
+              <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
                 <ProductGallery product={product} />
               </div>
 
-              {/* Details */}
-              <div>
-                <span className="flex flex-wrap items-center gap-2">
-                  {product.bestseller && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-lavender px-3 py-1 text-xs font-bold text-paper shadow-ink-sm">
-                      ★ Bestseller
-                    </span>
-                  )}
-                  {product.isNew && (
-                    <span className="rounded-full bg-pink px-3 py-1 text-xs font-bold text-paper">
-                      ✦ New
-                    </span>
-                  )}
-                  {saleOff !== null && (
-                    <span className="rounded-full bg-warm px-3 py-1 text-xs font-bold text-paper">
-                      Save {saleOff}%
-                    </span>
-                  )}
-                </span>
-                <h1 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] font-extrabold leading-tight text-heading">
-                  {product.name}
-                </h1>
-                <a
-                  href="#reviews"
-                  className="mt-3 inline-flex flex-wrap items-center gap-2 text-sm text-muted transition-colors hover:text-heading"
-                >
-                  <StarRating
-                    value={reviews.average ?? Number(REVIEW_SUMMARY.average)}
-                  />
-                  <span className="font-bold text-heading">
-                    {reviews.average?.toFixed(1) ?? REVIEW_SUMMARY.average}
-                  </span>
-                  {reviews.average !== null
-                    ? `${reviews.own.length} ${reviews.own.length === 1 ? "review" : "reviews"}`
-                    : `shop rating · ${REVIEW_SUMMARY.count} reviews on Etsy`}
-                </a>
-                <p className="mt-4 text-lg text-body">{product.description}</p>
+              <div className="flex min-w-0 flex-col gap-6">
+                <PackTitle
+                  pack={rated}
+                  reviewsHref="#reviews"
+                  heading={
+                    <h1 className="text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold leading-tight text-heading">
+                      {product.name}
+                    </h1>
+                  }
+                />
+                <p className="text-base leading-relaxed text-body">{product.description}</p>
 
-                <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <SitePrice pack={product} className="text-3xl" />
-                  <span className="text-sm text-muted">
-                    when you buy here, paid once. Etsy sets its own price.
-                  </span>
+                {family && <VariantSwatches slug={product.slug} size="page" />}
+
+                <div id="buy">
+                  <BuyButtons
+                    pack={{
+                      slug: rated.slug,
+                      name: product.name,
+                      image: rated.image,
+                      currency: rated.currency,
+                      sitePriceCents: rated.sitePriceCents,
+                      regularCents: rated.regularCents,
+                      etsyUrl: rated.etsyUrl,
+                    }}
+                  />
                 </div>
 
-                {family && (
-                  <div className="mt-6">
-                    <VariantSwatches slug={product.slug} size="page" />
+                <div className="flex items-center gap-3 border-t border-subtle pt-4">
+                  <WishlistButton slug={product.slug} name={product.name} variant="inline" />
+                  <div className="min-w-0 flex-1">
+                    <ShareRow slug={product.slug} name={product.name} image={product.image} />
                   </div>
-                )}
-
-                <div className="mt-6 flex items-start gap-2">
-                  <div className="flex-1">
-                    <AddToCartButtons
-                      pack={{
-                        slug: product.slug,
-                        name: product.name,
-                        image: product.image,
-                        currency: product.currency,
-                        sitePriceCents: product.sitePriceCents,
-                        regularCents: product.regularCents,
-                        etsyUrl: product.etsyUrl,
-                      }}
-                      variant="detail"
-                    />
-                  </div>
-                  <WishlistButton
-                    slug={product.slug}
-                    name={product.name}
-                    variant="inline"
-                  />
-                  <ShareButton
-                    slug={product.slug}
-                    name={product.name}
-                    image={product.image}
-                  />
                 </div>
 
                 {bundle && (
                   <Link
                     href={`/shop/${bundle.slug}`}
-                    className="mt-6 flex items-center gap-4 rounded-2xl border border-subtle bg-surface p-3 transition-colors hover:border-lavender"
+                    className="flex items-center gap-4 rounded-2xl border border-subtle bg-surface p-3 transition-colors hover:border-lavender"
                   >
                     <Image
                       src={etsyImage(bundle.image, "thumb")}
@@ -339,86 +291,16 @@ export default async function ProductDetailPage({
                   </Link>
                 )}
 
-                {/* Trust row */}
-                <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Mail size={14} className="text-burgundy" /> Files by email, or instant on Etsy
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Shield size={14} className="text-burgundy" /> Secure PayPal checkout
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Download size={14} className="text-burgundy" /> .WEBM + .PNG
-                  </span>
-                </div>
+                <PairsWellWith packs={pairsFor(product.slug, 2)} />
 
-                {/* What's included */}
-                <div className="mt-8 glass rounded-2xl p-6">
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-heading">
-                    What&apos;s included
-                  </h2>
-                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                    {[...product.features, ...INCLUDED].map((f) => (
-                      <li
-                        key={f}
-                        className="flex items-center gap-2 text-sm text-body"
-                      >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lavender/15 text-ink">
-                          <Check size={12} />
-                        </span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Compatibility */}
-                <div className="mt-6">
-                  <h2 className="text-xs font-bold uppercase tracking-wide text-muted">
-                    Works with
-                  </h2>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {COMPATIBILITY.map((c) => (
-                      <li
-                        key={c}
-                        className="rounded-full border border-subtle bg-surface/60 px-3 py-1.5 text-xs font-medium text-body"
-                      >
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Delivery, setup & license */}
-                <div className="mt-6 flex flex-col gap-2">
-                  <details className="group rounded-2xl border border-subtle bg-surface/40 p-4 open:bg-surface/60">
-                    <summary className="cursor-pointer list-none text-sm font-bold text-heading">
-                      📦 How delivery works
-                    </summary>
-                    <p className="mt-3 text-sm text-body">
-                      Nothing physical ships. Pay here with PayPal and we email
-                      the download link to your PayPal address, usually within a
-                      few hours. Buy on Etsy and the download is instant. Either
-                      way you get a PDF with a direct link to a Google Drive
-                      folder with the complete package (animated
-                      .WEBM with transparency, plus .PNG versions), ready to
-                      drop into OBS, Streamlabs or StreamElements.
-                    </p>
-                  </details>
-                  <details className="group rounded-2xl border border-subtle bg-surface/40 p-4 open:bg-surface/60">
-                    <summary className="cursor-pointer list-none text-sm font-bold text-heading">
-                      📜 License &amp; refunds
-                    </summary>
-                    <p className="mt-3 text-sm text-body">
-                      Licensed for personal use on your own channels - resale or
-                      redistribution isn&apos;t allowed. Because these are
-                      digital products, orders can&apos;t be refunded, but
-                      we&apos;ll always help fix any issue - message us and
-                      we&apos;ll make it right. Small tweak requests are often
-                      free.
-                    </p>
-                  </details>
-                </div>
+                <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-2xl bg-surface-2 px-5 py-1.5">
+                  {REASSURANCE.map(({ icon: Icon, text }) => (
+                    <li key={text} className="flex items-center gap-3 py-3 text-sm text-heading">
+                      <Icon size={18} strokeWidth={1.75} className="shrink-0 text-lavender" aria-hidden />
+                      {text}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
@@ -451,83 +333,12 @@ export default async function ProductDetailPage({
               </div>
             )}
 
-            {/* Full listing description, exactly as written on Etsy */}
-            {product.details && (
-              <div className="mt-14 max-w-3xl">
-                <h2 className="text-xl font-extrabold text-heading">
-                  About this pack
-                </h2>
-                {/* The exact Etsy title, visible, so a shopper who searches
-                    for it finds this page and can see it is the same pack. */}
-                {product.title !== product.name && (
-                  <p className="mt-3 text-sm text-muted">
-                    Listed on Etsy as: {product.title}
-                  </p>
-                )}
-                <div className="mt-5 flex flex-col gap-3">
-                  {product.details
-                    .split("\n")
-                    .map((line) => line.trim())
-                    .filter(Boolean)
-                    .map((line, i) => {
-                      const isBullet = /^[✅✔•\-*]/.test(line);
-                      const isHeading =
-                        !isBullet &&
-                        line.length < 60 &&
-                        /^[A-Z0-9][^a-z]*$|includes|package|what will you get/i.test(line);
-                      if (isBullet) {
-                        return (
-                          <p
-                            key={i}
-                            className="flex items-start gap-2 pl-1 text-sm text-body"
-                          >
-                            <Check
-                              size={16}
-                              className="mt-[3px] shrink-0 text-lavender"
-                              aria-hidden
-                            />
-                            <span>{line.replace(/^[✅✔•\-*]\s*/, "")}</span>
-                          </p>
-                        );
-                      }
-                      if (isHeading) {
-                        return (
-                          <h3
-                            key={i}
-                            className="mt-4 text-sm font-bold uppercase tracking-wide text-lavender"
-                          >
-                            {line}
-                          </h3>
-                        );
-                      }
-                      return (
-                        <p key={i} className="text-sm leading-relaxed text-body">
-                          {line}
-                        </p>
-                      );
-                    })}
-                </div>
-              </div>
-            )}
+          </div>
+        </section>
 
-            {/* Etsy listing tags - the shop's own keywords */}
-            {product.tags.length > 0 && (
-              <div className="mt-10 max-w-3xl">
-                <h2 className="text-xs font-bold uppercase tracking-wide text-muted">
-                  Tags
-                </h2>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {product.tags.map((t) => (
-                    <li
-                      key={t}
-                      className="rounded-full border border-subtle bg-surface/60 px-3 py-1.5 text-xs text-body"
-                    >
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+        <section className="border-t border-subtle py-14 md:py-20">
+          <div className="container-page">
+            <ProductDetails product={product} />
           </div>
         </section>
 
@@ -575,6 +386,17 @@ export default async function ProductDetailPage({
           </div>
         </section>
       </main>
+      <StickyBuy
+        watch="buy"
+        pack={{
+          slug: rated.slug,
+          name: product.name,
+          image: rated.image,
+          currency: rated.currency,
+          sitePriceCents: rated.sitePriceCents,
+          regularCents: rated.regularCents,
+        }}
+      />
       <Footer />
     </>
   );

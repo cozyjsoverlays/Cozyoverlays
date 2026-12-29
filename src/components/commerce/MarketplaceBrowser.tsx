@@ -2,8 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { ProductCard } from "@/components/commerce/ProductCard";
-import { ProductLightbox } from "@/components/commerce/ProductLightbox";
+import { PackTile } from "@/components/commerce/PackTile";
 import type { MarketData, MarketItem } from "@/lib/marketplace";
 import { groupPacks } from "@/lib/group-packs";
 import { SORTS, type SortId } from "@/lib/market-sorts";
@@ -56,7 +55,6 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
     sort: "featured",
   });
   const [shown, setShown] = useState(PAGE);
-  const [active, setActive] = useState<ProductDTO | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
 
   // A static export can't read searchParams on the server, so the URL is
@@ -263,11 +261,13 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
           </p>
         ) : (
           <>
-            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-3">
               {groups.slice(0, shown).map((g) => (
-                <ProductCard key={g.key} product={g.lead} options={g.options} onOpenMedia={setActive} />
+                <li key={g.key}>
+                  <PackTile pack={g.lead} options={g.options} />
+                </li>
               ))}
-            </div>
+            </ul>
             {shown < groups.length && (
               <div className="mt-10 text-center">
                 <button
@@ -316,8 +316,6 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
           </div>
         </div>
       )}
-
-      {active && <ProductLightbox product={active} onClose={() => setActive(null)} />}
     </div>
   );
 }

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <LegalPage
+      path="/terms/"
       title="Terms of Service"
       updated="June 2026"
       sections={[

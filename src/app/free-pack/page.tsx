@@ -4,11 +4,12 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { FreePackForm } from "@/components/marketing/FreePackForm";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { SITE } from "@/data/site";
 import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Free Stream Overlay Pack: Screens & 28 Panels",
+  title: "Free Stream Overlays & 28 Twitch Panels",
   description:
     "Grab the free Cozy Starter Pack: Starting Soon, Be Right Back, Ending and Offline screens plus 28 matching panels. Ready for OBS in minutes - emailed instantly.",
   alternates: { canonical: "/free-pack" },
@@ -38,11 +39,9 @@ export default function FreePackPage() {
         <section className="relative isolate overflow-hidden pb-16 pt-32 md:pt-44">
           <AuroraBackground intense />
           <div className="container-page max-w-3xl text-center">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
-              Free overlay drop
-            </span>
+            <Breadcrumbs center trail={[{ name: "Free pack", path: "/free-pack/" }]} />
             <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
-              Grab your free{" "}
+              Free stream overlays:{" "}
               <span className="gradient-text">Cozy Starter Pack</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-lg text-body">

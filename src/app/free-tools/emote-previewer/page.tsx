@@ -72,6 +72,7 @@ export default function EmotePreviewerPage() {
       <JsonLd data={appLd} />
       <JsonLd data={faqLd(FAQS)} />
       <ToolLayout
+        slug="emote-previewer"
         eyebrow="Free Tool"
         title={
           <>
