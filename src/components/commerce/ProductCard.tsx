@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -9,6 +8,7 @@ import type { ProductDTO } from "@/lib/products";
 import { formatCents } from "@/lib/money";
 import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
 import { WishlistButton } from "@/components/commerce/WishlistButton";
+import { useHoverPreview } from "@/components/commerce/useHoverPreview";
 import { packGalleryAlt } from "@/lib/seo";
 import { etsyImage } from "@/lib/etsy-image";
 
@@ -18,42 +18,13 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
-  const [hover, setHover] = useState(false);
-  const [frame, setFrame] = useState(0);
-  // The other photos are only needed for the hover slideshow. Rendering them up
-  // front put over 1,100 images in the HTML of the largest collection.
-  const [primed, setPrimed] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const photos = product.images.length ? product.images : [product.image];
-  const canFlip = !product.video && photos.length > 1;
+  const { hover, frame, primed, photos, canFlip, videoRef, onMouseEnter, onMouseLeave } =
+    useHoverPreview(product);
 
   const saleOff =
     product.compareAtCents && product.compareAtCents > product.priceCents
       ? Math.round(100 - (product.priceCents / product.compareAtCents) * 100)
       : null;
-
-  // Hovering plays the pack's own listing photos as a slideshow - a real
-  // preview of what's inside, without needing a video file.
-  useEffect(() => {
-    if (!hover || !canFlip) return;
-    const id = setInterval(() => setFrame((f) => (f + 1) % photos.length), 900);
-    return () => clearInterval(id);
-  }, [hover, canFlip, photos.length]);
-
-  const handleEnter = () => {
-    setHover(true);
-    setPrimed(true);
-    if (product.video && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      void videoRef.current.play().catch(() => {});
-    }
-  };
-  const handleLeave = () => {
-    setHover(false);
-    setFrame(0);
-    if (product.video && videoRef.current) videoRef.current.pause();
-  };
 
   return (
     <motion.article
@@ -62,8 +33,8 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
       className="ink-card ink-card-hover group relative flex flex-col overflow-hidden"
     >
       {/* The whole card is one link to the pack page. Interactive controls

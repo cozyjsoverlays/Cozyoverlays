@@ -25,7 +25,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE.url}/privacy/`, changeFrequency: "yearly", priority: 0.2 },
   ];
 
-  const collections: MetadataRoute.Sitemap = COLLECTIONS.map((c) => ({
+  const collections: MetadataRoute.Sitemap = [
+    { slug: "best-sellers" },
+    ...COLLECTIONS,
+  ].map((c) => ({
     url: `${SITE.url}/collections/${c.slug}/`,
     changeFrequency: "weekly",
     priority: 0.7,

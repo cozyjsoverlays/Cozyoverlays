@@ -968,3 +968,48 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* "Filter and sort" on the best sellers page: a side panel on a computer, a
+   sheet from the bottom on a phone. */
+.filter-panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: 85dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: rgb(var(--c-surface));
+}
+.filter-panel::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+.filter-panel > div {
+  max-height: 85dvh;
+}
+@media (min-width: 768px) {
+  .filter-panel {
+    inset: 0 0 0 auto;
+    width: 24rem;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 1.75rem 0 0 1.75rem;
+  }
+  .filter-panel > div {
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filter-panel[open] {
+    animation: filter-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes filter-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+}

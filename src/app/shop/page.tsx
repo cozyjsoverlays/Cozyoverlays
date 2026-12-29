@@ -68,6 +68,14 @@ export default async function ShopPage() {
               </Link>
             </div>
             <ul className="mt-3 flex flex-wrap gap-2">
+              <li>
+                <Link
+                  href="/collections/best-sellers"
+                  className="inline-flex items-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-on-primary"
+                >
+                  Best sellers
+                </Link>
+              </li>
               {collections.map((c) => (
                 <li key={c.slug}>
                   <Link

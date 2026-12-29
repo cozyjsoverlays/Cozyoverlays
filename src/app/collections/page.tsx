@@ -81,6 +81,12 @@ export default function CollectionsIndexPage() {
                 lofi bedrooms, forest nights - and everything matching is one
                 click away.
               </p>
+              <Link
+                href="/collections/best-sellers"
+                className="mt-6 inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary"
+              >
+                See the best sellers
+              </Link>
             </Reveal>
           </div>
         </section>

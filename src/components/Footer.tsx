@@ -123,6 +123,7 @@ export function Footer() {
                 {c.name} <span className="ml-1 text-xs text-body/80">{c.count}</span>
               </FooterLink>
             ))}
+            <FooterLink href="/collections/best-sellers">Best sellers</FooterLink>
             <FooterLink href="/collections">All collections</FooterLink>
             <FooterLink href="/shop">All packs</FooterLink>
           </FooterCol>
