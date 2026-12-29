@@ -8,13 +8,18 @@ import type { FaqEntry } from "@/lib/types";
  *   "collage" cream paper, heavy black outlines, flat purple/pink blocks
  *   "jelly"   soft pink game-console plastic with die-cut stickers
  *
+ *   "aurora-light"  the same design in light mode
+ *
+ * For the aurora pair this is also the mode a first-time visitor sees; the
+ * header switch moves between the two and remembers the choice.
+ *
  * It sets `data-theme` on <html>, which selects a palette in globals.css.
  * Every colour, border, shadow and headline treatment follows from it, and
  * the jelly theme's stickers and charms render only under that theme - so
  * changing this word really does restore a previous design, not a tinted
  * version of the current one.
  */
-export const THEME: "aurora" | "collage" | "jelly" | "aurora-light" = "aurora";
+export const THEME: "aurora" | "collage" | "jelly" | "aurora-light" = "aurora-light";
 
 /**
  * The two themes the header's dark/light switch moves between.
