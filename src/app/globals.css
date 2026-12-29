@@ -328,6 +328,77 @@
 
 @layer components {
   /* ================================================================
+     THE PACK PREVIEW REEL (PackPreview.tsx)
+     Each photo gets one slow camera move, whose start and end are set
+     inline; the reel moves on when that animation ends. So pausing the
+     animation pauses the whole reel.
+     ================================================================ */
+  /* With a mouse, the controls wait for it, so they never sit on the artwork.
+     Touch screens have no hover, so there they stay visible. */
+  @media (hover: hover) {
+    .preview-control {
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .group:hover .preview-control,
+    .group:focus-within .preview-control {
+      opacity: 1;
+    }
+  }
+  .reel-shot {
+    animation: reel-in 0.6s ease-out both;
+  }
+  .reel-move {
+    animation: reel-move 3.2s ease-in-out both;
+    will-change: transform;
+  }
+  .reel-bar {
+    animation: reel-bar 3.2s linear both;
+  }
+  .reel-still .reel-shot,
+  .reel-still .reel-move,
+  .reel-still .reel-bar {
+    animation-play-state: paused;
+  }
+  @keyframes reel-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes reel-move {
+    from {
+      transform: var(--from);
+    }
+    to {
+      transform: var(--to);
+    }
+  }
+  @keyframes reel-bar {
+    from {
+      width: 0;
+    }
+    to {
+      width: 100%;
+    }
+  }
+
+  /* The same idea on a shop card whose listing has a single photo. */
+  .cover-tour {
+    animation: cover-tour 9s ease-in-out infinite;
+  }
+  @keyframes cover-tour {
+    25% {
+      transform: translate(28%, 24%) scale(1.6);
+    }
+    50% {
+      transform: translate(-28%, 22%) scale(1.6);
+    }
+    75% {
+      transform: translate(10%, -28%) scale(1.6);
+    }
+  }
+
+  /* ================================================================
      THE FOOTER'S NIGHT SKY
      The element carries data-theme="aurora", which redefines the colour
      channels; the solid aliases were already resolved on :root, so the two

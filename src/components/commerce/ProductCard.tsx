@@ -97,7 +97,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className={`object-contain transition-opacity duration-500 ${
               i === (hover && canFlip ? frame : 0) ? "opacity-100" : "opacity-0"
-            } ${hover && !canFlip && !product.video ? "scale-[1.04]" : "scale-100"} transition-transform`}
+            } ${hover && !canFlip && !product.video ? "cover-tour" : ""}`}
             priority={false}
           />
         ))}
@@ -150,6 +150,12 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
           {product.video ? <Play size={12} /> : <Maximize2 size={12} />}
           {product.video ? "Preview" : "Expand"}
         </button>
+
+        {product.video && (
+          <span className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1 rounded-full border-2 border-ink bg-surface px-2.5 py-1 text-[11px] font-extrabold text-ink">
+            <Play size={11} fill="currentColor" /> Video
+          </span>
+        )}
 
         {/* Photo counter, so people know there's more to see */}
         {canFlip && (

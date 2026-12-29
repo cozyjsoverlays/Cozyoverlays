@@ -1,6 +1,7 @@
 import { PACKS } from "@/data/packs";
 import rssPacks from "@/data/rss-packs.json";
 import packMedia from "@/data/pack-media.json";
+import packVideos from "@/data/pack-videos.json";
 import type { Pack } from "@/lib/types";
 import { packTags } from "@/lib/seo";
 import { affiliateEtsyUrl } from "@/lib/etsy-url";
@@ -163,6 +164,13 @@ const MEDIA = packMedia as Record<
   { images?: string[]; video?: string | null }
 >;
 
+/**
+ * The shop's own preview videos, by pack slug. The files are in
+ * public/previews: silent, 960px wide, about 2 MB each. To add one, put
+ * <slug>.mp4 there and a line in the JSON.
+ */
+const VIDEOS = packVideos as Record<string, string>;
+
 function mediaFor(etsy: string | undefined) {
   const id = String(etsy ?? "").match(/\/listing\/(\d+)/)?.[1];
   return id ? MEDIA[id] : undefined;
@@ -193,7 +201,7 @@ function packToDTO(p: Pack): ProductDTO {
     currency: "USD",
     image: p.image,
     images: images.length ? images : [p.image],
-    video: p.video ?? extra?.video ?? null,
+    video: p.video ?? VIDEOS[p.slug] ?? extra?.video ?? null,
     features: p.features,
     bestseller: p.bestseller ?? false,
     isNew: p.isNew ?? false,
