@@ -144,10 +144,13 @@
 
   --c-lavender: 176 136 255; /* #B088FF                     */
   --c-pink: 255 107 214; /* #FF6BD6                         */
-  --c-cyan: 70 229 255; /* #46E5FF                          */
-  --c-blue: 70 229 255; /* alias                            */
-  --c-burgundy: 70 229 255; /* the original price accent    */
-  --c-warm: 70 229 255; /* alias                            */
+  /* The third accent was a turquoise, #46E5FF. It is the brand purple now,
+     so the palette runs on purple and pink alone. Prices moved with it:
+     they were on this token, not on a colour of their own. */
+  --c-cyan: 176 136 255; /* #B088FF                         */
+  --c-blue: 176 136 255; /* alias                           */
+  --c-burgundy: 176 136 255; /* prices                      */
+  --c-warm: 176 136 255; /* alias                           */
   --c-plum: 176 136 255;
 
   --c-primary: 176 136 255;
@@ -167,13 +170,13 @@
   --sh: 0 10px 30px -10px rgb(0 0 0 / 0.65);
   --sh-lg: 0 24px 60px -16px rgb(0 0 0 / 0.7);
   --sh-pink: 0 10px 30px -10px rgb(255 107 214 / 0.35);
-  --sh-cyan: 0 10px 30px -10px rgb(70 229 255 / 0.3);
+  --sh-cyan: 0 10px 30px -10px rgb(176 136 255 / 0.3);
 
   --btn-lip: 0 0 0 0 rgb(0 0 0 / 0);
   --btn-lip-down: 0 0 0 0 rgb(0 0 0 / 0);
 
   --card-face: linear-gradient(180deg, rgb(26 18 48 / 0.7) 0%, rgb(19 13 38 / 0.55) 100%);
-  --accent-gradient: linear-gradient(120deg, #b088ff 0%, #ff6bd6 55%, #46e5ff 100%);
+  --accent-gradient: linear-gradient(120deg, #b088ff 0%, #ff6bd6 55%, #b088ff 100%);
 
   /* No carved headline here - the original relied on the gradient, not an
      outline, so the fill is plain and the stroke is switched off below. */
@@ -198,15 +201,16 @@
   --c-muted: 103 92 125; /* #675C7D  5.8:1                             */
 
   /* The original accents, lightness lowered and nothing else touched.
-     #B088FF, #FF6BD6 and #46E5FF read at 2.5, 2.4 and 1.4 to 1 on a pale
-     page, so they cannot carry text here; these keep their hue and
-     saturation exactly and drop only in lightness until they can. */
+     #B088FF and #FF6BD6 read at 2.5 and 2.4 to 1 on a pale page, so they
+     cannot carry text here; these keep their hue and saturation exactly
+     and drop only in lightness until they can. */
   --c-lavender: 126 60 255; /* #7E3CFF  hue 260, was #B088FF   4.98:1  */
   --c-pink: 203 0 147; /* #CB0093       hue 317, was #FF6BD6   5.00:1  */
-  --c-cyan: 0 118 138; /* #00768A       hue 188, was #46E5FF   5.01:1  */
-  --c-blue: 0 118 138;
-  --c-burgundy: 203 0 147; /* prices                                   */
-  --c-warm: 203 0 147;
+  /* Was the light-mode turquoise; purple here too, and prices with it. */
+  --c-cyan: 126 60 255; /* #7E3CFF                              4.98:1  */
+  --c-blue: 126 60 255;
+  --c-burgundy: 126 60 255; /* prices                                   */
+  --c-warm: 126 60 255;
   --c-plum: 126 60 255;
 
   --c-primary: 126 60 255;
@@ -224,7 +228,7 @@
   --sh: 0 10px 30px -10px rgb(var(--shade) / 0.16);
   --sh-lg: 0 24px 60px -16px rgb(var(--shade) / 0.2);
   --sh-pink: 0 10px 30px -10px rgb(203 0 147 / 0.22);
-  --sh-cyan: 0 10px 30px -10px rgb(0 118 138 / 0.2);
+  --sh-cyan: 0 10px 30px -10px rgb(126 60 255 / 0.2);
 
   --btn-lip: 0 0 0 0 rgb(0 0 0 / 0);
   --btn-lip-down: 0 0 0 0 rgb(0 0 0 / 0);
@@ -233,7 +237,7 @@
   /* The same three stops as the dark theme, at their light-mode lightness,
      so the headline runs through the brand's own purple, magenta and cyan
      rather than through three substitutes. */
-  --accent-gradient: linear-gradient(120deg, #7e3cff 0%, #cb0093 55%, #00768a 100%);
+  --accent-gradient: linear-gradient(120deg, #7e3cff 0%, #cb0093 55%, #7e3cff 100%);
 
   --title-fill: #1a1026;
   --title-stroke: 26 16 38;
