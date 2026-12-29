@@ -6,7 +6,7 @@ import { CheckoutClient } from "@/components/commerce/CheckoutClient";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Pay securely and download your cozy overlay packs instantly.",
+  description: "Pay securely with PayPal for your cozy overlay packs.",
   alternates: { canonical: "/checkout" },
   robots: { index: false, follow: false },
 };
@@ -23,7 +23,7 @@ export default function CheckoutPage() {
               <span className="gradient-text">Checkout</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-body">
-              Pay with PayPal. Your packs arrive as an instant download.
+              Pay with PayPal. We email your packs to your PayPal address, usually within a few hours.
             </p>
           </div>
         </section>

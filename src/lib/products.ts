@@ -6,6 +6,7 @@ import type { Pack } from "@/lib/types";
 import { packTags } from "@/lib/seo";
 import { affiliateEtsyUrl } from "@/lib/etsy-url";
 import { packDescription } from "@/lib/meta";
+import { sitePrice } from "@/lib/site-price";
 
 /** Etsy listing id from a pack's buy URL (null when it falls back to the shop). */
 function listingId(etsy?: string): string | null {
@@ -54,6 +55,7 @@ const ALL_PACKS: Pack[] = (() => {
     tags: a.tags?.length ? a.tags : b.tags,
     images: (a.images?.length ?? 0) >= (b.images?.length ?? 0) ? a.images : b.images,
     compareAt: a.compareAt ?? b.compareAt,
+    feedPrice: a.feedPrice && b.feedPrice,
     isNew: a.isNew || b.isNew,
     bestseller: a.bestseller || b.bestseller,
   });
@@ -100,6 +102,10 @@ export interface ProductDTO {
   priceCents: number;
   /** Original price in cents when the pack is on sale (strikethrough framing). */
   compareAtCents: number | null;
+  /** The price before any sale. */
+  regularCents: number;
+  /** The price when bought on this site. */
+  sitePriceCents: number;
   currency: string;
   image: string;
   /** All listing photos, first is the cover. */
@@ -185,6 +191,9 @@ function packToDTO(p: Pack): ProductDTO {
       ? (p.images ?? [])
       : (extra?.images ?? []);
 
+  const priceCents = priceToCents(p.price);
+  const compareAtCents = p.compareAt ? priceToCents(p.compareAt) : null;
+
   return {
     id: p.slug,
     slug: p.slug,
@@ -196,8 +205,13 @@ function packToDTO(p: Pack): ProductDTO {
     description: packDescription(p),
     details: p.details ?? standardDetails(p),
     tags: p.tags?.length ? p.tags : packTags(p.name, p.category),
-    priceCents: priceToCents(p.price),
-    compareAtCents: p.compareAt ? priceToCents(p.compareAt) : null,
+    priceCents,
+    compareAtCents,
+    ...sitePrice({
+      priceCents,
+      compareAtCents,
+      noSale: p.feedPrice || p.slug.startsWith("custom-"),
+    }),
     currency: "USD",
     image: p.image,
     images: images.length ? images : [p.image],

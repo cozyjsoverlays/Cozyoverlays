@@ -3,8 +3,9 @@
 import { useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import type { BestSeller } from "@/lib/best-sellers";
-import { BestSellerCard } from "@/components/commerce/BestSellerCard";
+import { PackTile } from "@/components/commerce/PackTile";
 import { PRODUCT_FILTERS } from "@/components/commerce/ProductGrid";
+import { percentOff } from "@/lib/site-price";
 
 const SORTS = {
   best: "Most reviewed",
@@ -17,8 +18,8 @@ type Sort = keyof typeof SORTS;
 const COMPARE: Record<Sort, ((a: BestSeller, b: BestSeller) => number) | null> = {
   best: null, // the order the page arrives in
   rating: (a, b) => b.rating - a.rating || b.reviewCount - a.reviewCount,
-  low: (a, b) => a.priceCents - b.priceCents,
-  high: (a, b) => b.priceCents - a.priceCents,
+  low: (a, b) => a.sitePriceCents - b.sitePriceCents,
+  high: (a, b) => b.sitePriceCents - a.sitePriceCents,
 };
 
 export function BestSellerGrid({ packs }: { packs: BestSeller[] }) {
@@ -34,7 +35,7 @@ export function BestSellerGrid({ packs }: { packs: BestSeller[] }) {
 
   const shown = packs.filter(
     (p) =>
-      (!saleOnly || p.saleOff !== null) &&
+      (!saleOnly || percentOff(p) !== null) &&
       (themes.length === 0 || themes.includes(p.category)),
   );
   const compare = COMPARE[sort];
@@ -49,10 +50,11 @@ export function BestSellerGrid({ packs }: { packs: BestSeller[] }) {
 
   return (
     <div>
+      <h2 className="sr-only">Packs</h2>
       <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
         {shown.map((pack, i) => (
           <li key={pack.slug}>
-            <BestSellerCard pack={pack} eager={i < 4} />
+            <PackTile pack={pack} eager={i < 4} />
           </li>
         ))}
       </ul>

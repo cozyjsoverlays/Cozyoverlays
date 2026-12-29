@@ -14,7 +14,7 @@ export function CartButton() {
     <button
       type="button"
       onClick={openCart}
-      aria-label={`Open cart${showCount ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
+      aria-label={`Open your bundle${showCount ? `, ${count} item${count > 1 ? "s" : ""}` : ""}`}
       className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-subtle text-body transition-all hover:border-lavender/40 hover:text-heading hover:shadow-ink-sm"
     >
       <ShoppingBag size={18} />

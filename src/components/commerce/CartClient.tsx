@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Trash2, ArrowRight, ShoppingBag } from "lucide-react";
-import { useCart, cartSubtotalCents } from "@/store/cart";
+import { cartRegularCents, cartSubtotalCents, useCart } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 import { formatCents } from "@/lib/money";
 import { packThumbAlt } from "@/lib/seo";
@@ -20,7 +20,7 @@ export function CartClient() {
   const hydrated = useHydrated();
 
   if (!hydrated) {
-    return <div className="py-20 text-center text-muted">Loading your cart...</div>;
+    return <div className="py-20 text-center text-muted">Loading your bundle...</div>;
   }
 
   if (items.length === 0) {
@@ -29,19 +29,20 @@ export function CartClient() {
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface-2 text-muted">
           <ShoppingBag size={28} />
         </span>
-        <h2 className="mt-5 text-xl font-extrabold text-heading">Your cart is empty</h2>
+        <h2 className="mt-5 text-xl font-extrabold text-heading">Your bundle is empty</h2>
         <p className="mt-2 text-body">Find a cozy world for your channel.</p>
         <Link
-          href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold shadow-ink-sm"
+          href="/bundles"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm"
         >
-          Browse all packs <ArrowRight size={16} />
+          Build your bundle <ArrowRight size={16} />
         </Link>
       </div>
     );
   }
 
   const subtotal = cartSubtotalCents(items);
+  const regular = cartRegularCents(items);
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
@@ -70,15 +71,20 @@ export function CartClient() {
               >
                 {i.name}
               </Link>
-              <p className="mt-1 text-xs text-muted">Instant digital download</p>
+              <p className="mt-1 text-xs text-muted">Digital download, sent by email</p>
             </div>
-            <span className="shrink-0 font-extrabold text-heading">
-              {formatCents(i.priceCents, i.currency)}
+            <span className="flex shrink-0 flex-col items-end">
+              <span className="font-extrabold text-heading">
+                {formatCents(i.priceCents, i.currency)}
+              </span>
+              {i.regularCents > i.priceCents && (
+                <s className="text-xs text-muted">{formatCents(i.regularCents, i.currency)}</s>
+              )}
             </span>
             <button
               type="button"
               onClick={() => remove(i.slug)}
-              aria-label={`Remove ${i.name} from cart`}
+              aria-label={`Remove ${i.name}`}
               className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-burgundy"
             >
               <Trash2 size={16} />
@@ -91,7 +97,7 @@ export function CartClient() {
             onClick={clear}
             className="text-xs font-bold text-muted hover:text-burgundy"
           >
-            Clear cart
+            Empty the bundle
           </button>
         </li>
       </ul>
@@ -103,11 +109,17 @@ export function CartClient() {
             <dt>
               {items.length} pack{items.length === 1 ? "" : "s"}
             </dt>
-            <dd>{formatCents(subtotal)}</dd>
+            <dd>{formatCents(regular)}</dd>
           </div>
+          {regular > subtotal && (
+            <div className="flex justify-between text-body">
+              <dt>You save</dt>
+              <dd className="font-semibold text-burgundy">-{formatCents(regular - subtotal)}</dd>
+            </div>
+          )}
           <div className="flex justify-between text-body">
             <dt>Delivery</dt>
-            <dd className="text-burgundy">Instant download</dd>
+            <dd>By email, a few hours</dd>
           </div>
         </dl>
         <div className="mt-4 flex items-baseline justify-between border-t border-subtle pt-4">
@@ -116,15 +128,15 @@ export function CartClient() {
         </div>
         <Link
           href="/checkout"
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold shadow-ink-sm"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm"
         >
           Checkout <ArrowRight size={16} />
         </Link>
         <Link
-          href="/shop"
+          href="/bundles"
           className="mt-3 block text-center text-xs font-bold text-lavender hover:text-burgundy"
         >
-          Keep browsing
+          Add more packs
         </Link>
       </aside>
     </div>

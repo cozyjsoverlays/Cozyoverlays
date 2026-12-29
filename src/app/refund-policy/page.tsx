@@ -17,7 +17,7 @@ export default function RefundPolicyPage() {
         {
           heading: "Digital goods are non-refundable",
           body: [
-            "Every product sold on CozyOverlays is an instant digital download. Because the files are delivered immediately and cannot be returned, all sales are final once a download link has been accessed.",
+            "Every product sold on CozyOverlays is a digital download. Because digital files cannot be returned, all sales are final once a download link has been accessed.",
           ],
         },
         {

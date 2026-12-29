@@ -9,12 +9,13 @@ import { CustomCommission } from "@/components/CustomCommission";
 import { About } from "@/components/About";
 import { Tutorials } from "@/components/Tutorials";
 import { BlogTeaser } from "@/components/BlogTeaser";
+import { BundleOffers } from "@/components/BundleOffers";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Marquee } from "@/components/ui/Marquee";
 import { getAllProductsSync } from "@/lib/products";
-import { FAQ as FAQ_DATA } from "@/data/site";
+import { FAQ as FAQ_DATA, SITE_SALE_PERCENT } from "@/data/site";
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -41,10 +42,11 @@ export default function HomePage() {
       <main>
         <Hero shots={shots} />
         <Marquee
-          items={["Own it", "Brand it", "Stream it", "Instant download", "OBS ready"]}
+          items={["Own it", "Brand it", "Stream it", `Save ${SITE_SALE_PERCENT}% here`, "OBS ready"]}
           tone="blue"
         />
         <TrustBar />
+        <BundleOffers />
         <FeaturedShop />
         <Marquee
           items={["Animated screens", "Alerts", "Panels", "Emotes", "Badges", "Twitch · Kick · YouTube"]}

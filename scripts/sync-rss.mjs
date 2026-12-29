@@ -192,6 +192,10 @@ async function main() {
       title: title.replace(/\s+by CozyJsStudio\s*$/i, "").trim(),
       category,
       price,
+      // The feed gives the price of the day, which may already be a sale
+      // price. The site sale stays off until someone puts the regular price
+      // in and removes this line.
+      feedPrice: true,
       description: describe(name),
       image,
       etsy: `${SHOP_URL}/listing/${id}`,

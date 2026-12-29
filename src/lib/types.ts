@@ -25,6 +25,8 @@ export interface Pack {
   price: string;
   /** Original price for sale framing (strikethrough + % badge). */
   compareAt?: string;
+  /** `price` came from Etsy's feed and may already be reduced: no site sale. */
+  feedPrice?: boolean;
   /** Short summary shown on cards. */
   description: string;
   /** Full listing description from Etsy, newline-separated. */

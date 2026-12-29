@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE.url}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE.url}/shop/`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE.url}/bundles/`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE.url}/collections/`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE.url}/custom/`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE.url}/free-pack/`, changeFrequency: "monthly", priority: 0.7 },

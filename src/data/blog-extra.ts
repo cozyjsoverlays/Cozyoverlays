@@ -18,9 +18,9 @@ const IMG_CAT =
 const IMG_DRAGON =
   "https://i.etsystatic.com/61635066/r/il/be4ff6/7769904430/il_fullxfull.7769904430_keij.jpg";
 const IMG_WOLF =
-  "https://i.etsystatic.com/61635066/r/il/f04082/8010234087/il_fullxfull.8010234087_3v2u.jpg";
+  "https://i.etsystatic.com/61635066/r/il/9142b4/8041950575/il_fullxfull.8041950575_he6k.jpg";
 const IMG_GOTHIC =
-  "https://i.etsystatic.com/61635066/r/il/f3bb2b/7580540193/il_fullxfull.7580540193_qr8u.jpg";
+  "https://i.etsystatic.com/61635066/r/il/83b48a/8034034919/il_fullxfull.8034034919_cea7.jpg";
 
 const shopCta = (heading: string, text: string) => ({
   heading,

@@ -1,123 +1,98 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { ShoppingCart, Check, Zap, ArrowUpRight } from "lucide-react";
-import { useCart, type CartItem } from "@/store/cart";
+import { ArrowUpRight, Check, Plus } from "lucide-react";
+import { cartItem, useCart, type BundlePack } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 import { clsx } from "@/lib/clsx";
-import { BUY_ON_ETSY, ETSY_SHOP_URL, PAYPAL_CLIENT_ID } from "@/data/site";
+import { ETSY_SHOP_URL, PAYPAL_CLIENT_ID } from "@/data/site";
 import { EtsyIcon } from "@/components/icons";
 
 interface AddToCartButtonsProps {
-  item: CartItem;
-  /** "card" = compact buttons for grid; "detail" = larger for product page. */
-  variant?: "card" | "detail";
-  /** This pack's Etsy listing URL (used when BUY_ON_ETSY is on). */
-  etsyUrl?: string | null;
+  pack: BundlePack & { etsyUrl: string | null };
+  /** "card": stacked in a grid card. "detail": side by side on a pack page.
+   *  "compact": the bundle button with a round Etsy button beside it, or under
+   *  it on a phone, where two cards share the width. */
+  variant?: "card" | "detail" | "compact";
 }
 
-export function AddToCartButtons({
-  item,
-  variant = "card",
-  etsyUrl,
-}: AddToCartButtonsProps) {
-  const router = useRouter();
+/**
+ * Buying here comes first: "Add to bundle" fills the basket that is paid with
+ * PayPal at the site price. Etsy stays one click away. Without a PayPal id
+ * there is nothing to pay with, so only the Etsy button shows.
+ */
+export function AddToCartButtons({ pack, variant = "card" }: AddToCartButtonsProps) {
   const add = useCart((s) => s.add);
-  const inCart = useCart((s) => s.items.some((i) => i.slug === item.slug));
+  const remove = useCart((s) => s.remove);
+  const openCart = useCart((s) => s.openCart);
+  const onPage = useCart((s) => s.onPage);
+  const inBundle = useCart((s) => s.items.some((i) => i.slug === pack.slug));
   const hydrated = useHydrated();
 
-  const added = hydrated && inCart;
-
-  const buyNow = () => {
-    add(item);
-    router.push("/checkout");
-  };
-
-  const large = variant === "detail";
-
-  // Etsy mode: "Buy on Etsy" opens the listing. Alongside it, "Add to Cart"
-  // feeds the on-site basket so a shopper can take several packs through one
-  // checkout - without it the cart could never be filled, and the drawer and
-  // /cart were unreachable. The basket checks out with PayPal, so it only
-  // appears once PAYPAL_CLIENT_ID is set.
-  if (BUY_ON_ETSY) {
-    return (
-      <div className={clsx("flex w-full gap-2", large ? "flex-col sm:flex-row" : "flex-col")}>
-        <a
-          href={etsyUrl || ETSY_SHOP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Buy ${item.name} on Etsy`}
-          className={clsx(
-            "group inline-flex w-full flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink bg-burgundy font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
-            large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-          )}
-        >
-          <EtsyIcon className="h-4 w-4" /> Buy on Etsy
-          <ArrowUpRight size={15} />
-        </a>
-        {PAYPAL_CLIENT_ID && (
-          <button
-            type="button"
-            onClick={() => add(item)}
-            aria-label={`Add ${item.name} to cart`}
-            className={clsx(
-              "inline-flex flex-1 items-center justify-center gap-2 rounded-full border font-bold transition-all",
-              large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-              added ? "bg-blue text-on-accent" : "bg-surface text-ink hover:bg-pink",
-            )}
-          >
-            {added ? (
-              <>
-                <Check size={16} /> In Cart
-              </>
-            ) : (
-              <>
-                <ShoppingCart size={16} /> Add to Cart
-              </>
-            )}
-          </button>
-        )}
-      </div>
-    );
-  }
+  const added = hydrated && inBundle;
+  const compact = variant === "compact";
+  const size = compact
+    ? "min-h-11 px-3 text-[13px] sm:text-sm"
+    : variant === "detail"
+      ? "px-6 py-3.5 text-sm"
+      : "px-4 py-3 text-sm";
 
   return (
-    <div className={clsx("flex gap-2", large ? "flex-col sm:flex-row" : "")}>
-      <button
-        type="button"
-        onClick={() => add(item)}
-        aria-label={`Add ${item.name} to cart`}
+    <div
+      className={clsx(
+        "flex w-full gap-2",
+        variant === "card" && "flex-col",
+        variant !== "card" && "flex-col sm:flex-row",
+      )}
+    >
+      {PAYPAL_CLIENT_ID && (
+        <button
+          type="button"
+          onClick={() => {
+            if (!added) add(cartItem(pack));
+            else if (onPage) remove(pack.slug);
+            else openCart();
+          }}
+          aria-label={
+            !added
+              ? `Add to bundle: ${pack.name}`
+              : onPage
+                ? `In your bundle: ${pack.name}. Click to remove`
+                : `In your bundle: ${pack.name}. Open the bundle`
+          }
+          className={clsx(
+            "inline-flex items-center sm:flex-1 justify-center gap-2 whitespace-nowrap rounded-full font-bold transition-colors",
+            size,
+            added
+              ? "border border-lavender bg-surface text-lavender"
+              : "bg-primary text-on-primary shadow-ink-sm hover:bg-burgundy",
+          )}
+        >
+          {added ? <Check size={16} aria-hidden /> : <Plus size={16} aria-hidden />}
+          {added ? "In your bundle" : "Add to bundle"}
+        </button>
+      )}
+      <a
+        href={pack.etsyUrl || ETSY_SHOP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Buy ${pack.name} on Etsy`}
+        title={compact ? "Buy on Etsy" : undefined}
         className={clsx(
-          "group inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink font-extrabold uppercase tracking-wider shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
-          large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-          added
-            ? "border-cyan/40 bg-cyan/10 text-ink"
-            : "border-lavender/30 bg-lavender/10 text-heading hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-ink-sm",
+          "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-subtle bg-surface font-bold text-heading transition-colors hover:border-lavender",
+          compact
+            ? "h-11 text-[13px] sm:w-11 sm:shrink-0"
+            : clsx("sm:flex-1", size),
         )}
       >
-        {added ? (
-          <>
-            <Check size={16} /> In Cart
-          </>
+        <EtsyIcon className="h-4 w-4" />
+        {compact ? (
+          <span className="sm:hidden">Buy on Etsy</span>
         ) : (
           <>
-            <ShoppingCart size={16} /> Add to Cart
+            Buy on Etsy <ArrowUpRight size={15} aria-hidden />
           </>
         )}
-      </button>
-
-      <button
-        type="button"
-        onClick={buyNow}
-        aria-label={`Buy ${item.name} now`}
-        className={clsx(
-          "inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink bg-primary font-extrabold uppercase tracking-wider text-on-primary shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
-          large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-        )}
-      >
-        <Zap size={16} /> Buy Now
-      </button>
+      </a>
     </div>
   );
 }

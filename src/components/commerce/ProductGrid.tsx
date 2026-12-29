@@ -6,6 +6,7 @@ import type { ProductDTO } from "@/lib/products";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { ProductLightbox } from "@/components/commerce/ProductLightbox";
 import { clsx } from "@/lib/clsx";
+import { groupPacks } from "@/lib/group-packs";
 
 export const PRODUCT_FILTERS: { id: string; label: string }[] = [
   { id: "all", label: "All" },
@@ -69,9 +70,10 @@ export function ProductGrid({
 
   const matching = useMemo(
     () =>
-      filter === "all"
-        ? products
-        : products.filter((p) => p.category === filter),
+      groupPacks(
+        filter === "all" ? products : products.filter((p) => p.category === filter),
+        products,
+      ),
     [filter, products],
   );
 
@@ -109,10 +111,11 @@ export function ProductGrid({
           )}
         >
           <AnimatePresence mode="popLayout">
-            {visible.map((product) => (
+            {visible.map((g) => (
               <ProductCard
-                key={product.slug}
-                product={product}
+                key={g.key}
+                product={g.lead}
+                options={g.options}
                 onOpenMedia={setActive}
               />
             ))}
@@ -136,7 +139,7 @@ export function ProductGrid({
             Load more packs
           </button>
           <span className="text-xs text-muted">
-            Showing {visible.length} of {matching.length}
+            Showing {visible.length} of {matching.length} designs
           </span>
         </div>
       )}

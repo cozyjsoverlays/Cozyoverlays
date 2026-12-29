@@ -8,11 +8,12 @@ import { Reveal } from "@/components/ui/Reveal";
 import Link from "next/link";
 import { getAllProducts, getCatalogPacks } from "@/lib/products";
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
+import { SITE_SALE_PERCENT } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Shop - Animated Stream Overlay Packs",
   description:
-    "Browse cozy, animated stream overlay packs for Twitch, YouTube, Kick & TikTok. Instant secure download, pay safely with PayPal.",
+    `Browse cozy, animated stream overlay packs for Twitch, YouTube, Kick & TikTok. ${SITE_SALE_PERCENT}% off every pack you buy here with PayPal, or buy on Etsy.`,
   alternates: { canonical: "/shop" },
 };
 
@@ -48,7 +49,8 @@ export default async function ShopPage() {
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-body">
                 Fully animated screens, alerts, panels &amp; emotes for Twitch,
-                YouTube &amp; Kick. Buy securely on Etsy, download instantly.
+                YouTube &amp; Kick. Pay here with PayPal at {SITE_SALE_PERCENT}% off, or buy on
+                Etsy.
               </p>
             </Reveal>
           </div>
@@ -68,6 +70,14 @@ export default async function ShopPage() {
               </Link>
             </div>
             <ul className="mt-3 flex flex-wrap gap-2">
+              <li>
+                <Link
+                  href="/bundles"
+                  className="inline-flex items-center rounded-full bg-primary px-4 py-2 text-sm font-bold text-on-primary"
+                >
+                  Bundles
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/collections/best-sellers"

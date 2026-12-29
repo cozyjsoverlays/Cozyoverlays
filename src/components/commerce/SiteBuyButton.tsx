@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, CreditCard, CheckCircle2, Loader2, Mail } from "lucide-react";
+import { X, CreditCard, Loader2 } from "lucide-react";
 import { PAYPAL_CLIENT_ID } from "@/data/site";
-import { clsx } from "@/lib/clsx";
+import { formatCents } from "@/lib/money";
+import type { CartItem } from "@/store/cart";
 
 /**
- * "Buy on Site" - direct purchase via PayPal Smart Buttons, fully client-side
+ * Payment for the bundle via PayPal Smart Buttons, fully client-side
  * (static-export friendly: no server, no API routes). The PayPal JS SDK is
- * lazy-loaded only when a buyer opens the modal. After capture, the buyer sees
- * a confirmation; fulfillment is manual (PayPal emails the shop each sale, and
- * the pack is sent to the buyer's PayPal email).
+ * lazy-loaded only when a buyer opens the modal. Fulfillment is manual: PayPal
+ * emails the shop each sale, and the packs go to the buyer's PayPal email. The
+ * order therefore names every pack - it is the only place the shop can read
+ * what was bought.
  */
 
 declare global {
@@ -43,27 +45,43 @@ function loadPayPalSdk(): Promise<void> {
   return sdkPromise;
 }
 
-interface SiteBuyButtonProps {
-  name: string;
-  /** Display price like "$13.85". */
-  price: string;
-  large?: boolean;
-  /** Button text. Defaults to "Buy on Site"; the checkout page overrides it. */
-  label?: string;
+const usd = (cents: number) => ({ currency_code: "USD", value: (cents / 100).toFixed(2) });
+
+/** The PayPal order: one line per pack, and a total that is their exact sum. */
+export function paypalOrder(items: CartItem[]) {
+  const total = usd(items.reduce((sum, i) => sum + i.priceCents, 0));
+  return {
+    purchase_units: [
+      {
+        description: `CozyOverlays: ${items.map((i) => i.name).join(", ")}`.slice(0, 127),
+        amount: { ...total, breakdown: { item_total: total } },
+        items: items.map((i) => ({
+          name: i.name.slice(0, 127),
+          sku: i.slug.slice(0, 127),
+          quantity: "1",
+          unit_amount: usd(i.priceCents),
+          category: "DIGITAL_GOODS",
+        })),
+      },
+    ],
+  };
 }
 
-type Stage = "idle" | "loading" | "ready" | "paid" | "error";
+interface SiteBuyButtonProps {
+  items: CartItem[];
+  onPaid: () => void;
+}
 
-export function SiteBuyButton({
-  name,
-  price,
-  large = false,
-  label = "Buy on Site",
-}: SiteBuyButtonProps) {
+type Stage = "loading" | "ready" | "error";
+
+export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
   const [open, setOpen] = useState(false);
-  const [stage, setStage] = useState<Stage>("idle");
+  const [stage, setStage] = useState<Stage>("loading");
   const boxRef = useRef<HTMLDivElement>(null);
-  const amount = (parseFloat(price.replace(/[^0-9.]/g, "")) || 0).toFixed(2);
+  const total = formatCents(items.reduce((sum, i) => sum + i.priceCents, 0));
+  const name = `${items.length} ${items.length === 1 ? "pack" : "packs"}`;
+  const paid = useRef(onPaid);
+  paid.current = onPaid;
 
   // Escape closes; lock scroll while open.
   useEffect(() => {
@@ -90,18 +108,10 @@ export function SiteBuyButton({
           .Buttons({
             style: { shape: "pill", label: "pay", height: 45 },
             createOrder: (_d: unknown, actions: { order: { create: (o: unknown) => Promise<string> } }) =>
-              actions.order.create({
-                purchase_units: [
-                  {
-                    description: name.slice(0, 120),
-                    amount: { value: amount, currency_code: "USD" },
-                  },
-                ],
-              }),
+              actions.order.create(paypalOrder(items)),
             onApprove: (_d: unknown, actions: { order: { capture: () => Promise<unknown> } }) =>
-              actions.order.capture().then(() => {
-                if (!cancelled) setStage("paid");
-              }),
+              // Even if the buyer closed this window meanwhile: the money moved.
+              actions.order.capture().then(() => paid.current()),
             onError: () => {
               if (!cancelled) setStage("error");
             },
@@ -117,7 +127,7 @@ export function SiteBuyButton({
     return () => {
       cancelled = true;
     };
-  }, [open, amount, name]);
+  }, [open, items]);
 
   if (!PAYPAL_CLIENT_ID) return null;
 
@@ -126,13 +136,9 @@ export function SiteBuyButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`${label}: ${name}`}
-        className={clsx(
-          "inline-flex w-full items-center justify-center gap-2 rounded-full border border-lavender/40 bg-lavender/10 font-bold text-heading transition-all hover:border-lavender/70 hover:bg-lavender/20 hover:shadow-ink-sm",
-          large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
-        )}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-on-primary shadow-ink-sm transition-colors hover:bg-burgundy"
       >
-        <CreditCard size={16} /> {label}
+        <CreditCard size={16} aria-hidden /> Pay with PayPal
       </button>
 
       {open &&
@@ -142,7 +148,7 @@ export function SiteBuyButton({
             className="fixed inset-0 z-[110] flex items-center justify-center bg-paper/85 p-4"
             role="dialog"
             aria-modal="true"
-            aria-label={`Buy ${name}`}
+            aria-label={`Pay for ${name}`}
             onClick={() => setOpen(false)}
           >
             <div
@@ -158,54 +164,31 @@ export function SiteBuyButton({
                 <X size={18} />
               </button>
 
-              {stage === "paid" ? (
-                <div className="py-4 text-center">
-                  <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-cyan/15 text-ink">
-                    <CheckCircle2 size={30} />
-                  </span>
-                  <h2 className="mt-4 text-xl font-extrabold text-heading">
-                    Payment received ♡
-                  </h2>
-                  <p className="mt-2 text-sm text-body">
-                    Thank you! Your <strong>{name}</strong> will be sent to your
-                    PayPal email shortly.
-                  </p>
-                  <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted">
-                    <Mail size={13} /> Check your inbox (and spam) - questions?
-                    Reply to the receipt email.
-                  </p>
-                </div>
-              ) : (
-                <>
-                  <h2 className="pr-8 text-lg font-extrabold text-heading">{name}</h2>
-                  <p className="mt-1 text-sm text-body">
-                    <span className="text-xl font-extrabold text-lavender">
-                      ${amount}
-                    </span>{" "}
-                    · instant digital pack, delivered to your PayPal email
-                  </p>
+              <h2 className="pr-8 text-lg font-extrabold text-heading">Your bundle: {name}</h2>
+              <p className="mt-1 text-sm text-body">
+                <span className="text-xl font-extrabold text-burgundy">{total}</span>. We email the files
+                to your PayPal address.
+              </p>
 
-                  <div className="mt-5 min-h-[52px]">
-                    {stage === "loading" && (
-                      <p className="flex items-center justify-center gap-2 py-3 text-sm text-muted">
-                        <Loader2 size={16} className="animate-spin" /> Loading
-                        secure PayPal checkout…
-                      </p>
-                    )}
-                    {stage === "error" && (
-                      <p className="rounded-xl bg-pink/10 px-4 py-3 text-sm text-ink">
-                        Couldn&apos;t load PayPal checkout. Please try again - or
-                        use the &quot;Buy on Etsy&quot; button instead.
-                      </p>
-                    )}
-                    <div ref={boxRef} />
-                  </div>
-
-                  <p className="mt-3 text-center text-xs text-muted">
-                    Secure payment via PayPal · no account needed on this site
+              <div className="mt-5 min-h-[52px]">
+                {stage === "loading" && (
+                  <p className="flex items-center justify-center gap-2 py-3 text-sm text-muted">
+                    <Loader2 size={16} className="animate-spin" /> Loading
+                    secure PayPal checkout…
                   </p>
-                </>
-              )}
+                )}
+                {stage === "error" && (
+                  <p className="rounded-xl bg-pink/10 px-4 py-3 text-sm text-ink">
+                    Couldn&apos;t load PayPal checkout. Please try again - or
+                    buy the packs on Etsy instead.
+                  </p>
+                )}
+                <div ref={boxRef} />
+              </div>
+
+              <p className="mt-3 text-center text-xs text-muted">
+                Secure payment via PayPal · no account needed on this site
+              </p>
             </div>
           </div>,
           document.body,

@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ShoppingBag, Info } from "lucide-react";
-import { useCart, cartSubtotalCents } from "@/store/cart";
+import { ArrowLeft, CheckCircle2, ShoppingBag, Info } from "lucide-react";
+import { cartRegularCents, cartSubtotalCents, useCart, type CartItem } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 import { formatCents } from "@/lib/money";
 import { packThumbAlt } from "@/lib/seo";
@@ -21,10 +22,37 @@ import { SiteBuyButton } from "@/components/commerce/SiteBuyButton";
  */
 export function CheckoutClient() {
   const items = useCart((s) => s.items);
+  const clear = useCart((s) => s.clear);
   const hydrated = useHydrated();
+  // The packs just paid for: the bundle itself is emptied after payment.
+  const [paid, setPaid] = useState<CartItem[] | null>(null);
 
   if (!hydrated) {
     return <div className="py-20 text-center text-muted">Loading your order...</div>;
+  }
+
+  if (paid) {
+    return (
+      <div className="mx-auto max-w-lg py-10 text-center" role="status">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-on-primary">
+          <CheckCircle2 size={30} aria-hidden />
+        </span>
+        <h2 className="mt-5 text-2xl font-extrabold text-heading">Payment received, thank you!</h2>
+        <p className="mt-3 text-body">
+          We email your files to your PayPal address, usually within a few hours. Check the spam
+          folder too. Questions? Write to{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+        <ul className="mt-6 space-y-2 text-sm font-semibold text-heading">
+          {paid.map((i) => (
+            <li key={i.slug}>{i.name}</li>
+          ))}
+        </ul>
+      </div>
+    );
   }
 
   if (items.length === 0) {
@@ -35,17 +63,17 @@ export function CheckoutClient() {
         </span>
         <h2 className="mt-5 text-xl font-extrabold text-heading">Nothing to check out</h2>
         <Link
-          href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold shadow-ink-sm"
+          href="/bundles"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm"
         >
-          Browse all packs
+          Build your bundle
         </Link>
       </div>
     );
   }
 
   const subtotal = cartSubtotalCents(items);
-  const label = `CozyOverlays order - ${items.length} pack${items.length === 1 ? "" : "s"}`;
+  const saved = cartRegularCents(items) - subtotal;
 
   return (
     <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-[1fr_320px]">
@@ -54,7 +82,7 @@ export function CheckoutClient() {
           href="/cart"
           className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender hover:text-burgundy"
         >
-          <ArrowLeft size={15} /> Back to cart
+          <ArrowLeft size={15} /> Back to your bundle
         </Link>
 
         <ul className="mt-5 space-y-3">
@@ -75,8 +103,13 @@ export function CheckoutClient() {
               <span className="min-w-0 flex-1 line-clamp-2 text-sm font-bold text-heading">
                 {i.name}
               </span>
-              <span className="shrink-0 font-extrabold text-heading">
-                {formatCents(i.priceCents, i.currency)}
+              <span className="flex shrink-0 flex-col items-end">
+                <span className="font-extrabold text-heading">
+                  {formatCents(i.priceCents, i.currency)}
+                </span>
+                {i.regularCents > i.priceCents && (
+                  <s className="text-xs text-muted">{formatCents(i.regularCents, i.currency)}</s>
+                )}
               </span>
             </li>
           ))}
@@ -85,7 +118,7 @@ export function CheckoutClient() {
         <p className="mt-5 flex items-start gap-2 rounded-xl border border-subtle bg-surface-2 p-4 text-xs text-body">
           <Info size={15} className="mt-0.5 shrink-0 text-lavender" />
           <span>
-            After payment your download links are sent to your PayPal email, usually within a few
+            After payment we email your download links to your PayPal address, usually within a few
             hours. Anything missing? Email{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender">
               {CONTACT_EMAIL}
@@ -100,14 +133,20 @@ export function CheckoutClient() {
           <span className="font-bold text-heading">Total</span>
           <span className="text-2xl font-extrabold text-lavender">{formatCents(subtotal)}</span>
         </div>
+        {saved > 0 && (
+          <p className="mt-1 text-right text-sm font-semibold text-burgundy">
+            You save {formatCents(saved)}
+          </p>
+        )}
 
         <div className="mt-5">
           {PAYPAL_CLIENT_ID ? (
             <SiteBuyButton
-              name={label}
-              price={formatCents(subtotal)}
-              label="Pay with PayPal"
-              large
+              items={items}
+              onPaid={() => {
+                setPaid(items);
+                clear();
+              }}
             />
           ) : (
             <div className="rounded-xl border border-subtle bg-surface-2 p-4 text-sm text-body">
@@ -128,7 +167,7 @@ export function CheckoutClient() {
         </div>
 
         <p className="mt-4 text-center text-xs text-muted">
-          Secure payment · Instant download · .WEBM + .PNG
+          Secure payment by PayPal · .WEBM + .PNG files
         </p>
       </aside>
     </div>

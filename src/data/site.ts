@@ -49,11 +49,10 @@ export const SITE = {
 } as const;
 
 /**
- * Buy model. When true, every pack's buy button links out to its Etsy listing
- * (Etsy handles payment + delivery) instead of the on-site PayPal checkout.
- * Flip to false to re-enable the built-in cart/PayPal flow.
+ * Percent off the regular price of every pack bought on this site with PayPal.
+ * Etsy runs its own sale, so check both when changing it.
  */
-export const BUY_ON_ETSY = true;
+export const SITE_SALE_PERCENT = 60;
 
 /** Etsy shop home - fallback target when a pack has no specific listing URL. */
 export const ETSY_SHOP_URL = "https://cozyjsstudio.etsy.com";
@@ -103,26 +102,26 @@ export const LINKS = {
 
 export const NAV_LINKS = [
   { label: "Shop", href: "/shop" },
+  { label: "Bundles", href: "/bundles" },
   { label: "Collections", href: "/collections" },
   { label: "Free Tools", href: "/free-tools" },
   { label: "Reviews", href: "/#reviews" },
-  { label: "Tutorials", href: "/#tutorials" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },
 ] as const;
 
 export const HERO_STATS = [
   "1.6K+ happy streamers",
-  "⚡ Instant download",
+  `💜 ${SITE_SALE_PERCENT}% off every pack here`,
   "4.9★ from 210 reviews",
   "🎮 OBS & Streamlabs ready",
-  "💜 475+ unique packs",
+  "475+ unique packs",
 ] as const;
 
 export const TRUST_ITEMS = [
   "⭐ Etsy Star Seller",
   "210 Reviews · 4.9 avg",
-  "⚡ Instant secure download",
+  `${SITE_SALE_PERCENT}% off every pack here`,
   "OBS & Streamlabs",
   ".WEBM + .PNG included",
 ] as const;
@@ -141,7 +140,7 @@ export const ABOUT_CHIPS = [
   "475+ Unique Packs",
   "4.9★ Star Seller",
   "1.6K Sales",
-  "Instant Delivery",
+  "Digital Delivery",
   "Custom Commissions",
   "Worldwide",
 ] as const;
@@ -149,15 +148,15 @@ export const ABOUT_CHIPS = [
 export const HOW_IT_WORKS = [
   {
     title: "Pick a Pack",
-    desc: "Browse the shop and add your favorite cozy worlds to your cart.",
+    desc: "Browse the shop and add your favorite cozy worlds to your bundle.",
   },
   {
     title: "Pay with PayPal",
     desc: "Check out securely in seconds - no account or Etsy detour required.",
   },
   {
-    title: "Instant Secure Download",
-    desc: "Get private, time-limited download links on-screen and by email.",
+    title: "Get Your Files",
+    desc: "We email the download link to your PayPal address, usually within a few hours. On Etsy the download is instant.",
   },
   {
     title: "Add to OBS & Go Live",
@@ -187,7 +186,7 @@ export const FAQ: FaqEntry[] = [
   {
     question: "How do I get my files?",
     answer:
-      "Instant digital download - nothing physical ships. Your purchase delivers a PDF containing a direct link to a Google Drive folder with the complete package: animated .WEBM files (transparent, loop-ready) plus .PNG versions.",
+      "Nothing physical ships. If you pay here with PayPal, we email the download link to your PayPal address, usually within a few hours. If you buy on Etsy, the download is instant. Either way you get a PDF with a direct link to a Google Drive folder with the complete package: animated .WEBM files (transparent, loop-ready) plus .PNG versions.",
   },
   {
     question: "Will these work with OBS and Streamlabs?",

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check, ArrowLeft, Shield, Zap, Download } from "lucide-react";
+import Image from "next/image";
+import { Check, ArrowLeft, Shield, Mail, Download } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
@@ -12,7 +13,9 @@ import {
 } from "@/components/commerce/KeepBrowsing";
 import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
 import { PackReviews } from "@/components/commerce/PackReviews";
+import { SitePrice } from "@/components/commerce/SitePrice";
 import { StarRating } from "@/components/commerce/StarRating";
+import { VariantSwatches } from "@/components/commerce/VariantSwatches";
 import {
   getProductBySlug,
   getAllProducts,
@@ -24,12 +27,16 @@ import { COLLECTIONS, packsInCollection } from "@/data/collections";
 import { REVIEW_SUMMARY } from "@/data/reviews";
 import { reviewsForPack } from "@/lib/reviews";
 import { formatCents } from "@/lib/money";
-import { COMPATIBILITY, BUY_ON_ETSY, LINKS, SITE } from "@/data/site";
+import { percentOff } from "@/lib/site-price";
+import { packsInBundle } from "@/lib/bundles";
+import { familyOf } from "@/data/families";
+import { COMPATIBILITY, LINKS, SITE } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WishlistButton } from "@/components/commerce/WishlistButton";
 import { ShareButton } from "@/components/commerce/ShareButton";
 import { packKeywords } from "@/lib/seo";
-import { MAX_DESCRIPTION, clip, metaTitle, packTitles } from "@/lib/meta";
+import { etsyImage } from "@/lib/etsy-image";
+import { MAX_DESCRIPTION, clip, metaTitle, packShortName, packTitles } from "@/lib/meta";
 
 const TITLES = packTitles(getCatalogPacks());
 
@@ -81,7 +88,7 @@ const INCLUDED = [
   "Transparent .WEBM animated files",
   "Static .PNG versions included",
   "Sized for Twitch, YouTube, Kick & TikTok",
-  "Instant secure download after payment",
+  "Paid here: files by email. On Etsy: instant download",
 ];
 
 export default async function ProductDetailPage({
@@ -107,13 +114,15 @@ export default async function ProductDetailPage({
   // Each pack appears once - `take` remembers what earlier groups used -
   // and every one of these is a real link in the HTML, which is also what
   // stops the deeper catalogue from being reachable by sitemap alone.
-  const used = new Set<string>([product.slug]);
+  // Versions of one design count as one: they link to each other already.
+  const design = (slug: string) => familyOf(slug)?.id ?? slug;
+  const used = new Set<string>([design(product.slug)]);
   const take = (candidates: ProductDTO[], n: number) => {
     const out: ProductDTO[] = [];
     for (const p of candidates) {
       if (out.length >= n) break;
-      if (used.has(p.slug)) continue;
-      used.add(p.slug);
+      if (used.has(design(p.slug))) continue;
+      used.add(design(p.slug));
       out.push(p);
     }
     return out;
@@ -125,6 +134,13 @@ export default async function ProductDetailPage({
       ? packsInCollection(packs, homeCollection).map((p) => p.slug)
       : [],
   );
+
+  // What a bundle holds, and the bundle a single pack is also sold in.
+  const inside = packsInBundle(product.slug);
+  const insideCents = inside.reduce((sum, p) => sum + p.sitePriceCents, 0);
+  const family = familyOf(product.slug);
+  const bundle = all.find((p) => p.slug === family?.bundle) ?? null;
+  const bundled = bundle ? packsInBundle(bundle.slug) : [];
 
   const browseGroups: BrowseGroup[] = [
     {
@@ -164,10 +180,7 @@ export default async function ProductDetailPage({
   const reviews = reviewsForPack(product.slug, product.category);
 
   const canonical = `${SITE.url}/shop/${product.slug}/`;
-  const saleOff =
-    product.compareAtCents && product.compareAtCents > product.priceCents
-      ? Math.round(100 - (product.priceCents / product.compareAtCents) * 100)
-      : null;
+  const saleOff = percentOff(product);
   // No rating here: Google does not accept ratings taken from another site.
   const productLd = {
     "@context": "https://schema.org",
@@ -181,11 +194,10 @@ export default async function ProductDetailPage({
     ...(product.tags.length ? { keywords: product.tags.join(", ") } : {}),
     offers: {
       "@type": "Offer",
-      // Some packs have no exact listing link yet, only the shop's front page,
-      // which is not a page for this product.
-      url: product.etsyUrl?.includes("/listing/") ? product.etsyUrl : canonical,
+      // The price is the one charged here, so the offer is this page.
+      url: canonical,
       priceCurrency: product.currency || "USD",
-      price: (product.priceCents / 100).toFixed(2),
+      price: (product.sitePriceCents / 100).toFixed(2),
       availability: "https://schema.org/InStock",
       seller: { "@type": "Organization", name: SITE.name },
     },
@@ -237,7 +249,7 @@ export default async function ProductDetailPage({
                   )}
                   {saleOff !== null && (
                     <span className="rounded-full bg-warm px-3 py-1 text-xs font-bold text-paper">
-                      -{saleOff}% right now
+                      Save {saleOff}%
                     </span>
                   )}
                 </span>
@@ -260,30 +272,32 @@ export default async function ProductDetailPage({
                 </a>
                 <p className="mt-4 text-lg text-body">{product.description}</p>
 
-                <div className="mt-6 flex items-baseline gap-3">
-                  <span className="text-3xl font-extrabold text-lavender">
-                    {formatCents(product.priceCents, product.currency)}
+                <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <SitePrice pack={product} className="text-3xl" />
+                  <span className="text-sm text-muted">
+                    when you buy here, paid once. Etsy sets its own price.
                   </span>
-                  {product.compareAtCents && (
-                    <span className="text-lg font-semibold text-muted line-through">
-                      {formatCents(product.compareAtCents, product.currency)}
-                    </span>
-                  )}
-                  <span className="text-sm text-muted">one-time · yours forever</span>
                 </div>
+
+                {family && (
+                  <div className="mt-6">
+                    <VariantSwatches slug={product.slug} size="page" />
+                  </div>
+                )}
 
                 <div className="mt-6 flex items-start gap-2">
                   <div className="flex-1">
                     <AddToCartButtons
-                      item={{
+                      pack={{
                         slug: product.slug,
                         name: product.name,
-                        priceCents: product.priceCents,
                         image: product.image,
                         currency: product.currency,
+                        sitePriceCents: product.sitePriceCents,
+                        regularCents: product.regularCents,
+                        etsyUrl: product.etsyUrl,
                       }}
                       variant="detail"
-                      etsyUrl={product.etsyUrl}
                     />
                   </div>
                   <WishlistButton
@@ -298,14 +312,40 @@ export default async function ProductDetailPage({
                   />
                 </div>
 
+                {bundle && (
+                  <Link
+                    href={`/shop/${bundle.slug}`}
+                    className="mt-6 flex items-center gap-4 rounded-2xl border border-subtle bg-surface p-3 transition-colors hover:border-lavender"
+                  >
+                    <Image
+                      src={etsyImage(bundle.image, "thumb")}
+                      alt=""
+                      width={72}
+                      height={72}
+                      className="h-[72px] w-[72px] shrink-0 rounded-xl object-cover"
+                    />
+                    <span className="text-sm text-body">
+                      <span className="block text-base font-bold text-heading">
+                        Get all {bundled.length} {family?.name} packs for{" "}
+                        {formatCents(bundle.sitePriceCents, bundle.currency)}
+                      </span>
+                      One by one they cost{" "}
+                      {formatCents(
+                        bundled.reduce((sum, p) => sum + p.sitePriceCents, 0),
+                        bundle.currency,
+                      )}
+                      .
+                    </span>
+                  </Link>
+                )}
+
                 {/* Trust row */}
                 <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted">
                   <span className="inline-flex items-center gap-1.5">
-                    <Zap size={14} className="text-burgundy" /> Instant download
+                    <Mail size={14} className="text-burgundy" /> Files by email, or instant on Etsy
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Shield size={14} className="text-burgundy" />{" "}
-                    {BUY_ON_ETSY ? "Buy safely on Etsy" : "Secure PayPal checkout"}
+                    <Shield size={14} className="text-burgundy" /> Secure PayPal checkout
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <Download size={14} className="text-burgundy" /> .WEBM + .PNG
@@ -356,9 +396,11 @@ export default async function ProductDetailPage({
                       📦 How delivery works
                     </summary>
                     <p className="mt-3 text-sm text-body">
-                      Instant digital download - nothing physical ships. Your
-                      purchase delivers a PDF containing a direct link to a
-                      Google Drive folder with the complete package (animated
+                      Nothing physical ships. Pay here with PayPal and we email
+                      the download link to your PayPal address, usually within a
+                      few hours. Buy on Etsy and the download is instant. Either
+                      way you get a PDF with a direct link to a Google Drive
+                      folder with the complete package (animated
                       .WEBM with transparency, plus .PNG versions), ready to
                       drop into OBS, Streamlabs or StreamElements.
                     </p>
@@ -379,6 +421,35 @@ export default async function ProductDetailPage({
                 </div>
               </div>
             </div>
+
+            {inside.length > 0 && (
+              <div className="mt-14">
+                <h2 className="text-xl font-extrabold text-heading">
+                  The {inside.length} packs inside
+                </h2>
+                <p className="mt-2 text-body">
+                  Bought one by one here they cost {formatCents(insideCents, product.currency)}.
+                </p>
+                <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
+                  {inside.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/shop/${p.slug}`} className="group block">
+                        <Image
+                          src={etsyImage(p.image, "card")}
+                          alt={p.name}
+                          width={400}
+                          height={400}
+                          className="aspect-square w-full rounded-2xl object-cover"
+                        />
+                        <span className="mt-2 block text-sm font-semibold text-heading group-hover:text-lavender">
+                          {packShortName(p.name)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Full listing description, exactly as written on Etsy */}
             {product.details && (

@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { ProductLightbox } from "@/components/commerce/ProductLightbox";
 import type { MarketData, MarketItem } from "@/lib/marketplace";
+import { groupPacks } from "@/lib/group-packs";
 import { SORTS, type SortId } from "@/lib/market-sorts";
 import type { ProductDTO } from "@/lib/products";
 import { clsx } from "@/lib/clsx";
@@ -88,8 +89,8 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
       if (terms.length && !terms.every((t) => i.haystack.includes(t))) return false;
       if (s.types.length && !s.types.includes(i.type)) return false;
       if (s.themes.length && !s.themes.some((t) => i.themes.includes(t))) return false;
-      if (s.sale && !(i.compareAtCents && i.compareAtCents > i.priceCents)) return false;
-      if (s.max !== null && i.priceCents > s.max * 100) return false;
+      if (s.sale && i.sitePriceCents >= i.regularCents) return false;
+      if (s.max !== null && i.sitePriceCents > s.max * 100) return false;
       return true;
     });
 
@@ -97,13 +98,15 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
       featured: (a, b) =>
         Number(b.bestseller) - Number(a.bestseller) || Number(b.isNew) - Number(a.isNew),
       newest: (a, b) => Number(b.isNew) - Number(a.isNew),
-      "price-asc": (a, b) => a.priceCents - b.priceCents,
-      "price-desc": (a, b) => b.priceCents - a.priceCents,
+      "price-asc": (a, b) => a.sitePriceCents - b.sitePriceCents,
+      "price-desc": (a, b) => b.sitePriceCents - a.sitePriceCents,
       name: (a, b) => a.name.localeCompare(b.name),
     };
     out = [...out].sort(by[s.sort]);
     return out;
   }, [data.items, s]);
+
+  const groups = useMemo(() => groupPacks(results, data.items), [results, data.items]);
 
   const toggle = (key: "types" | "themes", id: string) =>
     setS((p) => ({
@@ -261,18 +264,18 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
         ) : (
           <>
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {results.slice(0, shown).map((p) => (
-                <ProductCard key={p.slug} product={p} onOpenMedia={setActive} />
+              {groups.slice(0, shown).map((g) => (
+                <ProductCard key={g.key} product={g.lead} options={g.options} onOpenMedia={setActive} />
               ))}
             </div>
-            {shown < results.length && (
+            {shown < groups.length && (
               <div className="mt-10 text-center">
                 <button
                   type="button"
                   onClick={() => setShown((n) => n + PAGE)}
                   className="rounded-xl border border-subtle bg-surface-2 px-6 py-3 text-sm font-bold text-heading transition-colors hover:border-lavender/40"
                 >
-                  Show more ({results.length - shown} left)
+                  Show more packs
                 </button>
               </div>
             )}

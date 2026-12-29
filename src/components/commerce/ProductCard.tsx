@@ -1,12 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Play, Maximize2 } from "lucide-react";
 import type { ProductDTO } from "@/lib/products";
-import { formatCents } from "@/lib/money";
+import { percentOff } from "@/lib/site-price";
 import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
+import { SitePrice } from "@/components/commerce/SitePrice";
+import { VariantSwatches } from "@/components/commerce/VariantSwatches";
 import { WishlistButton } from "@/components/commerce/WishlistButton";
 import { useHoverPreview } from "@/components/commerce/useHoverPreview";
 import { packGalleryAlt } from "@/lib/seo";
@@ -14,17 +17,21 @@ import { etsyImage } from "@/lib/etsy-image";
 
 interface ProductCardProps {
   product: ProductDTO;
+  /** Other characters or colours of the same design, this pack included. */
+  options?: ProductDTO[];
   onOpenMedia: (product: ProductDTO) => void;
 }
 
-export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
+export function ProductCard({ product: lead, options = [], onOpenMedia }: ProductCardProps) {
+  const [picked, setPicked] = useState<string | null>(null);
+  // A new filter can bring another version to the front.
+  useEffect(() => setPicked(null), [lead.slug]);
+  const product = options.find((o) => o.slug === picked) ?? lead;
+
   const { hover, frame, primed, photos, canFlip, videoRef, onMouseEnter, onMouseLeave } =
     useHoverPreview(product);
 
-  const saleOff =
-    product.compareAtCents && product.compareAtCents > product.priceCents
-      ? Math.round(100 - (product.priceCents / product.compareAtCents) * 100)
-      : null;
+  const saleOff = percentOff(product);
 
   return (
     <motion.article
@@ -102,7 +109,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
           )}
           {saleOff !== null && (
             <span className="rounded-full border-2 border-ink bg-burgundy px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-surface">
-              -{saleOff}%
+              Save {saleOff}%
             </span>
           )}
         </span>
@@ -149,17 +156,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
           {product.name}
         </h3>
 
-        <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <span className="font-display text-2xl font-black leading-none text-burgundy">
-            {formatCents(product.priceCents, product.currency)}
-          </span>
-          {product.compareAtCents && (
-            <span className="text-sm font-semibold text-muted line-through">
-              {formatCents(product.compareAtCents, product.currency)}
-            </span>
-          )}
-          <span className="label ml-auto text-muted">Instant download</span>
-        </div>
+        <SitePrice pack={product} className="mt-2.5 text-2xl leading-none" />
 
         <p className="mt-3 line-clamp-2 text-sm text-body">{product.description}</p>
 
@@ -174,17 +171,14 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
           ))}
         </ul>
 
-        <div className="relative z-20 mt-5">
-          <AddToCartButtons
-            item={{
-              slug: product.slug,
-              name: product.name,
-              priceCents: product.priceCents,
-              image: product.image,
-              currency: product.currency,
-            }}
-            etsyUrl={product.etsyUrl}
-          />
+        {options.length > 0 && (
+          <div className="relative z-20 mt-4 border-t border-subtle pt-4">
+            <VariantSwatches slug={product.slug} onPick={setPicked} />
+          </div>
+        )}
+
+        <div className="relative z-20 mt-auto pt-5">
+          <AddToCartButtons pack={product} />
         </div>
       </div>
     </motion.article>

@@ -24,6 +24,14 @@ export function useHoverPreview(product: ProductDTO) {
     return () => clearInterval(id);
   }, [hover, canFlip, photos.length]);
 
+  // The card can switch to another version of the pack while the mouse is on it.
+  useEffect(() => {
+    setFrame(0);
+    if (hover) void videoRef.current?.play().catch(() => {});
+    // Only a change of pack restarts the preview.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.slug]);
+
   const onMouseEnter = () => {
     setHover(true);
     setPrimed(true);

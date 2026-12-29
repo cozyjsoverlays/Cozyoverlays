@@ -80,7 +80,7 @@ export function buildMarketData(products: ProductDTO[]): MarketData {
   const typeCounts = countBy((i) => [i.type]);
   const themeCounts = countBy((i) => i.themes);
 
-  const prices = items.map((i) => i.priceCents / 100).filter((n) => n > 0);
+  const prices = items.map((i) => i.sitePriceCents / 100).filter((n) => n > 0);
 
   return {
     items,

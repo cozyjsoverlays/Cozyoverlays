@@ -898,6 +898,14 @@
 }
 
 @layer utilities {
+  /* A row with its own arrows does not need a scrollbar under it. */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
   .container-page {
     width: 100%;
     max-width: 82rem;

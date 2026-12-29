@@ -1,6 +1,7 @@
 import etsyReviews from "@/data/etsy-reviews.json";
 import { ETSY_SHOP_HOST } from "@/lib/etsy-url";
-import { getCatalogPacks } from "@/lib/products";
+import { packShortName } from "@/lib/meta";
+import { getCatalogPacks, toCardProduct, type ProductDTO } from "@/lib/products";
 import type { Pack } from "@/lib/types";
 
 /**
@@ -89,6 +90,25 @@ export interface PackReviews {
   listingUrl: string | null;
   /** For a pack with no review yet: recent ones of similar packs. */
   others: OtherPackReview[];
+}
+
+/** A product with its own Etsy rating, for the compact cards. */
+export interface RatedProduct extends ProductDTO {
+  /** Null while nobody has reviewed it. */
+  rating: number | null;
+  reviewCount: number;
+}
+
+export function withRating(p: ProductDTO): RatedProduct {
+  const { own, average, listingUrl } = reviewsForPack(p.slug, p.category);
+  return {
+    ...toCardProduct(p),
+    name: packShortName(p.name),
+    // Some packs have no direct link of their own; the reviews know it.
+    etsyUrl: listingUrl ?? p.etsyUrl,
+    rating: average,
+    reviewCount: own.length,
+  };
 }
 
 export function reviewsForPack(slug: string, category: string): PackReviews {
