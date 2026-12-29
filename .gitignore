@@ -43,3 +43,7 @@ next-env.d.ts
 
 # MCP server config (contains credentials — never commit)
 .mcp.json
+
+# URL-check snapshots: machine-generated, regenerate with npm run check:urls
+seo/before.json
+seo/after.json
