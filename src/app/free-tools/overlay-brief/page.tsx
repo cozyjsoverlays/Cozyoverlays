@@ -7,11 +7,12 @@ import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
 import { BriefGenerator } from "@/components/tools/BriefGenerator";
 import { TOOL_CTA } from "@/lib/tools-config";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Stream Overlay Brief Generator - Plan Your Custom Cozy Pack (Free)",
+  title: "Free Stream Overlay Brief Generator",
   description:
-    "Free overlay brief generator: answer a few cozy questions and get a ready-to-use brief for commissioning or generating a custom stream-overlay pack. Runs in your browser.",
+    "Answer a few cozy questions and get a ready-to-use brief for commissioning or generating a custom stream overlay pack. Free, runs in your browser.",
   keywords: [
     "stream overlay brief",
     "overlay commission brief",
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
     title: "Overlay Brief Generator (Free) · CozyOverlays",
     description:
       "Answer a few questions and get a ready-to-use brief for a custom cozy overlay pack.",
-    url: `${SITE.url}/free-tools/overlay-brief`,
+    url: `${SITE.url}/free-tools/overlay-brief/`,
+    images: [SHARE_IMAGE],
   },
 };
 

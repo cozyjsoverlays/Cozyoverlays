@@ -8,6 +8,8 @@ import type { Pack } from "@/lib/types";
 export interface Collection {
   slug: string;
   name: string;
+  /** Search-result title, where "Animated <name>" would not be right. */
+  metaTitle?: string;
   blurb: string;
   /** Regex tested against the pack name. */
   pattern?: string;
@@ -85,12 +87,14 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "badges-bits-icons",
     name: "Badges, Bits & Icons",
+    metaTitle: "Twitch Sub Badges, Bit Badges & Icons",
     blurb: "Sub badges, bit badges and channel-point icons your chat will collect.",
     pattern: "badge|bits\\b|icon",
   },
   {
     slug: "channel-points",
     name: "Channel Point Icons",
+    metaTitle: "Twitch Channel Point Icons",
     blurb:
       "Custom channel-point reward icons so your redeem menu looks like the rest of your channel, not Twitch's defaults.",
     pattern: "channel[ -]?point",
@@ -248,6 +252,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "emote-packs",
     name: "Twitch Emotes",
+    metaTitle: "Cute & Cozy Twitch Emote Packs",
     blurb:
       "Emote sets in every size Twitch needs (112, 56 and 28 px), ready to upload.",
     pattern: "\\bemotes?\\b",
@@ -255,6 +260,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "panel-packs",
     name: "Twitch Panels",
+    metaTitle: "Cozy Twitch Profile Panels",
     blurb:
       "Matching profile panels so your channel page looks designed, not assembled.",
     pattern: "\\bpanels?\\b",
@@ -262,6 +268,7 @@ export const COLLECTIONS: Collection[] = [
   {
     slug: "custom",
     name: "Custom Overlays",
+    metaTitle: "Custom Stream Overlays & Emotes",
     blurb: "A fully bespoke animated pack, built around your channel.",
     pattern: "custom",
   },

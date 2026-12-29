@@ -9,6 +9,7 @@ import type { ProductDTO } from "@/lib/products";
 import { formatCents } from "@/lib/money";
 import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
 import { packGalleryAlt, packImageAlt } from "@/lib/seo";
+import { etsyImage } from "@/lib/etsy-image";
 import { clsx } from "@/lib/clsx";
 
 interface ProductLightboxProps {
@@ -179,7 +180,7 @@ export function ProductLightbox({ product, onClose }: ProductLightboxProps) {
                       ) : (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={s.src}
+                          src={etsyImage(s.src, "thumb")}
                           alt=""
                           aria-hidden
                           loading="lazy"

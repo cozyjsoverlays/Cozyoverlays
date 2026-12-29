@@ -10,11 +10,13 @@ import { COLLECTIONS, packsInCollection } from "@/data/collections";
 import { getCatalogPacks } from "@/lib/products";
 import { packThumbAlt } from "@/lib/seo";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
+import { etsyImage } from "@/lib/etsy-image";
 
 export const metadata: Metadata = {
-  title: "Collections - Animated Stream Overlays by Theme",
+  title: "Animated Stream Overlays by Theme",
   description:
-    "Browse every theme in the shop: sakura, witchy, cozy rooms, lofi, halloween, cats, foxes, frogs and more. Animated overlay packs for Twitch, YouTube, Kick and TikTok.",
+    "Browse animated Twitch, YouTube and Kick overlays by theme: sakura, witchy, cozy rooms, lofi, halloween, cats, foxes, frogs and more.",
   keywords: [
     "twitch overlay collections",
     "stream overlays by theme",
@@ -29,7 +31,8 @@ export const metadata: Metadata = {
     type: "website",
     title: "Collections · CozyOverlays",
     description: "Every cozy overlay theme in one place.",
-    url: `${SITE.url}/collections`,
+    url: `${SITE.url}/collections/`,
+    images: [SHARE_IMAGE],
   },
 };
 
@@ -94,7 +97,7 @@ export default function CollectionsIndexPage() {
                     {c.cover && (
                       <div className="relative aspect-[16/9] overflow-hidden">
                         <Image
-                          src={c.cover.image}
+                          src={etsyImage(c.cover.image, "card")}
                           alt={packThumbAlt(c.cover.name, c.cover.category)}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

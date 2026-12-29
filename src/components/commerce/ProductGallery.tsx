@@ -6,6 +6,7 @@ import { Play, Maximize2 } from "lucide-react";
 import type { ProductDTO } from "@/lib/products";
 import { ProductLightbox } from "@/components/commerce/ProductLightbox";
 import { packGalleryAlt } from "@/lib/seo";
+import { etsyImage } from "@/lib/etsy-image";
 import { clsx } from "@/lib/clsx";
 
 export function ProductGallery({ product }: { product: ProductDTO }) {
@@ -37,7 +38,7 @@ export function ProductGallery({ product }: { product: ProductDTO }) {
           />
         ) : (
           <Image
-            src={current}
+            src={etsyImage(current, "large")}
             alt={packGalleryAlt(product.name, product.category, active)}
             fill
             priority
@@ -69,7 +70,7 @@ export function ProductGallery({ product }: { product: ProductDTO }) {
                 )}
               >
                 <Image
-                  src={src}
+                  src={etsyImage(src, "thumb")}
                   alt={packGalleryAlt(product.name, product.category, i)}
                   fill
                   sizes="120px"

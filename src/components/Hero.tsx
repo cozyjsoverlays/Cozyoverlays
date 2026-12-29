@@ -4,6 +4,7 @@ import { Star, ArrowRight, MoveDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Sticker, type StickerName } from "@/components/ui/Stickers";
 import { HERO_STATS } from "@/data/site";
+import { etsyImage } from "@/lib/etsy-image";
 
 /**
  * Collage hero: a carved Cinzel headline with product art pinned around it
@@ -82,7 +83,7 @@ export function Hero({ shots = [] }: { shots?: HeroShot[] }) {
               >
                 <span className="block overflow-hidden rounded-2xl border-3 border-ink bg-surface p-1.5 shadow-ink">
                   <Image
-                    src={shot.src}
+                    src={etsyImage(shot.src, "small")}
                     alt={shot.alt}
                     width={300}
                     height={300}
@@ -121,8 +122,11 @@ export function Hero({ shots = [] }: { shots?: HeroShot[] }) {
             </span>
 
             <h1 className="display mt-7 text-balance text-[clamp(2.1rem,7vw,4.2rem)]">
-              <span className="text-3d block">Cozy</span>
-              <span className="text-3d-accent mt-1 block">Overlays</span>
+              {/* The spaces are invisible on screen; without them the heading
+                  reads "CozyOverlaysfor your stream" to search engines and
+                  screen readers. */}
+              <span className="text-3d block">Cozy</span>{" "}
+              <span className="text-3d-accent mt-1 block">Overlays</span>{" "}
               <span className="mt-5 block font-sans text-[0.26em] font-extrabold uppercase tracking-[0.3em] text-ink">
                 for your stream
               </span>

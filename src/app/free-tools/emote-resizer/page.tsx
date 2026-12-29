@@ -7,11 +7,12 @@ import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
 import { EmoteResizer } from "@/components/tools/EmoteResizer";
 import { TOOL_CTA } from "@/lib/tools-config";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Twitch Emote Resizer - Make 112/56/28px Emotes Free (No Upload)",
+  title: "Free Twitch Emote Resizer: 112, 56 & 28px",
   description:
-    "Free Twitch emote & badge resizer: drop one image and download every required size (112/56/28, badges 72/36/18, Discord 128, YouTube) as PNGs or a .zip. Runs in your browser - nothing uploaded.",
+    "Drop one image and download every Twitch emote (112/56/28) and badge (72/36/18) size, plus Discord and YouTube, as PNG or .zip. Free, nothing uploaded.",
   keywords: [
     "twitch emote resizer",
     "emote size converter",
@@ -25,7 +26,8 @@ export const metadata: Metadata = {
     title: "Twitch Emote Resizer (Free) · CozyOverlays",
     description:
       "Drop one image, download every emote/badge size as a tidy .zip. No login, nothing uploaded.",
-    url: `${SITE.url}/free-tools/emote-resizer`,
+    url: `${SITE.url}/free-tools/emote-resizer/`,
+    images: [SHARE_IMAGE],
   },
 };
 

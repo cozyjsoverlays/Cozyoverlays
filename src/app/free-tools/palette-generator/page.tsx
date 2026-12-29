@@ -7,11 +7,12 @@ import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
 import { PaletteGenerator } from "@/components/tools/PaletteGenerator";
 import { TOOL_CTA } from "@/lib/tools-config";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Cozy Color Palette Generator - Cottagecore, Kawaii, Witchy & Lofi",
+  title: "Cozy Color Palette Generator for Streamers",
   description:
-    "Free cozy color palette generator for streamers: make harmonious cottagecore, kawaii pastel, witchy and lofi palettes. Lock colors, reshuffle, copy HEX, export PNG or CSS variables.",
+    "Make cottagecore, kawaii pastel, witchy and lofi color palettes for your stream. Lock colors, reshuffle, copy HEX, export PNG or CSS. Free.",
   keywords: [
     "cozy color palette",
     "cottagecore color palette",
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
     type: "website",
     title: "Cozy Color Palette Generator (Free) · CozyOverlays",
     description: "Cottagecore, kawaii, witchy and lofi palettes - copy HEX, export PNG or CSS.",
-    url: `${SITE.url}/free-tools/palette-generator`,
+    url: `${SITE.url}/free-tools/palette-generator/`,
+    images: [SHARE_IMAGE],
   },
 };
 

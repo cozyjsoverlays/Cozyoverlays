@@ -5,9 +5,10 @@ import { Footer } from "@/components/Footer";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { FreePackForm } from "@/components/marketing/FreePackForm";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Free Cozy Starter Pack - Stream Screens & 28 Panels",
+  title: "Free Stream Overlay Pack: Screens & 28 Panels",
   description:
     "Grab the free Cozy Starter Pack: Starting Soon, Be Right Back, Ending and Offline screens plus 28 matching panels. Ready for OBS in minutes - emailed instantly.",
   alternates: { canonical: "/free-pack" },
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
     title: "Free Cozy Starter Pack · CozyOverlays",
     description:
       "Free stream screens + 28 panels, ready for OBS in minutes. Emailed instantly.",
-    url: `${SITE.url}/free-pack`,
+    url: `${SITE.url}/free-pack/`,
+    images: [SHARE_IMAGE],
   },
 };
 

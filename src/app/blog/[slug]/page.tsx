@@ -12,6 +12,7 @@ import { RichText } from "@/components/blog/RichText";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BLOG_POSTS, getPost } from "@/data/blog";
 import { SITE } from "@/data/site";
+import { MAX_DESCRIPTION, clip, metaTitle } from "@/lib/meta";
 
 interface PageProps {
   params: { slug: string };
@@ -26,15 +27,15 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!post) return { title: "Post not found" };
   const image = post.heroImage ?? SITE.avatar;
   return {
-    title: post.title,
-    description: post.excerpt,
+    title: metaTitle(post.title),
+    description: clip(post.excerpt, MAX_DESCRIPTION),
     keywords: post.keywords,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
       title: post.title,
       description: post.excerpt,
-      url: `${SITE.url}/blog/${post.slug}`,
+      url: `${SITE.url}/blog/${post.slug}/`,
       publishedTime: post.isoDate ?? post.date,
       images: [{ url: image, alt: post.title }],
     },
@@ -51,7 +52,14 @@ export default function BlogPostPage({ params }: PageProps) {
   const post = getPost(params.slug);
   if (!post) notFound();
 
-  const related = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // The posts that follow this one, same topic first. Taking the first three of
+  // the list gave every article the same three links, and the rest almost none.
+  const at = BLOG_POSTS.indexOf(post);
+  const following = [...BLOG_POSTS.slice(at + 1), ...BLOG_POSTS.slice(0, at)];
+  const related = [
+    ...following.filter((p) => p.tag === post.tag),
+    ...following.filter((p) => p.tag !== post.tag),
+  ].slice(0, 3);
 
   const articleLd = {
     "@context": "https://schema.org",
@@ -66,7 +74,7 @@ export default function BlogPostPage({ params }: PageProps) {
       name: SITE.name,
       logo: { "@type": "ImageObject", url: SITE.avatar },
     },
-    mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
+    mainEntityOfPage: `${SITE.url}/blog/${post.slug}/`,
     ...(post.keywords ? { keywords: post.keywords.join(", ") } : {}),
   };
 

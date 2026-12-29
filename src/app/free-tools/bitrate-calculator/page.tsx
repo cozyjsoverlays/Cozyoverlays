@@ -7,11 +7,12 @@ import { ToolFaq, faqLd, type Faq } from "@/components/tools/ToolFaq";
 import { BitrateCalculator } from "@/components/tools/BitrateCalculator";
 import { TOOL_CTA } from "@/lib/tools-config";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Twitch Bitrate Calculator - Best OBS Settings for Your Upload (Free)",
+  title: "Twitch Bitrate Calculator & OBS Settings",
   description:
-    "Free stream bitrate calculator: pick your resolution, framerate and upload speed to get the recommended OBS video bitrate, keyframe and encoder settings - with a plain-language verdict.",
+    "Pick your resolution, framerate and upload speed to get the recommended OBS bitrate, keyframe and encoder settings, with a plain-language verdict. Free.",
   keywords: [
     "twitch bitrate calculator",
     "best obs bitrate",
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
     type: "website",
     title: "Stream Bitrate Calculator (Free) · CozyOverlays",
     description: "Find the right OBS bitrate for your upload speed and resolution.",
-    url: `${SITE.url}/free-tools/bitrate-calculator`,
+    url: `${SITE.url}/free-tools/bitrate-calculator/`,
+    images: [SHARE_IMAGE],
   },
 };
 

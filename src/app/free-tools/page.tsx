@@ -8,18 +8,20 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ToolCTA } from "@/components/tools/ToolCTA";
 import { TOOLS, TOOL_CTA } from "@/lib/tools-config";
 import { SITE } from "@/data/site";
+import { SHARE_IMAGE } from "@/lib/meta";
 
 export const metadata: Metadata = {
-  title: "Free Tools for Streamers - Emote Previewer, Resizer & More",
+  title: "Free Twitch Tools: Emote Resizer & More",
   description:
-    "Free, no-login browser tools for streamers: preview Twitch emotes & badges at every size, resize emotes, and more. Everything runs on your device - files never leave your browser.",
+    "Free browser tools for streamers: preview and resize Twitch emotes and badges, find your bitrate, build a palette. No login, and files stay on your device.",
   alternates: { canonical: "/free-tools" },
   openGraph: {
     type: "website",
     title: "Free Tools for Streamers · CozyOverlays",
     description:
       "Cozy, free browser tools for streamers - emote previewer, resizer and more. No login, nothing uploaded.",
-    url: `${SITE.url}/free-tools`,
+    url: `${SITE.url}/free-tools/`,
+    images: [SHARE_IMAGE],
   },
 };
 

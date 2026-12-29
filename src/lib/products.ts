@@ -4,6 +4,7 @@ import packMedia from "@/data/pack-media.json";
 import type { Pack } from "@/lib/types";
 import { packTags } from "@/lib/seo";
 import { affiliateEtsyUrl } from "@/lib/etsy-url";
+import { packDescription } from "@/lib/meta";
 
 /** Etsy listing id from a pack's buy URL (null when it falls back to the shop). */
 function listingId(etsy?: string): string | null {
@@ -182,7 +183,9 @@ function packToDTO(p: Pack): ProductDTO {
     name: p.name,
     title: p.title ?? p.name,
     category: p.category,
-    description: p.description,
+    // Imported blurbs that say nothing about the pack are replaced by one built
+    // from its own name and contents.
+    description: packDescription(p),
     details: p.details ?? standardDetails(p),
     tags: p.tags?.length ? p.tags : packTags(p.name, p.category),
     priceCents: priceToCents(p.price),
@@ -198,6 +201,15 @@ function packToDTO(p: Pack): ProductDTO {
     // credited to the shop, whatever the source data says.
     etsyUrl: affiliateEtsyUrl(p.etsy),
   };
+}
+
+/**
+ * A product as a grid card needs it. Grids are client components, so every
+ * field they receive is serialised into the page: the full listing text of 272
+ * packs was most of the weight of the home, shop and collection pages.
+ */
+export function toCardProduct(p: ProductDTO): ProductDTO {
+  return { ...p, title: p.name, details: null, tags: [] };
 }
 
 /** The full merged catalog as raw Pack objects (CSV + RSS-synced). */

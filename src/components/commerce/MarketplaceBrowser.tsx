@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { ProductLightbox } from "@/components/commerce/ProductLightbox";
-import { SORTS, type MarketData, type MarketItem, type SortId } from "@/lib/marketplace";
+import type { MarketData, MarketItem } from "@/lib/marketplace";
+import { SORTS, type SortId } from "@/lib/market-sorts";
 import type { ProductDTO } from "@/lib/products";
 import { clsx } from "@/lib/clsx";
 

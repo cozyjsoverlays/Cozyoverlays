@@ -1,5 +1,5 @@
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
-import { getCatalogPacks, type ProductDTO } from "@/lib/products";
+import { getCatalogPacks, toCardProduct, type ProductDTO } from "@/lib/products";
 import { packNoun, type PackType } from "@/lib/seo";
 
 /**
@@ -62,7 +62,7 @@ export function buildMarketData(products: ProductDTO[]): MarketData {
   const items: MarketItem[] = products.map((p) => {
     const themes = themesBySlug.get(p.slug) ?? [];
     return {
-      ...p,
+      ...toCardProduct(p),
       type: packNoun(p.name),
       themes,
       // Title and tags carry the seller's own keywords, so searching "crow"
@@ -96,13 +96,3 @@ export function buildMarketData(products: ProductDTO[]): MarketData {
     maxPrice: prices.length ? Math.ceil(Math.max(...prices)) : 0,
   };
 }
-
-export const SORTS = [
-  { id: "featured", label: "Featured" },
-  { id: "newest", label: "New arrivals" },
-  { id: "price-asc", label: "Price: low to high" },
-  { id: "price-desc", label: "Price: high to low" },
-  { id: "name", label: "Name A-Z" },
-] as const;
-
-export type SortId = (typeof SORTS)[number]["id"];
