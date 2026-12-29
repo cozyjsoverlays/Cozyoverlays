@@ -73,7 +73,7 @@ export const REVIEWS: Review[] = [
     date: "May 22, 2026",
     stars: 5,
     quote:
-      "Love it and I like dragons - it was such a fun theme, perfect for my stream!",
+      "Love it and I like dragons",
     pack: "Dragon Sakura Package",
   },
   {
@@ -81,7 +81,7 @@ export const REVIEWS: Review[] = [
     date: "Jun 2, 2026",
     stars: 5,
     quote:
-      "A very cool and good quality Twitch Overlay. Thank you for the great work!",
+      "A very cool and good quality Twitch Overlay. Thank you so much for the artist and designer for her great work!",
     pack: "Lofi Sunset Panda Package",
   },
   {

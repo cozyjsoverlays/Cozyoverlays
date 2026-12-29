@@ -11,6 +11,8 @@ import {
   type BrowseGroup,
 } from "@/components/commerce/KeepBrowsing";
 import { AddToCartButtons } from "@/components/commerce/AddToCartButtons";
+import { PackReviews } from "@/components/commerce/PackReviews";
+import { StarRating } from "@/components/commerce/StarRating";
 import {
   getProductBySlug,
   getAllProducts,
@@ -19,8 +21,10 @@ import {
   type ProductDTO,
 } from "@/lib/products";
 import { COLLECTIONS, packsInCollection } from "@/data/collections";
+import { REVIEW_SUMMARY } from "@/data/reviews";
+import { reviewsForPack } from "@/lib/reviews";
 import { formatCents } from "@/lib/money";
-import { COMPATIBILITY, BUY_ON_ETSY, SITE } from "@/data/site";
+import { COMPATIBILITY, BUY_ON_ETSY, LINKS, SITE } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WishlistButton } from "@/components/commerce/WishlistButton";
 import { ShareButton } from "@/components/commerce/ShareButton";
@@ -157,11 +161,14 @@ export default async function ProductDetailPage({
     },
   ].filter((g): g is BrowseGroup => g !== null && g.products.length > 0);
 
+  const reviews = reviewsForPack(product.slug, product.category);
+
   const canonical = `${SITE.url}/shop/${product.slug}/`;
   const saleOff =
     product.compareAtCents && product.compareAtCents > product.priceCents
       ? Math.round(100 - (product.priceCents / product.compareAtCents) * 100)
       : null;
+  // No rating here: Google does not accept ratings taken from another site.
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -237,6 +244,20 @@ export default async function ProductDetailPage({
                 <h1 className="mt-3 text-[clamp(1.9rem,4vw,2.8rem)] font-extrabold leading-tight text-heading">
                   {product.name}
                 </h1>
+                <a
+                  href="#reviews"
+                  className="mt-3 inline-flex flex-wrap items-center gap-2 text-sm text-muted transition-colors hover:text-heading"
+                >
+                  <StarRating
+                    value={reviews.average ?? Number(REVIEW_SUMMARY.average)}
+                  />
+                  <span className="font-bold text-heading">
+                    {reviews.average?.toFixed(1) ?? REVIEW_SUMMARY.average}
+                  </span>
+                  {reviews.average !== null
+                    ? `${reviews.own.length} ${reviews.own.length === 1 ? "review" : "reviews"}`
+                    : `shop rating · ${REVIEW_SUMMARY.count} reviews on Etsy`}
+                </a>
                 <p className="mt-4 text-lg text-body">{product.description}</p>
 
                 <div className="mt-6 flex items-baseline gap-3">
@@ -436,6 +457,22 @@ export default async function ProductDetailPage({
                 </ul>
               </div>
             )}
+          </div>
+        </section>
+
+        {/* What buyers said on Etsy */}
+        <section
+          id="reviews"
+          className="border-t border-subtle py-14"
+        >
+          <div className="container-page">
+            <PackReviews
+              own={reviews.own}
+              average={reviews.average}
+              others={reviews.others}
+              etsyUrl={reviews.listingUrl ?? `${LINKS.etsy}/#reviews`}
+              shop={REVIEW_SUMMARY}
+            />
           </div>
         </section>
 
