@@ -54,7 +54,7 @@ export function Tutorials() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-6 py-3 text-sm font-bold text-heading transition-all hover:border-lavender/40 hover:shadow-ink-sm"
           >
-            <Youtube size={18} className="text-pink" />
+            <Youtube size={18} className="text-burgundy" />
             Watch All Tutorials on YouTube
             <ExternalLink size={15} />
           </a>

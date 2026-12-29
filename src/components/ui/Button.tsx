@@ -12,12 +12,16 @@ interface ButtonProps {
   ariaLabel?: string;
 }
 
+// Chunky, fully rounded, generous tap area. The light top edge and the 3px
+// travel on :active live in .press-3d, which each theme defines for itself.
 const base =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink px-6 py-3 text-sm font-extrabold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none press-3d";
+  "group relative inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-3 border-ink px-6 py-3 text-sm font-extrabold uppercase tracking-wider transition-all duration-150 focus-visible:outline-none press-3d";
 
+// `primary`/`on-primary` are chosen together by the theme, so the fill and
+// the text on it can never drift out of contrast with each other.
 const variants: Record<Variant, string> = {
   primary:
-    "bg-lavender text-surface shadow-ink hover:-translate-y-[4px] hover:shadow-ink-lg",
+    "bg-primary text-on-primary shadow-ink hover:-translate-y-[4px] hover:shadow-ink-lg",
   secondary:
     "bg-surface text-ink shadow-ink hover:-translate-y-[4px] hover:shadow-ink-lg",
   // Ghost is the only variant with no keyline - it sits inside other outlined

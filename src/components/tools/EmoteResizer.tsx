@@ -141,7 +141,7 @@ export function EmoteResizer() {
 
           {/* Warnings */}
           {notSquare && (
-            <p className="inline-flex items-center gap-2 rounded-xl bg-pink/10 px-4 py-2.5 text-sm text-pink">
+            <p className="inline-flex items-center gap-2 rounded-xl bg-pink/10 px-4 py-2.5 text-sm text-ink">
               <AlertTriangle size={15} /> Your image isn&apos;t square ({srcDims!.w}×{srcDims!.h}). It&apos;s been centered with transparent padding - for best results, start from a square canvas.
             </p>
           )}
@@ -163,7 +163,7 @@ export function EmoteResizer() {
                 </div>
                 <div className="text-center">
                   <p className="font-mono text-sm font-bold text-heading">{o.size}×{o.size}</p>
-                  <p className={clsx("text-xs", o.overLimit ? "text-pink" : "text-muted")}>
+                  <p className={clsx("text-xs", o.overLimit ? "text-burgundy" : "text-muted")}>
                     {o.kb.toFixed(1)} KB {o.overLimit && `(> ${activeMode.maxKB}KB!)`}
                   </p>
                 </div>
@@ -184,7 +184,7 @@ export function EmoteResizer() {
               type="button"
               onClick={downloadZip}
               disabled={busy || outputs.length === 0}
-              className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm disabled:opacity-50"
             >
               <Package size={16} /> Download all as .zip
             </button>
@@ -199,7 +199,7 @@ export function EmoteResizer() {
             >
               Start over
             </button>
-            <span className="inline-flex items-center gap-1.5 text-xs text-cyan">
+            <span className="inline-flex items-center gap-1.5 text-xs text-burgundy">
               <CheckCircle2 size={13} /> Resized in your browser - nothing uploaded.
             </span>
           </div>

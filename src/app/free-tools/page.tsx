@@ -44,7 +44,7 @@ export default function FreeToolsPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
               Free for streamers
             </span>
-            <h1 className="mt-4 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
+            <h1 className="title-pop mt-4 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
               Free Tools for{" "}
               <span className="gradient-text">Streamers</span>
             </h1>
@@ -53,7 +53,7 @@ export default function FreeToolsPage() {
               and resize emotes, check sizes, and more. No login, no sign-up, and
               your files never leave your device.
             </p>
-            <p className="mx-auto mt-4 inline-flex items-center gap-1.5 text-sm text-cyan">
+            <p className="mx-auto mt-4 inline-flex items-center gap-1.5 text-sm text-burgundy">
               <ShieldCheck size={15} /> 100% in your browser. Nothing uploaded, ever.
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function FreeToolsPage() {
                       tool.live ? "hover:-translate-y-1.5 hover:shadow-card-hover" : "opacity-70"
                     }`}
                   >
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-lavender/15 text-lavender">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-lavender/15 text-ink">
                       <Icon size={22} />
                     </span>
                     <h2 className="mt-4 text-lg font-extrabold text-heading">

@@ -9,7 +9,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
       className="glass group flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover"
     >
       <div className="flex items-center gap-3 text-xs text-muted">
-        <span className="rounded-full border border-subtle bg-lavender/10 px-2.5 py-1 font-bold text-lavender">
+        <span className="rounded-full border border-subtle bg-lavender/10 px-2.5 py-1 font-bold text-ink">
           {post.tag}
         </span>
         <span className="inline-flex items-center gap-1">

@@ -54,7 +54,7 @@ export function SavedClient() {
   if (products.length === 0) {
     return (
       <div className="flex flex-col items-center gap-5 py-20 text-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-pink/15 text-pink">
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-pink/15 text-ink">
           <Heart size={30} />
         </span>
         <h1 className="text-2xl font-extrabold text-heading">
@@ -66,7 +66,7 @@ export function SavedClient() {
         </p>
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm"
         >
           Browse the shop <ArrowRight size={16} />
         </Link>

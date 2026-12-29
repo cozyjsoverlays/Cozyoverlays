@@ -82,12 +82,12 @@ export default function BlogPostPage({ params }: PageProps) {
               <Reveal>
                 <Link
                   href="/blog"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-pink"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
                 >
                   <ArrowLeft size={15} /> All articles
                 </Link>
                 <div className="mt-6 flex items-center gap-3 text-xs text-muted">
-                  <span className="rounded-full border border-subtle bg-lavender/10 px-2.5 py-1 font-bold text-lavender">
+                  <span className="rounded-full border border-subtle bg-lavender/10 px-2.5 py-1 font-bold text-ink">
                     {post.tag}
                   </span>
                   <span>{post.date}</span>
@@ -141,14 +141,14 @@ export default function BlogPostPage({ params }: PageProps) {
                       href={post.cta.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
+                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm transition-transform hover:-translate-y-0.5"
                     >
                       {post.cta.label} <ExternalLink size={15} />
                     </a>
                   ) : (
                     <Link
                       href={post.cta.href}
-                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
+                      className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm transition-transform hover:-translate-y-0.5"
                     >
                       {post.cta.label} <ArrowRight size={15} />
                     </Link>

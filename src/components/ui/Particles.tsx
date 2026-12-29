@@ -3,7 +3,9 @@
 import { useMemo } from "react";
 import { useReducedMotion } from "framer-motion";
 
-const COLORS = ["#B088FF", "#FF6BD6", "#46E5FF"];
+// Read from the theme rather than hardcoded, so the drifting motes match
+// whichever palette is active.
+const COLORS = ["var(--pink)", "var(--burgundy)", "var(--plum)"];
 
 /** Deterministic pseudo-random so SSR and client markup match (no hydration warnings). */
 function seeded(i: number, salt: number) {

@@ -39,7 +39,7 @@ export default function FreePackPage() {
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
               Free overlay drop
             </span>
-            <h1 className="mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
+            <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
               Grab your free{" "}
               <span className="gradient-text">Cozy Starter Pack</span>
             </h1>
@@ -51,7 +51,7 @@ export default function FreePackPage() {
             <ul className="mx-auto mt-8 flex max-w-md flex-col gap-2.5 text-left">
               {BENEFITS.map((b) => (
                 <li key={b} className="flex items-center gap-2.5 text-sm text-body">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-warm/15 text-warm">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-warm/15 text-ink">
                     <Check size={12} />
                   </span>
                   {b}

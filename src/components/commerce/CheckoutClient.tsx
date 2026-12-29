@@ -36,7 +36,7 @@ export function CheckoutClient() {
         <h2 className="mt-5 text-xl font-extrabold text-heading">Nothing to check out</h2>
         <Link
           href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold shadow-ink-sm"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold shadow-ink-sm"
         >
           Browse all packs
         </Link>
@@ -52,7 +52,7 @@ export function CheckoutClient() {
       <div>
         <Link
           href="/cart"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender hover:text-pink"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender hover:text-burgundy"
         >
           <ArrowLeft size={15} /> Back to cart
         </Link>
@@ -119,7 +119,7 @@ export function CheckoutClient() {
                 href={LINKS.etsy}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-lavender px-5 py-2.5 text-sm font-bold shadow-ink-sm"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold shadow-ink-sm"
               >
                 Buy on Etsy
               </a>

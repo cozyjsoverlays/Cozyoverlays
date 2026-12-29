@@ -92,7 +92,7 @@ export function AddToCartButtons({
           "group inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink font-extrabold uppercase tracking-wider shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
           added
-            ? "border-cyan/40 bg-cyan/10 text-cyan"
+            ? "border-cyan/40 bg-cyan/10 text-ink"
             : "border-lavender/30 bg-lavender/10 text-heading hover:border-lavender/60 hover:bg-lavender/20 hover:shadow-ink-sm",
         )}
       >
@@ -112,7 +112,7 @@ export function AddToCartButtons({
         onClick={buyNow}
         aria-label={`Buy ${item.name} now`}
         className={clsx(
-          "inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
+          "inline-flex flex-1 items-center justify-center gap-2 rounded-full border-3 border-ink bg-primary font-extrabold uppercase tracking-wider text-on-primary shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink",
           large ? "px-6 py-3 text-sm" : "px-4 py-2.5 text-sm",
         )}
       >

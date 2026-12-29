@@ -17,7 +17,7 @@ export function Reviews() {
             </span>
             <div className="flex gap-1" aria-label="4.9 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} size={22} className="fill-pink text-pink" />
+                <Star key={i} size={22} className="fill-pink text-burgundy" />
               ))}
             </div>
             <p className="mt-1 text-base text-body">

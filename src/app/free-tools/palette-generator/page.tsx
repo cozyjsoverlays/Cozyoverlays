@@ -83,7 +83,7 @@ export default function PaletteGeneratorPage() {
 
         <p className="mt-10 text-sm text-muted">
           More:{" "}
-          <Link href="/free-tools" className="font-bold text-lavender hover:text-pink">
+          <Link href="/free-tools" className="font-bold text-lavender hover:text-burgundy">
             all free tools
           </Link>
         </p>

@@ -109,7 +109,7 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => remove(item.slug)}
                         aria-label={`Remove ${item.name}`}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-pink"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted hover:bg-surface-2 hover:text-burgundy"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -130,7 +130,7 @@ export function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={closeCart}
-                  className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm transition-all"
+                  className="relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm transition-all"
                 >
                   Checkout <ArrowRight size={16} />
                 </Link>

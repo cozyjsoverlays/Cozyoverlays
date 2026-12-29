@@ -26,7 +26,7 @@ export default function BlogIndexPage() {
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
                 The CozyOverlays Blog
               </span>
-              <h1 className="mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
+              <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
                 Stream craft, <span className="gradient-text">cozy style</span>
               </h1>
               <p className="mx-auto mt-5 max-w-2xl text-lg text-body">

@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
  */
 
 const linkClass =
-  "font-semibold text-lavender underline decoration-lavender/40 underline-offset-2 transition-colors hover:text-pink";
+  "font-semibold text-lavender underline decoration-lavender/40 underline-offset-2 transition-colors hover:text-burgundy";
 
 function renderBold(text: string, keyBase: string): ReactNode[] {
   return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>

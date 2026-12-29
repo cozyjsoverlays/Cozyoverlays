@@ -68,11 +68,11 @@ export default function CollectionPage({ params }: PageProps) {
           <div className="container-page text-center">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-pink"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
             >
               <ArrowLeft size={15} /> All packs
             </Link>
-            <h1 className="mt-5 text-[clamp(2.2rem,6vw,3.6rem)] font-extrabold leading-tight text-heading">
+            <h1 className="title-pop mt-5 text-[clamp(2.2rem,6vw,3.6rem)] font-extrabold leading-tight text-heading">
               {lead}{" "}
               <span className="gradient-text">{highlight}</span>
             </h1>
@@ -108,7 +108,7 @@ export default function CollectionPage({ params }: PageProps) {
             </h2>
             <Link
               href="/collections"
-              className="text-xs font-bold text-lavender transition-colors hover:text-pink"
+              className="text-xs font-bold text-lavender transition-colors hover:text-burgundy"
             >
               See all
             </Link>

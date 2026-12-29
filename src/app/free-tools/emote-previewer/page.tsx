@@ -92,7 +92,7 @@ export default function EmotePreviewerPage() {
 
         <p className="mt-10 text-sm text-muted">
           More free tools:{" "}
-          <Link href="/free-tools" className="font-bold text-lavender hover:text-pink">
+          <Link href="/free-tools" className="font-bold text-lavender hover:text-burgundy">
             see the full toolbox
           </Link>
           .

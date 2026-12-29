@@ -1,5 +1,17 @@
 import type { FaqEntry } from "@/lib/types";
 
+/**
+ * The site's visual theme. This one line is the whole switch.
+ *
+ *   "jelly"   soft pink game-console plastic with die-cut stickers
+ *   "collage" the previous cream-paper look, in purple/pink/burgundy/blue
+ *
+ * It sets `data-theme` on <html>, which selects a palette in globals.css and
+ * picks the display font in layout.tsx. Every colour, border, shadow and
+ * headline treatment follows from it, so nothing else has to change.
+ */
+export const THEME: "jelly" | "collage" = "jelly";
+
 export const SITE = {
   name: "CozyOverlays",
   shop: "CozyJsStudio",

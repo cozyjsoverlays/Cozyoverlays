@@ -71,6 +71,17 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
         <span className="sr-only">View {product.name}</span>
       </Link>
 
+      {/* Window chrome: a title bar with three dots and a close cross. It
+          is scenery, not a control - nothing here is clickable. */}
+      <span aria-hidden className="window-bar">
+        <span className="window-bar__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="window-bar__x" />
+      </span>
+
       <div className="relative aspect-[4/3] w-full overflow-hidden border-b-3 border-ink bg-surface-2">
         {photos.map((src, i) => (
           <Image
@@ -79,9 +90,9 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
             alt={packGalleryAlt(product.name, product.category, i)}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover transition-opacity duration-500 ${
+            className={`object-contain transition-opacity duration-500 ${
               i === (hover && canFlip ? frame : 0) ? "opacity-100" : "opacity-0"
-            } ${hover && !canFlip && !product.video ? "scale-110" : "scale-100"} transition-transform`}
+            } ${hover && !canFlip && !product.video ? "scale-[1.04]" : "scale-100"} transition-transform`}
             priority={false}
           />
         ))}
@@ -96,7 +107,7 @@ export function ProductCard({ product, onOpenMedia }: ProductCardProps) {
             preload="none"
             aria-label={`Animated preview of the ${product.name} stream overlay pack`}
             title={`${product.name} - animated stream overlay preview`}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
+            className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
               hover ? "opacity-100" : "opacity-0"
             }`}
           />

@@ -92,7 +92,7 @@ export function Lightbox({ pack, onClose }: LightboxProps) {
                 href={pack.etsy}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-lavender px-5 py-2.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary shadow-ink-sm transition-transform hover:-translate-y-0.5"
               >
                 Get Pack · {pack.price} <ExternalLink size={15} />
               </a>

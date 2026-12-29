@@ -2,25 +2,144 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Collage palette - see tailwind.config.ts for the semantic names */
-  --paper: #f7f2e4;
-  --surface: #fffdf6;
-  --surface-2: #efe7d3;
-  --ink: #15101c;
-  --lavender: #6b4e9e;
-  --pink: #f291c4;
-  --burgundy: #7b2342;
-  --blue: #8e9bd8;
-  --cyan: #8e9bd8;
-  --warm: #7b2342;
-  --heading: #15101c;
-  --body: #3b3243;
-  --muted: #6e6478;
-  --border-subtle: rgba(21, 16, 28, 0.38);
+/* ===================================================================
+   THEMES
+   Two complete palettes. `data-theme` on <html> picks one; it is set
+   from the single THEME constant in src/data/site.ts.
 
-  /* Grid-paper rule spacing */
-  --grid: 26px;
+   Colours are space-separated RGB channels so Tailwind's opacity
+   modifiers (bg-pink/25) work. The `--name` aliases underneath are the
+   solid colours, for plain CSS that has no use for an alpha channel.
+   =================================================================== */
+
+/* ---- jelly: soft pink game console + stickers (current) ---------- */
+[data-theme="jelly"] {
+  --c-paper: 253 230 234; /* #FDE6EA  console shell         */
+  --c-surface: 255 248 249; /* #FFF8F9  card face           */
+  --c-surface-2: 248 207 216; /* #F8CFD8  recessed panel    */
+
+  --c-ink: 58 21 38; /* #3A1526  text, never a border      */
+  --c-heading: 58 21 38; /* #3A1526                         */
+  --c-body: 90 47 64; /* #5A2F40                            */
+  --c-muted: 125 76 94; /* #7D4C5E                          */
+
+  --c-pink: 249 147 180; /* #F993B4  the loud one           */
+  --c-blue: 255 196 211; /* #FFC4D3  cool block             */
+  --c-cyan: 255 196 211; /* #FFC4D3  alias                  */
+
+  /* Purple is the accent: buttons, links, the headline outline. */
+  --c-lavender: 142 74 158; /* #8E4A9E                      */
+  /* Berry stays on prices and sale marks. */
+  --c-burgundy: 181 53 107; /* #B5356B                      */
+  --c-warm: 181 53 107; /* #B5356B                          */
+
+  --c-plum: 142 74 158; /* #8E4A9E                          */
+
+  /* Filled controls: purple, with light text at 5.5:1. */
+  --c-primary: 142 74 158;
+  --c-on-primary: 255 248 249;
+
+  /* Outlines: a thin rose keyline, not a black one. */
+  --c-line: 217 102 138; /* #D9668A                         */
+  --w-edge: 2px;
+  --border-subtle: rgb(217 102 138 / 0.45);
+
+  /* A sticker's white die-cut edge, drawn as a ring outside the line. */
+  --ring: 0 0 0 3px rgb(255 255 255);
+  --shade: 181 53 107;
+
+  /* Soft pink depth. No hard black lip anywhere in this theme. */
+  --sh-sm: var(--ring), 0 2px 9px -2px rgb(var(--shade) / 0.24);
+  --sh: var(--ring), 0 7px 18px -5px rgb(var(--shade) / 0.3);
+  --sh-lg: var(--ring), 0 16px 34px -10px rgb(var(--shade) / 0.34);
+  --sh-pink: var(--ring), 0 7px 18px -5px rgb(var(--shade) / 0.38);
+  --sh-cyan: var(--ring), 0 7px 18px -5px rgb(142 74 158 / 0.32);
+
+  /* Buttons travel 3px and their lip collapses with them. */
+  --btn-lip: 0 3px 0 0 rgb(217 102 138);
+  --btn-lip-down: 0 0 0 0 rgb(217 102 138);
+
+  --card-face: linear-gradient(180deg, #fffdfd 0%, #ffeef2 100%);
+  --accent-gradient: linear-gradient(120deg, #f993b4 0%, #ffc4d3 50%, #b5356b 100%);
+
+  /* Headline treatment: white fill, purple outline, soft depth. */
+  --title-fill: #ffffff;
+  --title-stroke: 142 74 158;
+  --title-depth: 0.26;
+
+  --grain-opacity: 0.02;
+}
+
+/* ---- collage: the previous cream-paper theme, kept intact -------- */
+[data-theme="collage"] {
+  --c-paper: 247 242 228;
+  --c-surface: 255 253 246;
+  --c-surface-2: 239 231 211;
+
+  --c-ink: 21 16 28;
+  --c-heading: 21 16 28;
+  --c-body: 59 50 67;
+  --c-muted: 110 100 120;
+
+  --c-pink: 242 145 196;
+  --c-blue: 142 155 216;
+  --c-cyan: 142 155 216;
+
+  --c-lavender: 107 78 158;
+  --c-burgundy: 123 35 66;
+  --c-warm: 123 35 66;
+
+  --c-plum: 107 78 158;
+
+  --c-primary: 107 78 158;
+  --c-on-primary: 255 253 246;
+
+  --c-line: 21 16 28;
+  --w-edge: 3px;
+  --border-subtle: rgb(21 16 28 / 0.38);
+
+  --ring: 0 0 0 0 rgb(0 0 0 / 0);
+  --shade: 21 16 28;
+
+  --sh-sm: 0 3px 0 0 rgb(var(--shade)), 0 5px 10px -3px rgb(var(--shade) / 0.3),
+    inset 0 2px 0 rgb(255 255 255 / 0.45);
+  --sh: 0 6px 0 0 rgb(var(--shade)), 0 14px 24px -8px rgb(var(--shade) / 0.34),
+    inset 0 3px 0 rgb(255 255 255 / 0.5);
+  --sh-lg: 0 10px 0 0 rgb(var(--shade)), 0 26px 44px -12px rgb(var(--shade) / 0.38),
+    inset 0 3px 0 rgb(255 255 255 / 0.55);
+  --sh-pink: 0 6px 0 0 rgb(123 35 66), 0 14px 24px -8px rgb(123 35 66 / 0.4);
+  --sh-cyan: 0 6px 0 0 rgb(107 78 158), 0 14px 24px -8px rgb(107 78 158 / 0.4);
+
+  --btn-lip: 0 0 0 0 rgb(0 0 0 / 0);
+  --btn-lip-down: 0 0 0 0 rgb(0 0 0 / 0);
+
+  --card-face: linear-gradient(180deg, #fffdf6 0%, #f2e9d8 100%);
+  --accent-gradient: linear-gradient(120deg, #6b4e9e 0%, #f291c4 50%, #8e9bd8 100%);
+
+  --title-fill: #fffdf6;
+  --title-stroke: 21 16 28;
+  --title-depth: 0.3;
+
+  --grain-opacity: 0.035;
+}
+
+/* Solid aliases, for plain CSS that wants a colour and not a channel list. */
+:root {
+  --paper: rgb(var(--c-paper));
+  --surface: rgb(var(--c-surface));
+  --surface-2: rgb(var(--c-surface-2));
+  --ink: rgb(var(--c-ink));
+  --line: rgb(var(--c-line));
+  --lavender: rgb(var(--c-lavender));
+  --pink: rgb(var(--c-pink));
+  --burgundy: rgb(var(--c-burgundy));
+  --blue: rgb(var(--c-blue));
+  --cyan: rgb(var(--c-cyan));
+  --warm: rgb(var(--c-warm));
+  --plum: rgb(var(--c-plum));
+  --heading: rgb(var(--c-heading));
+  --body: rgb(var(--c-body));
+  --muted: rgb(var(--c-muted));
 }
 
 @layer base {
@@ -53,16 +172,17 @@
     letter-spacing: -0.01em;
   }
 
-  /* The fat didone carries every headline in this layout, not just the hero. */
+  /* The display face carries every headline. Small ones stay solid ink -
+     an outlined letter below ~1.6rem loses more legibility than it gains. */
   h1,
   h2 {
-    font-family: var(--font-cinzel), Georgia, serif;
-    font-weight: 800;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 700;
     letter-spacing: 0.01em;
   }
 
   :focus-visible {
-    outline: 3px solid var(--lavender);
+    outline: 3px solid var(--burgundy);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -74,47 +194,139 @@
     background: var(--surface-2);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--lavender);
+    background: var(--burgundy);
     border-radius: 999px;
     border: 3px solid var(--surface-2);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--burgundy);
+    background: var(--plum);
   }
 }
 
 @layer components {
-  /*
-   * Grid paper. The whole look sits on it, so it is a background rather than
-   * an element - sections can opt out with .no-grid.
-   */
+  /* ================================================================
+     THE PAGE SURFACE
+     Jelly: moulded console plastic - a wide rounded seam down each
+     side, hairline inset rules, speaker perforations and four screws.
+     Collage: the old grid paper.
+     All of it is painted with backgrounds on one element, so it costs
+     nothing in markup and scrolls with the page.
+     ================================================================ */
   .grid-paper {
     background-image:
-      linear-gradient(var(--grid-line, rgba(21, 16, 28, 0.07)) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid-line, rgba(21, 16, 28, 0.07)) 1px, transparent 1px);
-    background-size: var(--grid) var(--grid);
+      linear-gradient(var(--grid-line, rgb(var(--c-ink) / 0.07)) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line, rgb(var(--c-ink) / 0.07)) 1px, transparent 1px);
+    background-size: var(--grid, 26px) var(--grid, 26px);
   }
 
-  /*
-   * The one card treatment: cream paper, a hard black keyline and an offset
-   * shadow. Replaces the old glass panels, which had no edge to speak of on a
-   * light background.
-   */
-  /*
-   * The one raised surface. A top-to-bottom gradient gives the face its dome,
-   * the inset highlight catches the light, and the solid lip under the
-   * ambient shadow is what reads as thickness.
-   */
+  [data-theme="jelly"] .grid-paper {
+    background-image:
+      /* hairline inset rule just inside each panel seam */
+      linear-gradient(
+        90deg,
+        transparent 0 calc(50% - 46rem),
+        rgb(255 255 255 / 0.85) calc(50% - 46rem) calc(50% - 46rem + 2px),
+        transparent calc(50% - 46rem + 2px) calc(50% + 46rem - 2px),
+        rgb(255 255 255 / 0.85) calc(50% + 46rem - 2px) calc(50% + 46rem),
+        transparent calc(50% + 46rem)
+      ),
+      /* the seam itself: a soft darker gutter down both edges */
+        linear-gradient(
+          90deg,
+          rgb(var(--c-surface-2) / 0.9) 0 calc(50% - 46rem),
+          transparent calc(50% - 46rem) calc(50% + 46rem),
+          rgb(var(--c-surface-2) / 0.9) calc(50% + 46rem) 100%
+        );
+    background-size: auto;
+    background-attachment: fixed;
+  }
+
+  /* Screws, one near each corner of the casing. Pinned to the viewport
+     so they read as part of the shell rather than the page. */
+  [data-theme="jelly"] .grid-paper::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        circle at 1.6rem 1.6rem,
+        rgb(var(--c-line) / 0.5) 0 2px,
+        rgb(255 255 255 / 0.8) 2px 5px,
+        transparent 5px
+      ),
+      radial-gradient(
+        circle at calc(100% - 1.6rem) 1.6rem,
+        rgb(var(--c-line) / 0.5) 0 2px,
+        rgb(255 255 255 / 0.8) 2px 5px,
+        transparent 5px
+      ),
+      radial-gradient(
+        circle at 1.6rem calc(100% - 1.6rem),
+        rgb(var(--c-line) / 0.5) 0 2px,
+        rgb(255 255 255 / 0.8) 2px 5px,
+        transparent 5px
+      ),
+      radial-gradient(
+        circle at calc(100% - 1.6rem) calc(100% - 1.6rem),
+        rgb(var(--c-line) / 0.5) 0 2px,
+        rgb(255 255 255 / 0.8) 2px 5px,
+        transparent 5px
+      );
+  }
+
+  /* The speaker grille - a short field of dots low on each seam, only
+     where the seam is wide enough to hold them. */
+  @media (min-width: 1280px) {
+    [data-theme="jelly"] .grid-paper::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 3.5rem;
+      height: 7rem;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgb(var(--c-line) / 0.4) 1.6px, transparent 1.9px),
+        radial-gradient(circle, rgb(var(--c-line) / 0.4) 1.6px, transparent 1.9px);
+      background-size:
+        14px 14px,
+        14px 14px;
+      background-position:
+        0.9rem 0,
+        calc(100% - 0.9rem) 0;
+      background-repeat: space no-repeat, space no-repeat;
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        #000 0 2.6rem,
+        transparent 2.6rem calc(100% - 2.6rem),
+        #000 calc(100% - 2.6rem)
+      );
+      mask-image: linear-gradient(
+        90deg,
+        #000 0 2.6rem,
+        transparent 2.6rem calc(100% - 2.6rem),
+        #000 calc(100% - 2.6rem)
+      );
+    }
+  }
+
+  /* ================================================================
+     THE ONE RAISED SURFACE
+     ================================================================ */
   .ink-card,
   .glass {
-    background: linear-gradient(180deg, #fffdf6 0%, #f2e9d8 100%);
-    border: 3px solid var(--ink);
+    background: var(--card-face);
+    border: var(--w-edge, 3px) solid var(--line);
     border-radius: 1.5rem;
-    box-shadow:
-      0 6px 0 0 var(--ink),
-      0 16px 26px -10px rgba(21, 16, 28, 0.32),
-      inset 0 3px 0 rgba(255, 255, 255, 0.9),
-      inset 0 -7px 0 rgba(21, 16, 28, 0.05);
+    box-shadow: var(--sh);
+  }
+
+  [data-theme="jelly"] .ink-card,
+  [data-theme="jelly"] .glass {
+    border-radius: 1.35rem;
   }
 
   .ink-card-hover {
@@ -124,51 +336,102 @@
   }
   .ink-card-hover:hover {
     transform: translateY(-5px);
-    box-shadow:
-      0 11px 0 0 var(--ink),
-      0 28px 44px -12px rgba(21, 16, 28, 0.38),
-      inset 0 3px 0 rgba(255, 255, 255, 0.9),
-      inset 0 -7px 0 rgba(21, 16, 28, 0.05);
+    box-shadow: var(--sh-lg);
   }
 
-  /*
-   * Headline fill. Flat ink by default - on cream, a gradient headline reads
-   * as washed out next to 3px black keylines.
-   */
+  /* ================================================================
+     RETRO WINDOW CHROME
+     A product card is a little console window: a pink title bar with
+     three dots on the left and a close cross on the right. Decoration
+     only - aria-hidden in the markup, and removed outside this theme.
+     ================================================================ */
+  .window-bar {
+    display: none;
+  }
+  [data-theme="jelly"] .window-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.4rem 0.7rem;
+    background: rgb(var(--c-pink));
+    border-bottom: var(--w-edge, 2px) solid var(--line);
+  }
+  .window-bar__dots {
+    display: inline-flex;
+    gap: 0.28rem;
+  }
+  .window-bar__dots i {
+    width: 0.52rem;
+    height: 0.52rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.95);
+    box-shadow: 0 0 0 1px rgb(var(--c-line) / 0.55);
+  }
+  .window-bar__x {
+    position: relative;
+    width: 0.72rem;
+    height: 0.72rem;
+    opacity: 0.85;
+  }
+  .window-bar__x::before,
+  .window-bar__x::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 auto 0;
+    height: 2px;
+    border-radius: 2px;
+    background: rgb(var(--c-ink));
+  }
+  .window-bar__x::before {
+    transform: rotate(45deg);
+  }
+  .window-bar__x::after {
+    transform: rotate(-45deg);
+  }
+
+  /* ================================================================
+     TYPE
+     ================================================================ */
   .gradient-text {
-    color: var(--lavender);
+    color: var(--burgundy);
   }
 
   .display {
-    font-family: var(--font-cinzel), Georgia, serif;
-    font-weight: 900;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 700;
     line-height: 1.02;
     letter-spacing: 0.015em;
     text-transform: uppercase;
   }
 
   /*
-   * Carved headline. Six stacked solid shadows build the extruded side of the
-   * letter, then one blurred shadow drops it onto the page. Cinzel's flat
-   * stems are what make the stack read as a solid edge instead of a smear.
+   * Big headline. White face, accent outline, and a short stack of solid
+   * shadows for depth. Used only where the type is large enough to carry
+   * an outline - small headings stay solid ink, which is the readable
+   * choice.
    */
   .text-3d {
-    color: var(--surface);
-    /* Without the stroke the cream letter face vanishes into the cream page -
-       the outline is what holds the shape, exactly as the extrusion needs. */
-    -webkit-text-stroke: 2.5px var(--ink);
+    color: var(--title-fill);
+    -webkit-text-stroke: 2.5px rgb(var(--title-stroke));
     paint-order: stroke fill;
     text-shadow:
-      1px 1px 0 var(--ink),
-      2px 2px 0 var(--ink),
-      3px 3px 0 var(--ink),
-      4px 4px 0 var(--ink),
-      5px 5px 0 var(--ink),
-      6px 6px 0 var(--ink),
-      8px 11px 16px rgba(21, 16, 28, 0.3);
+      1px 1px 0 rgb(var(--title-stroke)),
+      2px 2px 0 rgb(var(--title-stroke)),
+      3px 3px 0 rgb(var(--title-stroke)),
+      4px 4px 0 rgb(var(--title-stroke)),
+      5px 5px 0 rgb(var(--title-stroke)),
+      6px 6px 0 rgb(var(--title-stroke)),
+      8px 11px 16px rgb(var(--title-stroke) / var(--title-depth));
   }
 
-  /* Same carve, in the accent colour, for the word that should sing. */
+  /* Cinzel has fine serifs, so the stroke stays at the lighter weight -
+     a 3px outline closes up the counters of the smaller letters. */
+  [data-theme="jelly"] .text-3d {
+    -webkit-text-stroke: 2.5px rgb(var(--title-stroke));
+  }
+
+  /* Same carve, accent face, for the word that should sing. */
   .text-3d-accent {
     color: var(--pink);
     -webkit-text-stroke: 2.5px var(--burgundy);
@@ -180,10 +443,50 @@
       4px 4px 0 var(--burgundy),
       5px 5px 0 var(--burgundy),
       6px 6px 0 var(--burgundy),
-      8px 11px 16px rgba(123, 35, 66, 0.32);
+      8px 11px 16px rgb(var(--c-burgundy) / var(--title-depth));
+  }
+  /* The accent word: pink face, purple edge, so the pair reads together. */
+  [data-theme="jelly"] .text-3d-accent {
+    -webkit-text-stroke: 2.5px var(--lavender);
+    text-shadow:
+      1px 1px 0 var(--lavender),
+      2px 2px 0 var(--lavender),
+      3px 3px 0 var(--lavender),
+      4px 4px 0 var(--lavender),
+      5px 5px 0 var(--lavender),
+      6px 6px 0 var(--lavender),
+      8px 11px 16px rgb(var(--c-lavender) / var(--title-depth));
   }
 
-  /* A button pressed down meets the page: the lip collapses as it travels. */
+  /*
+   * Section headings. Large enough for an outline, so they get the same
+   * treatment at a lighter weight; below the threshold the media query
+   * turns it off and the heading falls back to solid ink.
+   */
+  .title-pop {
+    color: var(--title-fill);
+    -webkit-text-stroke: 2px rgb(var(--title-stroke));
+    paint-order: stroke fill;
+    text-shadow:
+      1px 1px 0 rgb(var(--title-stroke)),
+      2px 2px 0 rgb(var(--title-stroke)),
+      3px 3px 0 rgb(var(--title-stroke)),
+      0 7px 13px rgb(var(--title-stroke) / 0.22);
+  }
+  @media (max-width: 420px) {
+    .title-pop {
+      color: var(--heading);
+      -webkit-text-stroke: 0;
+      text-shadow: none;
+    }
+  }
+
+  /* ================================================================
+     BUTTONS
+     Chunky rounded pill, light top edge, dark ink text, travelling 3px
+     on press. The lip is a variable, so the collage theme keeps its own
+     heavier behaviour.
+     ================================================================ */
   .press-3d {
     transition:
       transform 0.12s ease,
@@ -192,12 +495,37 @@
   .press-3d:active {
     transform: translateY(4px);
     box-shadow:
-      0 1px 0 0 var(--ink),
-      0 2px 5px -2px rgba(21, 16, 28, 0.3),
-      inset 0 2px 0 rgba(255, 255, 255, 0.35);
+      0 1px 0 0 var(--line),
+      0 2px 5px -2px rgb(var(--shade) / 0.3),
+      inset 0 2px 0 rgb(255 255 255 / 0.35);
   }
 
-  /* Small all-caps labels: nav, eyebrows, buttons, ticker text. */
+  [data-theme="jelly"] .press-3d {
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.7),
+      var(--btn-lip),
+      var(--ring),
+      0 6px 14px -5px rgb(var(--shade) / 0.3);
+  }
+  [data-theme="jelly"] .press-3d:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 2px 0 rgb(255 255 255 / 0.5),
+      var(--btn-lip-down),
+      var(--ring),
+      0 2px 6px -3px rgb(var(--shade) / 0.3);
+  }
+  /* A hover lift would fight the 3px press, so it is damped here. */
+  [data-theme="jelly"] .press-3d:hover {
+    transform: translateY(-2px);
+  }
+  [data-theme="jelly"] .press-3d:active:hover {
+    transform: translateY(3px);
+  }
+
+  /* ================================================================
+     BITS
+     ================================================================ */
   .label {
     font-family: var(--font-archivo), system-ui, sans-serif;
     font-weight: 700;
@@ -206,7 +534,6 @@
     font-size: 0.72rem;
   }
 
-  /* No blur left in the design, so the old blob helper is a flat disc. */
   .glow-blob {
     border-radius: 9999px;
     opacity: 0.5;
@@ -215,6 +542,35 @@
   .section-pad {
     padding-top: clamp(3.5rem, 7vw, 6.5rem);
     padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  /*
+   * The hero's LOADING pill. Pure CSS, runs once, and the bar is drawn
+   * at full width then scaled - so if the animation never runs (reduced
+   * motion, an old engine) the pill shows as full, never as empty, and
+   * nothing on the page waits for it.
+   */
+  .load-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .load-pill__track {
+    position: relative;
+    width: 5.5rem;
+    height: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(var(--c-surface-2));
+    box-shadow: inset 0 1px 2px rgb(var(--shade) / 0.25);
+  }
+  .load-pill__fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    border-radius: 999px;
+    background: rgb(var(--c-burgundy));
+    animation: load-fill 0.85s cubic-bezier(0.3, 0.8, 0.4, 1) both;
   }
 }
 
@@ -248,7 +604,7 @@
     background-color: var(--pink);
   }
 
-  /* Sticker tilts. Applied to photo cards in the collage. */
+  /* Sticker tilts. */
   .tilt-l {
     transform: rotate(-3deg);
   }
@@ -262,14 +618,13 @@
     transform: rotate(1.5deg);
   }
 
-  /* Paper grain, much lighter than the old dark-theme film grain. */
   .grain::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: var(--grain-opacity, 0.035);
     mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }

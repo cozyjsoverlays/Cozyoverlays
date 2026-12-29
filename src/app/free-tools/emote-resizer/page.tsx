@@ -88,11 +88,11 @@ export default function EmoteResizerPage() {
 
         <p className="mt-10 text-sm text-muted">
           Want to preview before you export?{" "}
-          <Link href="/free-tools/emote-previewer" className="font-bold text-lavender hover:text-pink">
+          <Link href="/free-tools/emote-previewer" className="font-bold text-lavender hover:text-burgundy">
             Try the Emote Previewer
           </Link>{" "}
           ·{" "}
-          <Link href="/free-tools" className="font-bold text-lavender hover:text-pink">
+          <Link href="/free-tools" className="font-bold text-lavender hover:text-burgundy">
             all free tools
           </Link>
         </p>

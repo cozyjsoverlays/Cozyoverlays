@@ -33,7 +33,7 @@ export function CartClient() {
         <p className="mt-2 text-body">Find a cozy world for your channel.</p>
         <Link
           href="/shop"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold shadow-ink-sm"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold shadow-ink-sm"
         >
           Browse all packs <ArrowRight size={16} />
         </Link>
@@ -79,7 +79,7 @@ export function CartClient() {
               type="button"
               onClick={() => remove(i.slug)}
               aria-label={`Remove ${i.name} from cart`}
-              className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-pink"
+              className="shrink-0 rounded-lg p-2 text-muted transition-colors hover:bg-surface-2 hover:text-burgundy"
             >
               <Trash2 size={16} />
             </button>
@@ -89,7 +89,7 @@ export function CartClient() {
           <button
             type="button"
             onClick={clear}
-            className="text-xs font-bold text-muted hover:text-pink"
+            className="text-xs font-bold text-muted hover:text-burgundy"
           >
             Clear cart
           </button>
@@ -107,7 +107,7 @@ export function CartClient() {
           </div>
           <div className="flex justify-between text-body">
             <dt>Delivery</dt>
-            <dd className="text-cyan">Instant download</dd>
+            <dd className="text-burgundy">Instant download</dd>
           </div>
         </dl>
         <div className="mt-4 flex items-baseline justify-between border-t border-subtle pt-4">
@@ -116,13 +116,13 @@ export function CartClient() {
         </div>
         <Link
           href="/checkout"
-          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold shadow-ink-sm"
+          className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold shadow-ink-sm"
         >
           Checkout <ArrowRight size={16} />
         </Link>
         <Link
           href="/shop"
-          className="mt-3 block text-center text-xs font-bold text-lavender hover:text-pink"
+          className="mt-3 block text-center text-xs font-bold text-lavender hover:text-burgundy"
         >
           Keep browsing
         </Link>

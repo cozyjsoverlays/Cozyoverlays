@@ -7,6 +7,7 @@ import { NAV_LINKS, LINKS, BUY_ON_ETSY } from "@/data/site";
 import { CartButton } from "@/components/commerce/CartButton";
 import { WishlistNavButton } from "@/components/commerce/WishlistNavButton";
 import { EtsyIcon } from "@/components/icons";
+import { Charms } from "@/components/ui/Charms";
 import { clsx } from "@/lib/clsx";
 
 export function Nav() {
@@ -75,7 +76,7 @@ export function Nav() {
           <WishlistNavButton />
           <Link
             href="/shop"
-            className="inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-surface shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink"
+            className="inline-flex items-center justify-center gap-2 rounded-full border-3 border-ink bg-primary px-5 py-2 text-xs font-extrabold uppercase tracking-wider text-on-primary shadow-ink-sm transition-all press-3d hover:-translate-y-[3px] hover:shadow-ink"
           >
             <Sparkles size={15} /> Shop Now
           </Link>
@@ -97,6 +98,8 @@ export function Nav() {
         </div>
       </nav>
 
+      <Charms />
+
       {/* Mobile menu */}
       {open && (
         <div className="border-t-3 border-ink bg-surface lg:hidden">
@@ -114,7 +117,7 @@ export function Nav() {
             <Link
               href="/shop"
               onClick={() => setOpen(false)}
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border-3 border-ink bg-lavender px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-surface shadow-ink-sm"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border-3 border-ink bg-primary px-6 py-3 text-sm font-extrabold uppercase tracking-wider text-on-primary shadow-ink-sm"
             >
               <Sparkles size={15} /> Shop Now
             </Link>

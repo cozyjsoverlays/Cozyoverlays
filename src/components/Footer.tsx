@@ -46,7 +46,7 @@ export function Footer() {
                 href={LINKS.telegram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-lavender hover:text-pink"
+                className="font-bold text-lavender hover:text-burgundy"
               >
                 Telegram
               </a>

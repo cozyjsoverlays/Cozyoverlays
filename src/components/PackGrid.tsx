@@ -74,7 +74,7 @@ export function PackGrid() {
             href={LINKS.etsy}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-base font-bold text-lavender transition-colors hover:text-pink"
+            className="inline-flex items-center gap-2 text-base font-bold text-lavender transition-colors hover:text-burgundy"
           >
             View All 122 Packs on Etsy
             <ExternalLink size={16} />

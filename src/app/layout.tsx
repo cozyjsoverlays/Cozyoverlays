@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, Cinzel } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
-import { SITE, LINKS, CONTACT_EMAIL } from "@/data/site";
+import { SITE, LINKS, CONTACT_EMAIL, THEME } from "@/data/site";
 import { REVIEW_SUMMARY } from "@/data/reviews";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -65,10 +65,13 @@ const archivo = Archivo({
 // Cinzel: Roman inscriptional capitals. It carries the headlines, and its
 // flat-sided letterforms are what make the extruded 3D treatment read as a
 // solid edge rather than a smear.
-const cinzel = Cinzel({
+// Cinzel: Roman inscriptional capitals. It carries every headline in both
+// themes - its flat sides are what make the outlined treatment read as a
+// solid edge rather than a smear.
+const displayFont = Cinzel({
   subsets: ["latin"],
   weight: ["600", "700", "800", "900"],
-  variable: "--font-cinzel",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -117,7 +120,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${cinzel.variable}`}>
+    <html
+      lang="en"
+      data-theme={THEME}
+      className={`${archivo.variable} ${displayFont.variable}`}
+    >
       <body className="grain grid-paper min-h-screen bg-paper font-sans antialiased">
         <JsonLd data={organizationLd} />
         <JsonLd data={websiteLd} />

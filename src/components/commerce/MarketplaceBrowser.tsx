@@ -178,7 +178,7 @@ export function MarketplaceBrowser({ data }: { data: MarketData }) {
               <button
                 type="button"
                 onClick={clearAll}
-                className="text-xs font-bold text-lavender hover:text-pink"
+                className="text-xs font-bold text-lavender hover:text-burgundy"
               >
                 Clear all
               </button>

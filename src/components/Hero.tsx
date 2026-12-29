@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Star, ArrowRight, MoveDown, Heart, ThumbsUp } from "lucide-react";
+import { Star, ArrowRight, MoveDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Sticker, type StickerName } from "@/components/ui/Stickers";
 import { HERO_STATS } from "@/data/site";
 
 /**
@@ -22,6 +23,37 @@ export interface HeroShot {
   alt: string;
   href: string;
 }
+
+/**
+ * Stickers around the rim.
+ *
+ * The pinned art already fills the left and right edges of the headline
+ * block, so these go in the only places that are genuinely empty: outside
+ * that block entirely (the `-inset-x-16` layer below), and in the strip
+ * above and below it. Each one names the width it needs - the side stickers
+ * only appear once there is room beside the art for them to stand clear.
+ *
+ * All of them are aria-hidden and pointer-events-none, so even where one
+ * passes near a card it can never cover a price or swallow a click.
+ */
+const HERO_STICKERS: {
+  name: StickerName;
+  at: string;
+  size: number;
+  tilt: number;
+  delay: number;
+}[] = [
+  // outside the art, left and right
+  { name: "star", at: "left-0 top-[16%] hidden xl:block", size: 44, tilt: -12, delay: 120 },
+  { name: "capsule", at: "left-2 top-[58%] hidden xl:block", size: 38, tilt: 16, delay: 300 },
+  { name: "bubble", at: "right-0 top-[14%] hidden xl:block", size: 48, tilt: 9, delay: 200 },
+  { name: "paw", at: "right-2 top-[60%] hidden xl:block", size: 36, tilt: -14, delay: 380 },
+  // the clear strip above the block, between the two top cards
+  { name: "dpad", at: "left-[30%] -top-5 hidden sm:block", size: 34, tilt: 11, delay: 460 },
+  { name: "bandage", at: "right-[30%] -top-6 hidden sm:block", size: 36, tilt: -18, delay: 540 },
+  // ...and the clear strip below it, between the two bottom cards
+  { name: "wings", at: "left-[28%] -bottom-3 hidden lg:block", size: 40, tilt: 4, delay: 620 },
+];
 
 /** Where each shot is pinned, how far it is tilted, and its entrance delay. */
 const SLOTS = [
@@ -62,19 +94,16 @@ export function Hero({ shots = [] }: { shots?: HeroShot[] }) {
               </Link>
             ))}
 
-            {/* Chat-bubble stickers, the small punctuation of this style. */}
-            <span
-              aria-hidden
-              className="absolute left-[21%] top-[26%] hidden h-11 w-11 place-items-center rounded-2xl border-3 border-ink bg-blue text-ink shadow-ink-sm lg:grid"
-            >
-              <Heart size={18} className="fill-pink" />
-            </span>
-            <span
-              aria-hidden
-              className="absolute right-[20%] top-[46%] hidden h-11 w-11 place-items-center rounded-2xl border-3 border-ink bg-pink text-ink shadow-ink-sm lg:grid"
-            >
-              <ThumbsUp size={18} />
-            </span>
+          </div>
+
+          {/* Stickers. The layer is wider than the block it sits on, so the
+              side stickers land outside the pinned art rather than across it. */}
+          <div className="pointer-events-none absolute -inset-x-16 inset-y-0 z-20">
+            {HERO_STICKERS.map((s) => (
+              <span key={s.name} className={`absolute ${s.at}`}>
+                <Sticker name={s.name} size={s.size} tilt={s.tilt} delay={s.delay} />
+              </span>
+            ))}
           </div>
 
           {/* Headline column, held clear of the pinned art. */}
@@ -82,6 +111,13 @@ export function Hero({ shots = [] }: { shots?: HeroShot[] }) {
             <span className="label inline-flex items-center gap-2 rounded-full border-3 border-ink bg-surface px-4 py-1.5 text-ink shadow-ink-sm">
               <Star size={13} className="fill-burgundy text-burgundy" />
               4.9 · 1.6K+ streamers
+            </span>
+
+            <span className="load-pill mt-4 flex items-center justify-center gap-2 text-[0.68rem] font-extrabold uppercase tracking-[0.18em] text-muted">
+              Loading
+              <span aria-hidden className="load-pill__track">
+                <span className="load-pill__fill" />
+              </span>
             </span>
 
             <h1 className="display mt-7 text-balance text-[clamp(2.3rem,7.5vw,4.6rem)]">

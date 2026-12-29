@@ -119,16 +119,16 @@ export function BitrateCalculator() {
               {result.kbps} <span className="text-lg text-lavender">kbps</span>
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 text-sm text-cyan">
+          <span className="inline-flex items-center gap-2 text-sm text-burgundy">
             <Gauge size={16} /> Keyframe interval 2s · hardware encoder
           </span>
         </div>
         <p
           className={clsx(
             "mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium",
-            result.verdict.tone === "ok" && "bg-cyan/10 text-cyan",
-            result.verdict.tone === "warn" && "bg-lavender/10 text-lavender",
-            result.verdict.tone === "bad" && "bg-pink/10 text-pink",
+            result.verdict.tone === "ok" && "bg-cyan/10 text-ink",
+            result.verdict.tone === "warn" && "bg-lavender/10 text-ink",
+            result.verdict.tone === "bad" && "bg-pink/10 text-ink",
           )}
         >
           <Zap size={15} /> {result.verdict.text}

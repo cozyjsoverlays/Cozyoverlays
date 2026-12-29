@@ -33,7 +33,7 @@ export function WishlistButton({ slug, name, variant = "overlay" }: WishlistButt
         variant === "overlay"
           ? "h-9 w-9 bg-paper/70 hover:bg-paper"
           : "h-11 w-11 border border-subtle bg-surface-2 hover:border-pink/50",
-        saved ? "text-pink" : "text-heading hover:text-pink",
+        saved ? "text-burgundy" : "text-heading hover:text-burgundy",
       )}
     >
       <Heart size={variant === "overlay" ? 16 : 18} className={saved ? "fill-pink" : undefined} />

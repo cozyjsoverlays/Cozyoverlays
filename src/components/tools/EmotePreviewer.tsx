@@ -75,7 +75,7 @@ export function EmotePreviewer() {
               <button
                 type="button"
                 onClick={() => setActiveId(null)}
-                className="inline-flex items-center gap-1 font-bold text-lavender hover:text-pink"
+                className="inline-flex items-center gap-1 font-bold text-lavender hover:text-burgundy"
               >
                 <Cat size={14} /> Try it with our sample
               </button>
@@ -141,7 +141,7 @@ export function EmotePreviewer() {
           ))}
         </div>
         {usingSample && (
-          <span className="rounded-full bg-lavender/15 px-3 py-1 text-xs font-bold text-lavender">
+          <span className="rounded-full bg-lavender/15 px-3 py-1 text-xs font-bold text-ink">
             Showing sample - drop your own above
           </span>
         )}

@@ -36,7 +36,7 @@ export function FreePackForm() {
   if (status === "success") {
     return (
       <div className="rounded-2xl border border-subtle bg-surface/60 p-6 text-center">
-        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-warm/15 text-warm">
+        <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-warm/15 text-ink">
           <CheckCircle2 size={24} />
         </span>
         <h2 className="mt-3 text-xl font-extrabold text-heading">Check your inbox ♡</h2>
@@ -68,7 +68,7 @@ export function FreePackForm() {
           type="button"
           onClick={submit}
           disabled={status === "submitting"}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-lavender px-7 py-3.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-bold text-on-primary shadow-ink-sm transition-transform hover:-translate-y-0.5 disabled:opacity-60"
         >
           {status === "submitting" ? (
             <Loader2 size={16} className="animate-spin" />
@@ -79,7 +79,7 @@ export function FreePackForm() {
         </button>
       </div>
       {status === "error" && (
-        <p className="text-sm font-semibold text-pink">
+        <p className="text-sm font-semibold text-burgundy">
           That email doesn&apos;t look right - mind checking it?
         </p>
       )}

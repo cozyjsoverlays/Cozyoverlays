@@ -14,7 +14,7 @@ export function WishlistNavButton() {
     <Link
       href="/saved"
       aria-label={`Saved packs${hydrated && count ? ` (${count})` : ""}`}
-      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-heading transition-colors hover:bg-surface-2 hover:text-pink"
+      className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-heading transition-colors hover:bg-surface-2 hover:text-burgundy"
     >
       <Heart size={19} />
       {hydrated && count > 0 && (

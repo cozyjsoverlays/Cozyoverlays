@@ -248,7 +248,7 @@ export function BriefGenerator() {
       <button
         type="button"
         onClick={generate}
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-lavender px-6 py-3.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
+        className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-on-primary shadow-ink-sm transition-transform hover:-translate-y-0.5"
       >
         <Sparkles size={16} /> Generate my overlay brief
       </button>
@@ -283,7 +283,7 @@ export function BriefGenerator() {
           </pre>
           <p className="border-t border-subtle bg-surface/60 px-4 py-3 text-xs text-muted">
             Drop this into your image generator to create the pack, or send it to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender hover:text-pink">
+            <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender hover:text-burgundy">
               {CONTACT_EMAIL}
             </a>{" "}
             as your commission brief.

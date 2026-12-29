@@ -149,7 +149,7 @@ export function PaletteGenerator() {
         <button
           type="button"
           onClick={reshuffle}
-          className="inline-flex items-center gap-2 rounded-full bg-lavender px-6 py-3 text-sm font-bold text-paper shadow-ink-sm"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-on-primary shadow-ink-sm"
         >
           <Shuffle size={16} /> Reshuffle
         </button>

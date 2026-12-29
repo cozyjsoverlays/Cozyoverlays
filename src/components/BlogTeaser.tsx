@@ -31,7 +31,7 @@ export function BlogTeaser() {
         <div className="mt-12 text-center">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-base font-bold text-lavender transition-colors hover:text-pink"
+            className="inline-flex items-center gap-2 text-base font-bold text-lavender transition-colors hover:text-burgundy"
           >
             Visit the Blog <ArrowRight size={16} />
           </Link>

@@ -59,10 +59,10 @@ export default function CustomPage() {
         <section className="relative isolate overflow-hidden pb-10 pt-32 md:pt-40">
           <AuroraBackground intense />
           <div className="container-page max-w-4xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-1.5 text-xs font-bold text-lavender">
+            <span className="inline-flex items-center gap-2 rounded-full border border-subtle bg-surface-2 px-4 py-1.5 text-xs font-bold text-ink">
               <Sparkles size={14} /> Custom Commission
             </span>
-            <h1 className="mt-5 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
+            <h1 className="title-pop mt-5 text-[clamp(2.2rem,6vw,3.75rem)] font-extrabold leading-tight text-heading">
               A cozy world built{" "}
               <span className="gradient-text">just for your channel</span>
             </h1>
@@ -75,7 +75,7 @@ export default function CustomPage() {
                 $399.50
               </span>
               <span className="text-5xl font-extrabold text-warm">$99.87</span>
-              <span className="rounded-full bg-pink/15 px-3 py-1 text-sm font-bold text-pink">
+              <span className="rounded-full bg-pink/15 px-3 py-1 text-sm font-bold text-ink">
                 -75%
               </span>
             </div>
@@ -83,7 +83,7 @@ export default function CustomPage() {
               href={LINKS.etsyCustom}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-lavender px-8 py-3.5 text-sm font-bold text-paper shadow-ink-sm transition-transform hover:-translate-y-0.5"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-sm font-bold text-on-primary shadow-ink-sm transition-transform hover:-translate-y-0.5"
             >
               Order the Custom Full Pack on Etsy <ExternalLink size={15} />
             </a>
@@ -98,7 +98,7 @@ export default function CustomPage() {
             <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {INCLUDED.map((f) => (
                 <li key={f} className="flex items-center gap-2 text-sm text-body">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lavender/15 text-lavender">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lavender/15 text-ink">
                     <Check size={12} />
                   </span>
                   {f}

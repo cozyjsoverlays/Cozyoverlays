@@ -29,7 +29,7 @@ export function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight text-heading">
+      <h2 className="title-pop mt-3 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight text-heading">
         {title}
       </h2>
       {subtitle && (

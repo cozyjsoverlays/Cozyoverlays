@@ -7,8 +7,9 @@ import { clsx } from "@/lib/clsx";
  * second copy where the first began - so the loop has no seam. The duplicate
  * is aria-hidden: a screen reader should hear the words once, not twice.
  *
- * Note: `text-base` is a font size in Tailwind, not this palette's cream, so
- * light text on the dark strips uses `text-surface`.
+ * Note: `text-base` is a font size in Tailwind, not a palette colour, so the
+ * light strips use `text-surface`. Pale tones always carry `text-ink`:
+ * light text on a pale pink block fails contrast badly.
  */
 
 interface MarqueeProps {
@@ -26,7 +27,7 @@ interface MarqueeProps {
 const TONES: Record<NonNullable<MarqueeProps["tone"]>, string> = {
   pink: "bg-pink text-ink",
   blue: "bg-blue text-ink",
-  purple: "bg-lavender text-surface",
+  purple: "bg-primary text-on-primary",
   burgundy: "bg-burgundy text-surface",
   cream: "bg-surface-2 text-ink",
 };

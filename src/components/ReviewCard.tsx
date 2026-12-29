@@ -7,7 +7,7 @@ export function ReviewCard({ review }: { review: Review }) {
       <div className="flex items-center justify-between">
         <div className="flex gap-0.5" aria-label={`${review.stars} out of 5 stars`}>
           {Array.from({ length: review.stars }).map((_, i) => (
-            <Star key={i} size={15} className="fill-pink text-pink" />
+            <Star key={i} size={15} className="fill-pink text-burgundy" />
           ))}
         </div>
         <Quote size={20} className="text-lavender/30" aria-hidden />
@@ -22,7 +22,7 @@ export function ReviewCard({ review }: { review: Review }) {
           <p className="text-sm font-bold text-heading">{review.name}</p>
           <p className="text-xs text-muted">{review.date}</p>
         </div>
-        <span className="rounded-full border border-subtle bg-surface-2/60 px-2.5 py-1 text-[11px] font-medium text-lavender">
+        <span className="rounded-full border border-subtle bg-surface-2/60 px-2.5 py-1 text-[11px] font-medium text-ink">
           {review.pack}
         </span>
       </figcaption>

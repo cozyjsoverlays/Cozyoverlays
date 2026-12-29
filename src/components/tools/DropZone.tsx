@@ -55,14 +55,14 @@ export function DropZone({
           : "border-subtle bg-surface/40 hover:border-lavender/50 hover:bg-surface-2",
       )}
     >
-      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-lavender/15 text-lavender">
+      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-lavender/15 text-ink">
         <UploadCloud size={26} />
       </span>
       <p className="text-base font-bold text-heading">
         Drop an image here, or click to choose
       </p>
       <p className="text-sm text-muted">{hint}</p>
-      <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-cyan">
+      <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-burgundy">
         <ShieldCheck size={13} /> Your files never leave your device.
       </p>
       <input

@@ -42,7 +42,7 @@ export default async function ShopPage() {
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-lavender">
                 The Shop
               </span>
-              <h1 className="mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
+              <h1 className="title-pop mt-4 text-[clamp(2.4rem,6vw,4rem)] font-extrabold leading-tight text-heading">
                 Every cozy pack,{" "}
                 <span className="gradient-text">one click away</span>
               </h1>
@@ -62,7 +62,7 @@ export default async function ShopPage() {
               </h2>
               <Link
                 href="/collections"
-                className="text-xs font-bold text-lavender transition-colors hover:text-pink"
+                className="text-xs font-bold text-lavender transition-colors hover:text-burgundy"
               >
                 All {allCollections.length} collections
               </Link>

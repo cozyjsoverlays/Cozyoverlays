@@ -139,7 +139,7 @@ export default async function ProductDetailPage({
           <div className="container-page">
             <Link
               href="/shop"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-pink"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-lavender transition-colors hover:text-burgundy"
             >
               <ArrowLeft size={15} /> Back to shop
             </Link>
@@ -223,14 +223,14 @@ export default async function ProductDetailPage({
                 {/* Trust row */}
                 <div className="mt-6 flex flex-wrap gap-4 text-xs text-muted">
                   <span className="inline-flex items-center gap-1.5">
-                    <Zap size={14} className="text-cyan" /> Instant download
+                    <Zap size={14} className="text-burgundy" /> Instant download
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Shield size={14} className="text-cyan" />{" "}
+                    <Shield size={14} className="text-burgundy" />{" "}
                     {BUY_ON_ETSY ? "Buy safely on Etsy" : "Secure PayPal checkout"}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Download size={14} className="text-cyan" /> .WEBM + .PNG
+                    <Download size={14} className="text-burgundy" /> .WEBM + .PNG
                   </span>
                 </div>
 
@@ -245,7 +245,7 @@ export default async function ProductDetailPage({
                         key={f}
                         className="flex items-center gap-2 text-sm text-body"
                       >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lavender/15 text-lavender">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lavender/15 text-ink">
                           <Check size={12} />
                         </span>
                         {f}
