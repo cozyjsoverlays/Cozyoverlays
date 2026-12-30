@@ -17,6 +17,7 @@ import { REVIEW_SUMMARY } from "@/data/reviews";
 import { CartDrawer } from "@/components/commerce/CartDrawer";
 import { QuickView } from "@/components/commerce/QuickView";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { AgentTools } from "@/components/AgentTools";
 
 const organizationLd = {
   "@context": "https://schema.org",
@@ -170,6 +171,7 @@ if(m==='light'||m==='dark')d.dataset.theme=P[m];
         <CartDrawer />
         <QuickView />
         <GoogleAnalytics gaId={GA_ID} />
+        <AgentTools />
       </body>
     </html>
   );

@@ -34,6 +34,38 @@ const nextConfig = {
     }));
     return [...packs, ...tools];
   },
+  // The next two are for AI assistants and are also only for the live host.
+  // The home page names its machine-readable versions (RFC 8288).
+  async headers() {
+    const links = [
+      '</llms.txt>; rel="describedby"; type="text/plain"',
+      '</md/index.md>; rel="alternate"; type="text/markdown"',
+      '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+    ];
+    return [{ source: "/", headers: [{ key: "Link", value: links.join(", ") }] }];
+  },
+  // A program that asks for text/markdown gets the page's text (src/app/md).
+  // Browsers never ask for it. "q=0.x" means it would rather have the page.
+  async rewrites() {
+    const has = [
+      { type: "header", key: "accept", value: ".*text/markdown(?!\\s*;\\s*q=0).*" },
+    ];
+    return {
+      beforeFiles: [
+        { source: "/", destination: "/md/index.md", has },
+        {
+          source: "/:page(about|contact|shop|collections|blog|refund-policy|terms|privacy)",
+          destination: "/md/:page.md",
+          has,
+        },
+        {
+          source: "/:section(shop|collections|blog)/:slug",
+          destination: "/md/:section/:slug.md",
+          has,
+        },
+      ],
+    };
+  },
   images: {
     unoptimized: true, // required for static export; serves images as-is
     remotePatterns: [

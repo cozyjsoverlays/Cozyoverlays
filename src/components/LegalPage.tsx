@@ -2,23 +2,9 @@ import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
+import type { TextPage } from "@/data/text-pages";
 
-interface LegalSection {
-  heading: string;
-  body: string[];
-}
-
-export function LegalPage({
-  path,
-  title,
-  updated,
-  sections,
-}: {
-  path: string;
-  title: string;
-  updated: string;
-  sections: LegalSection[];
-}) {
+export function LegalPage({ page: { path, title, updated, sections } }: { page: TextPage }) {
   return (
     <>
       <Nav />

@@ -131,6 +131,8 @@ export function Footer() {
 
           {/* Help */}
           <FooterCol title="Help">
+            <FooterLink href="/about">About us</FooterLink>
+            <FooterLink href="/contact">Contact</FooterLink>
             <FooterLink href="/#faq">FAQ</FooterLink>
             <FooterLink href="/#how">How It Works</FooterLink>
             <FooterLink href="/#tutorials">Tutorials</FooterLink>

@@ -1,6 +1,7 @@
 import { BLOG_POSTS } from "@/data/blog";
 import { COLLECTIONS } from "@/data/collections";
 import { SITE } from "@/data/site";
+import { TEXT_PAGES } from "@/data/text-pages";
 import { getAllProductsSync } from "@/lib/products";
 import { TOOLS } from "@/lib/tools-config";
 
@@ -40,9 +41,7 @@ export function GET() {
       "/free-pack/",
       "/free-tools/",
       "/blog/",
-      "/refund-policy/",
-      "/terms/",
-      "/privacy/",
+      ...Object.values(TEXT_PAGES).map((page) => page.path),
     ].map((path) => ({ path })),
     ...COLLECTIONS.map((c) => ({ path: `/collections/${c.slug}/` })),
     ...TOOLS.filter((t) => t.live).map((t) => ({ path: `/free-tools/${t.slug}/` })),
