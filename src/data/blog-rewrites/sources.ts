@@ -1,0 +1,30 @@
+/** Pages the rewritten articles take their numbers from. All read on 2026-12-29. */
+const twitchHelp = (slug: string) => `https://help.twitch.tv/s/article/${slug}?language=en_US`;
+
+export const SRC = {
+  affiliate: { label: "Twitch Help: Joining the Affiliate Program", href: twitchHelp("joining-the-affiliate-program") },
+  monetization: { label: "Twitch Blog: Monetization for all (May 2026)", href: "https://blog.twitch.tv/en/2026/05/13/monetization-for-all/" },
+  plus: { label: "Twitch Help: The Plus Program", href: twitchHelp("plus-program") },
+  broadcast: { label: "Twitch Help: Broadcasting Guidelines", href: twitchHelp("broadcasting-guidelines") },
+  dual: { label: "Twitch Blog: Dual Format and 2K streaming (June 2026)", href: "https://blog.twitch.tv/en/2026/06/17/introducing-dual-format-and-2k-streaming-on-twitch/" },
+  emotes: { label: "Twitch Help: Emote formatting requirements", href: twitchHelp("emote-guidelines") },
+  emoteGuide: { label: "Twitch Help: Subscriber Emote Guide", href: twitchHelp("subscriber-emote-guide") },
+  badges: { label: "Twitch Help: Subscriber Badge Guide", href: twitchHelp("subscriber-badge-guide") },
+  panels: { label: "Twitch Help: How to edit info panels", href: twitchHelp("how-to-edit-info-panels") },
+  channelPage: { label: "Twitch Help: Channel page setup", href: twitchHelp("channel-page-setup") },
+  vods: { label: "Twitch Help: On-demand content (VODs and Highlights)", href: twitchHelp("video-on-demand") },
+  goals: { label: "Twitch Help: Community Goals", href: twitchHelp("creator-goals") },
+  points: { label: "Twitch Help: Channel Points guide for creators", href: twitchHelp("channel-points-guide") },
+  pointsViewer: { label: "Twitch Help: Channel Points guide for viewers", href: twitchHelp("viewer-channel-point-guide") },
+  simulcast: { label: "Twitch Help: Simulcasting Guidelines", href: twitchHelp("simulcasting-guidelines") },
+  alerts: { label: "Twitch Help: Twitch's Alerts FAQ", href: twitchHelp("alerts-by-twitch-faq") },
+  kick: { label: "Kick Help: Become a KICK Streamer and enable subscriptions", href: "https://help.kick.com/en/articles/12273402-how-to-become-a-kick-streamer-and-enable-subscriptions" },
+  ytEncoder: { label: "YouTube Help: Live encoder settings and bitrates", href: "https://support.google.com/youtube/answer/2853702?hl=en" },
+  ytPartner: { label: "YouTube: Partner Program changes for 2027", href: "https://support.google.com/youtube/thread/451804019/updates-to-the-youtube-partner-program-new-earning-opportunities-changes-to-eligibility?hl=en" },
+  tiktok: { label: "TikTok: Set up LIVE Studio", href: "https://www.tiktok.com/live/studio/help/article/Before-you-go-LIVE/Set-up-LIVE-Studio-in-10-minutes?lang=en" },
+  razer: { label: "Razer: StreamElements acquisition (July 2026)", href: "https://www.razer.com/newsroom/company-news/streamelements-acquisition" },
+  obsRecording: { label: "OBS: Advanced recording settings guide", href: "https://obsproject.com/kb/advanced-recording-settings-guide" },
+  obsDecoder: { label: "OBS source code: how Media Sources decode video", href: "https://github.com/obsproject/obs-studio/blob/master/shared/media-playback/media-playback/decode.c" },
+  obsMedia: { label: "OBS source code: Media Source options", href: "https://raw.githubusercontent.com/obsproject/obs-studio/master/plugins/obs-ffmpeg/data/locale/en-US.ini" },
+  nightbot: { label: "Nightbot docs: the !commands command", href: "https://docs.nightbot.tv/commands/commands" },
+} as const;

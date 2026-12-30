@@ -5,6 +5,12 @@ import { EXTRA_POSTS_3 } from "@/data/blog-extra-3";
 import { EXTRA_POSTS_4 } from "@/data/blog-extra-4";
 import { EXTRA_POSTS_5 } from "@/data/blog-extra-5";
 import { EXTRA_POSTS_6 } from "@/data/blog-extra-6";
+import { BLOG_ANSWERS, BLOG_GROUPS, BLOG_META_TITLES } from "@/data/blog-answers";
+import { OVERLAY_REWRITES } from "@/data/blog-rewrites/overlays-and-obs";
+import { PLATFORM_REWRITES } from "@/data/blog-rewrites/platforms";
+import { TWITCH_REWRITES } from "@/data/blog-rewrites/twitch";
+import { MAX_DESCRIPTION } from "@/lib/meta";
+import type { BlogRewrite } from "@/lib/types";
 
 // Reusable destinations so every article funnels readers to the shop + Etsy.
 const SHOP = "/shop";
@@ -33,52 +39,7 @@ const CORE_POSTS: BlogPost[] = [
     ],
     heroImage:
       "https://i.etsystatic.com/61635066/r/il/316113/7805031188/il_fullxfull.7805031188_mn58.jpg",
-    body: [
-      {
-        paragraphs: [
-          "You just grabbed a cozy new animated overlay and you want it live before your next stream. Good news: getting animated overlays into **OBS Studio** is genuinely a five-minute job once you know the steps. This guide walks you through it from download to going live - no design skills required.",
-          "Every [CozyOverlays pack]("+SHOP+") is built to drop straight into OBS, so you can follow along with whichever pack you own (or [grab one from the shop]("+SHOP+") first).",
-        ],
-      },
-      {
-        heading: "What you'll need before you start",
-        paragraphs: [
-          "Two things: a copy of [OBS Studio]("+OBS+") (it's free), and your overlay files. Each pack ships as a single download containing animated **.WEBM** files with transparency baked in, plus matching **.PNG** versions for tools that prefer static images. If you don't have a pack yet, the [Cat Forest pack]("+CAT_FOREST+") is a great, gentle starting point.",
-        ],
-      },
-      {
-        heading: "1. Unzip everything first",
-        paragraphs: [
-          "Extract your download to a folder you'll remember - a dedicated 'Stream' folder in Documents works great. Keeping all your scenes, alerts, and panels in one place saves you a lot of clicking later.",
-        ],
-      },
-      {
-        heading: "2. Add an animated screen as a Media Source",
-        paragraphs: [
-          "In OBS, click the **+** under Sources and choose **Media Source**. Point it at the .WEBM screen you want - your Starting Soon, BRB, or main overlay. Tick **Loop** so it plays continuously, and you're done. The transparency is built in, so it layers cleanly over your camera and game capture.",
-          "Prefer browser sources for alert tools? Those work too, but for local .WEBM files a Media Source is the simplest, lowest-overhead option.",
-        ],
-      },
-      {
-        heading: "3. Size it to the canvas",
-        paragraphs: [
-          "Drag the corner handles to fill your canvas (hold **Alt** to crop instead of stretch). Every pack is exported at full HD, so it snaps to a 1920×1080 scene without going soft.",
-        ],
-      },
-      {
-        heading: "4. The toggle most people miss",
-        paragraphs: [
-          "If your animation looks like it's stuttering, open the Media Source properties and enable **hardware decoding**. It smooths playback dramatically on most machines and costs almost nothing in performance.",
-          "That's the whole trick: loop on, sized to canvas, hardware decode on. Go live.",
-        ],
-      },
-      {
-        heading: "Build a matching scene in 10 more minutes",
-        paragraphs: [
-          "Once one screen looks right, repeat for your BRB and Ending scenes, then add themed alerts and panels from the same pack. Because everything shares one art style, your channel instantly reads as a brand instead of a default layout. Browse the full set of [animated overlay packs]("+SHOP+") to find a world that fits your vibe.",
-        ],
-      },
-    ],
+    body: [],
     cta: {
       heading: "Ready to give your stream a cozy glow-up?",
       text: "Browse 125+ animated overlay packs - cats, dragons, lofi rooms, witchy and seasonal themes. Buy securely on Etsy and download instantly.",
@@ -203,7 +164,7 @@ const CORE_POSTS: BlogPost[] = [
       {
         heading: "Emotes your chat will actually use",
         paragraphs: [
-          "Custom forest-cat emotes give your chat a way to speak in your channel's language, exported at the sizes Twitch expects so uploading is painless. (New to emote slots? Twitch's [emote guidelines]("+"https://help.twitch.tv/s/article/emotes"+") explain the sizes and tiers.)",
+          "Custom forest-cat emotes give your chat a way to speak in your channel's language, exported at the sizes Twitch expects so uploading is painless. (New to emote slots? Twitch's [emote guidelines]("+"https://help.twitch.tv/s/article/emote-guidelines"+") explain the sizes and tiers.)",
         ],
       },
       {
@@ -366,37 +327,7 @@ const CORE_POSTS: BlogPost[] = [
     ],
     heroImage:
       "https://i.etsystatic.com/61635066/r/il/83b48a/8034034919/il_fullxfull.8034034919_cea7.jpg",
-    body: [
-      {
-        paragraphs: [
-          "TikTok Live is a different animal from Twitch or YouTube. It's vertical, it's mobile-first, and the interface eats into your screen in ways desktop platforms don't. A little planning makes your overlay shine instead of getting buried.",
-        ],
-      },
-      {
-        heading: "Go live from a computer with OBS",
-        paragraphs: [
-          "To use custom overlays on TikTok Live, you'll generally stream from a desktop using [OBS]("+OBS+") and TikTok's LIVE Studio or a stream key. That's what lets you composite your animated screens, camera, and game capture into one scene - exactly like you would on Twitch. Our [5-minute OBS setup guide](/blog/set-up-stream-overlay-obs-5-minutes) applies here too.",
-        ],
-      },
-      {
-        heading: "Mind the vertical safe zone",
-        paragraphs: [
-          "TikTok's vertical layout places comments, gifts, and UI along the bottom and right edges. Keep your key visuals and any text in the upper-center of the frame so the app's interface doesn't cover them.",
-        ],
-      },
-      {
-        heading: "Keep motion gentle",
-        paragraphs: [
-          "On a small phone screen, busy animation turns to noise fast. The cozy, slow-drift style of our packs actually works in your favor here - it stays readable at thumbnail size and on a moving feed. The moody [Midnight Cozy Cat](/collections/cat-overlays/) and lofi [Wolf Train]("+WOLF_TRAIN+") looks are great low-distraction picks.",
-        ],
-      },
-      {
-        heading: "Test before you go live",
-        paragraphs: [
-          "Do a private test stream and watch it back on your phone. What looks balanced on a 27-inch monitor can feel cramped on mobile. Adjust, then go live with confidence. When you're ready for a fresh look, the [full pack library]("+SHOP+") and the [Etsy shop]("+ETSY+") have a vibe for every channel.",
-        ],
-      },
-    ],
+    body: [],
     cta: {
       heading: "A cozy look that works on every platform",
       text: "Twitch, YouTube, Kick or TikTok - our animated packs are built to read clearly anywhere. Browse and download instantly from Etsy.",
@@ -412,8 +343,80 @@ const CORE_POSTS: BlogPost[] = [
   },
 ];
 
+/** Posts with a new text. Their entry in the lists above has an empty body. */
+const REWRITES: Record<string, BlogRewrite> = {
+  ...OVERLAY_REWRITES,
+  ...TWITCH_REWRITES,
+  ...PLATFORM_REWRITES,
+};
+
+/** The day the rewrites and the corrections below were made. */
+const REVISED = "2026-12-29";
+
+/** Posts that kept their text, with a wrong or outdated fact corrected. */
+const CORRECTED = new Set([
+  "best-obs-settings-for-a-smooth-stream",
+  "stream-on-a-low-end-pc",
+  "stream-overlay-file-formats",
+  "starting-soon-screen-music-ideas",
+  "first-stream-checklist",
+  "twitch-emote-upload-rejected",
+  "how-to-stream-with-friends",
+  "why-your-overlay-looks-different-on-stream",
+  "where-to-buy-stream-overlays",
+]);
+
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
+
+/** The first whole sentences that fit in a search result, if they say enough. */
+function lead(answer: string): string | undefined {
+  let text = "";
+  for (const sentence of plain(answer).split(/(?<=[.!?])\s+/)) {
+    const next = text ? `${text} ${sentence}` : sentence;
+    if (next.length > MAX_DESCRIPTION) break;
+    text = next;
+  }
+  return text.length >= 70 ? text : undefined;
+}
+
+function readingTime({ answer = "", body, faq = [] }: BlogPost): string {
+  const text = [
+    answer,
+    ...body.flatMap((b) => [
+      b.heading ?? "",
+      ...b.paragraphs,
+      ...(b.steps ?? []),
+      ...(b.list ?? []),
+      ...(b.table?.rows.flat() ?? []),
+      ...(b.after ?? []),
+    ]),
+    ...faq.flatMap((f) => [f.question, f.answer]),
+  ].join(" ");
+  return `${Math.max(1, Math.round(plain(text).split(/\s+/).length / 220))} min read`;
+}
+
+/** Puts the new text in, or moves the opening of an old post into its answer. */
+function finish(post: BlogPost): BlogPost {
+  const rewrite = REWRITES[post.slug];
+  if (rewrite) {
+    const done = { ...post, ...rewrite, updated: REVISED };
+    return { ...done, readingTime: readingTime(done) };
+  }
+  const [opening, ...body] = post.body;
+  const answer = BLOG_ANSWERS[post.slug] ?? opening.paragraphs.join(" ");
+  const done: BlogPost = {
+    ...post,
+    metaTitle: BLOG_META_TITLES[post.slug] ?? post.metaTitle,
+    description: lead(answer),
+    answer,
+    body,
+    updated: CORRECTED.has(post.slug) ? REVISED : undefined,
+  };
+  return { ...done, readingTime: readingTime(done) };
+}
+
 // Core how-to/story posts first, then the broader problem-solving library.
-export const BLOG_POSTS: BlogPost[] = [
+const ALL_POSTS: BlogPost[] = [
   ...CORE_POSTS,
   ...EXTRA_POSTS,
   ...EXTRA_POSTS_2,
@@ -423,6 +426,27 @@ export const BLOG_POSTS: BlogPost[] = [
   ...EXTRA_POSTS_6,
 ];
 
+export const BLOG_POSTS: BlogPost[] = ALL_POSTS.map(finish);
+
 export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
+}
+
+/**
+ * Posts to read next: the same group first, then the posts that follow this one
+ * under the same tag, so no two articles end with the same three links.
+ */
+export function relatedPosts(post: BlogPost, count = 3): BlogPost[] {
+  const group = BLOG_GROUPS.find((g) => g.includes(post.slug)) ?? [];
+  const from = group.indexOf(post.slug);
+  const near = [...group.slice(from + 1), ...group.slice(0, Math.max(from, 0))].flatMap((slug) => getPost(slug) ?? []);
+  const at = BLOG_POSTS.indexOf(post);
+  const following = [...BLOG_POSTS.slice(at + 1), ...BLOG_POSTS.slice(0, at)];
+  return [
+    ...new Set([
+      ...near,
+      ...following.filter((p) => p.tag === post.tag),
+      ...following.filter((p) => p.tag !== post.tag),
+    ]),
+  ].slice(0, count);
 }

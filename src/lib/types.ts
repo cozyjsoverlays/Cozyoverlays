@@ -58,6 +58,22 @@ export interface Category {
   href: string;
 }
 
+export interface BlogTable {
+  columns: string[];
+  rows: string[][];
+}
+
+export interface BlogBlock {
+  heading?: string;
+  paragraphs: string[];
+  /** Things to do in order. */
+  steps?: string[];
+  list?: string[];
+  table?: BlogTable;
+  /** Text under the steps, list or table. */
+  after?: string[];
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -67,19 +83,33 @@ export interface BlogPost {
   date: string;
   /** ISO date (YYYY-MM-DD) for SEO structured data + <time>. */
   isoDate?: string;
+  /** ISO date of the last real rewrite. */
+  updated?: string;
+  /** Counted from the text in blog.ts. */
   readingTime: string;
   tag: string;
+  /** Text for search results, when the excerpt is only a teaser. */
+  description?: string;
+  /** The whole answer in two or three sentences that make sense on their own. */
+  answer?: string;
   /** SEO keywords for metadata + JSON-LD. */
   keywords?: string[];
   /** OG/preview image (usually a relevant pack image). */
   heroImage?: string;
   /** Article body. Paragraphs support inline markdown links [text](url) and **bold**. */
-  body: { heading?: string; paragraphs: string[] }[];
+  body: BlogBlock[];
+  faq?: FaqEntry[];
+  /** Where the facts and numbers come from. */
+  sources?: { label: string; href: string }[];
   /** Prominent call-to-action box (drives to shop/Etsy). */
   cta?: { heading: string; text: string; href: string; label: string };
   /** Helpful links shown at the end of the post. */
   resources?: { label: string; href: string }[];
 }
+
+/** New text for a post. Its date, tag, picture and links stay as they were. */
+export type BlogRewrite = Required<Pick<BlogPost, "title" | "metaTitle" | "excerpt" | "keywords" | "answer" | "body" | "faq">> &
+  Pick<BlogPost, "sources">;
 
 export interface FaqEntry {
   question: string;
