@@ -5,6 +5,7 @@ import Image from "next/image";
 import { BadgeCheck, Mail, ShieldCheck } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { Moved } from "@/components/Moved";
 import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { ProductGallery } from "@/components/commerce/ProductGallery";
 import {
@@ -23,6 +24,8 @@ import {
   getProductBySlug,
   getAllProducts,
   getCatalogPacks,
+  movedPack,
+  movedSlugs,
 } from "@/lib/products";
 import { COLLECTIONS, mainCollection, packsInCollection } from "@/data/collections";
 import { REVIEW_SUMMARY } from "@/data/reviews";
@@ -45,7 +48,8 @@ const TITLES = packTitles(getCatalogPacks());
 // crawl coverage). The catalog is static data, so no database is needed.
 export async function generateStaticParams() {
   const products = await getAllProducts();
-  return products.map((p) => ({ slug: p.slug }));
+  // Old addresses get a page too: it only sends the visitor on.
+  return [...products.map((p) => p.slug), ...movedSlugs()].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -54,7 +58,11 @@ export async function generateMetadata({
   params: { slug: string };
 }): Promise<Metadata> {
   const product = await getProductBySlug(params.slug);
-  if (!product) return { title: "Pack not found" };
+  if (!product) {
+    const moved = movedPack(params.slug);
+    if (moved) return { title: "This page has moved", alternates: { canonical: `/shop/${moved}` } };
+    return { title: "Pack not found" };
+  }
   // Short enough to show in full in a search result. The full Etsy listing
   // title is on the page itself, under "About this pack".
   const title = TITLES.get(product.slug) ?? product.name;
@@ -98,7 +106,12 @@ export default async function ProductDetailPage({
   params: { slug: string };
 }) {
   const product = await getProductBySlug(params.slug);
-  if (!product) notFound();
+  if (!product) {
+    const moved = movedPack(params.slug);
+    const now = moved && (await getProductBySlug(moved));
+    if (now) return <Moved to={`/shop/${now.slug}/`} name={now.name} />;
+    notFound();
+  }
 
   const all = (await getAllProducts()).map(withRating);
   const rated = withRating(product);

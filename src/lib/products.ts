@@ -2,6 +2,7 @@ import { PACKS } from "@/data/packs";
 import rssPacks from "@/data/rss-packs.json";
 import packMedia from "@/data/pack-media.json";
 import packVideos from "@/data/pack-videos.json";
+import movedPacks from "@/data/moved-packs.json";
 import type { Pack } from "@/lib/types";
 import { packTags } from "@/lib/seo";
 import { affiliateEtsyUrl } from "@/lib/etsy-url";
@@ -26,6 +27,14 @@ function imageKey(image?: string): string | null {
   const m = (image || "").match(/\/(\d{9,})\//);
   return m ? m[1] : null;
 }
+
+/**
+ * Addresses packs used to have, and the address each pack has now. The JSON is
+ * the list the server redirects (next.config.mjs). New ones are found below:
+ * when the store sync brings a pack the CSV already had, the two records are
+ * folded together and one address is dropped.
+ */
+const MOVED = new Map<string, string>(Object.entries(movedPacks));
 
 const ALL_PACKS: Pack[] = (() => {
   // Merge CSV + RSS-synced packs, then collapse entries that are really the
@@ -72,6 +81,7 @@ const ALL_PACKS: Pack[] = (() => {
         // Same product seen twice - fold the two records together under the
         // incumbent's slug (it was first, so links to it already exist).
         bySlug.set(rivalSlug, { ...combine(rival, pack), slug: rival.slug });
+        if (pack.slug !== rival.slug) MOVED.set(pack.slug, rival.slug);
         if (id) byId.set(id, rivalSlug);
         if (img) byImg.set(img, rivalSlug);
         continue;
@@ -85,6 +95,22 @@ const ALL_PACKS: Pack[] = (() => {
 
   return [...bySlug.values()];
 })();
+
+const LIVE_SLUGS = new Set(ALL_PACKS.map((p) => p.slug));
+
+/** Where a pack's old address leads now; null when the address is not an old one. */
+export function movedPack(slug: string): string | null {
+  if (LIVE_SLUGS.has(slug)) return null;
+  let to = MOVED.get(slug);
+  // An address can have changed more than once.
+  for (let i = 0; to && !LIVE_SLUGS.has(to) && i < 5; i++) to = MOVED.get(to);
+  return to && LIVE_SLUGS.has(to) ? to : null;
+}
+
+/** Every old address that still has a pack to lead to. */
+export function movedSlugs(): string[] {
+  return [...MOVED.keys()].filter((slug) => movedPack(slug));
+}
 
 /** UI-facing product shape (features deserialized, price kept as cents). */
 export interface ProductDTO {
