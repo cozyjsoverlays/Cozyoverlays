@@ -2,10 +2,11 @@ import { PACKS } from "@/data/packs";
 import rssPacks from "@/data/rss-packs.json";
 import packMedia from "@/data/pack-media.json";
 import packVideos from "@/data/pack-videos.json";
+import packListings from "@/data/pack-listings.json";
 import movedPacks from "@/data/moved-packs.json";
 import type { Pack } from "@/lib/types";
 import { packTags } from "@/lib/seo";
-import { affiliateEtsyUrl } from "@/lib/etsy-url";
+import { affiliateEtsyUrl, ETSY_SHOP_HOST } from "@/lib/etsy-url";
 import { packDescription } from "@/lib/meta";
 import { sitePrice } from "@/lib/site-price";
 
@@ -184,12 +185,15 @@ function standardDetails(p: Pack): string {
 }
 
 /**
- * Photos and video pulled from the Etsy listing by scripts/sync-media.mjs,
- * keyed by listing id. It is an overlay because both catalogue sources are
- * generated - packs.ts from the CSV, rss-packs.json from the feed - so media
- * written into either would be lost on the next sync. The RSS feed in
- * particular carries one thumbnail and no video, which is why its packs need
- * this to show a listing properly.
+ * The video of each Etsy listing, and its photos where the catalogue has one,
+ * keyed by listing id (scripts/sync-media.mjs writes the same shape). A video
+ * that shows something else than the pack is left out.
+ *
+ * It is an overlay because both catalogue sources are generated - packs.ts
+ * from the CSV, rss-packs.json from the feed - so media written into either
+ * would be lost on the next sync. The RSS feed in particular carries one
+ * thumbnail and no video, which is why its packs need this to show a listing
+ * properly.
  */
 const MEDIA = packMedia as Record<
   string,
@@ -203,13 +207,25 @@ const MEDIA = packMedia as Record<
  */
 const VIDEOS = packVideos as Record<string, string>;
 
+/**
+ * The Etsy listing of a pack whose catalogue row links to the shop only, or to
+ * a sibling's listing. Each was found on the shop's page by its cover photo.
+ * Read here and not in ALL_PACKS: there, two packs of one listing would be
+ * folded into one address.
+ */
+const LISTINGS = packListings as Record<string, string>;
+
+const etsyLink = (p: Pack) =>
+  LISTINGS[p.slug] ? `https://${ETSY_SHOP_HOST}/listing/${LISTINGS[p.slug]}` : p.etsy;
+
 function mediaFor(etsy: string | undefined) {
   const id = String(etsy ?? "").match(/\/listing\/(\d+)/)?.[1];
   return id ? MEDIA[id] : undefined;
 }
 
 function packToDTO(p: Pack): ProductDTO {
-  const extra = mediaFor(p.etsy);
+  const etsy = etsyLink(p);
+  const extra = mediaFor(etsy);
   // The catalogue wins where it already has more: a hand-checked CSV row
   // should not be thinned out by a listing that has since lost photos.
   const images =
@@ -247,7 +263,7 @@ function packToDTO(p: Pack): ProductDTO {
     isNew: p.isNew ?? false,
     // Force every buy link onto the shop's own subdomain so the visit is
     // credited to the shop, whatever the source data says.
-    etsyUrl: affiliateEtsyUrl(p.etsy),
+    etsyUrl: affiliateEtsyUrl(etsy),
   };
 }
 
