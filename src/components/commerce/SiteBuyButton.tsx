@@ -5,15 +5,24 @@ import { createPortal } from "react-dom";
 import { X, CreditCard, Loader2 } from "lucide-react";
 import { PAYPAL_CLIENT_ID } from "@/data/site";
 import { formatCents } from "@/lib/money";
-import type { CartItem } from "@/store/cart";
+import {
+  capturePayOrder,
+  createPayOrder,
+  payServer,
+  type PayOrder,
+  type PayResult,
+} from "@/lib/pay-client";
+import { useCart, type CartItem } from "@/store/cart";
 
 /**
- * Payment for the bundle via PayPal Smart Buttons, fully client-side
- * (static-export friendly: no server, no API routes). The PayPal JS SDK is
- * lazy-loaded only when a buyer opens the modal. Fulfillment is manual: PayPal
- * emails the shop each sale, and the packs go to the buyer's PayPal email. The
- * order therefore names every pack - it is the only place the shop can read
- * what was bought.
+ * Payment for the bundle via PayPal Smart Buttons. The PayPal JS SDK is
+ * lazy-loaded only when a buyer opens the modal.
+ *
+ * With the shop's keys on the host, the server makes the order, takes the
+ * money and hands over the download links (src/lib/delivery.ts). Without them,
+ * or when the server cannot be reached, the browser makes the order alone and
+ * the shop sends the packs by hand: PayPal emails it each sale, and the order
+ * names every pack.
  */
 
 declare global {
@@ -24,25 +33,24 @@ declare global {
   }
 }
 
-let sdkPromise: Promise<void> | null = null;
+let sdk: Promise<string> | null = null;
 
-function loadPayPalSdk(): Promise<void> {
-  if (window.paypal) return Promise.resolve();
-  if (!sdkPromise) {
-    sdkPromise = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(
-        PAYPAL_CLIENT_ID,
-      )}&currency=USD&intent=capture&disable-funding=paylater,credit`;
-      s.onload = () => resolve();
-      s.onerror = () => {
-        sdkPromise = null;
-        reject(new Error("PayPal SDK failed to load"));
-      };
-      document.head.appendChild(s);
-    });
-  }
-  return sdkPromise;
+/** Loads PayPal once and says which client id it runs with: the first one asked
+ *  for. An order made for another id could not be paid. */
+function loadPayPalSdk(clientId: string): Promise<string> {
+  sdk ??= new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(
+      clientId,
+    )}&currency=USD&intent=capture&disable-funding=paylater,credit`;
+    s.onload = () => resolve(clientId);
+    s.onerror = () => {
+      sdk = null;
+      reject(new Error("PayPal SDK failed to load"));
+    };
+    document.head.appendChild(s);
+  });
+  return sdk;
 }
 
 const usd = (cents: number) => ({ currency_code: "USD", value: (cents / 100).toFixed(2) });
@@ -69,8 +77,9 @@ export function paypalOrder(items: CartItem[]) {
 
 interface SiteBuyButtonProps {
   items: CartItem[];
-  /** Called once the money has moved, with PayPal's order id. */
-  onPaid: (orderId: string) => void;
+  /** Called once the buyer has approved the payment, with PayPal's order id.
+   *  There is no result when the browser took the payment alone. */
+  onPaid: (orderId: string, result?: PayResult) => void;
 }
 
 type Stage = "loading" | "ready" | "error";
@@ -78,6 +87,8 @@ type Stage = "loading" | "ready" | "error";
 export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("loading");
+  const [repriced, setRepriced] = useState(false);
+  const reprice = useCart((s) => s.reprice);
   const boxRef = useRef<HTMLDivElement>(null);
   const total = formatCents(items.reduce((sum, i) => sum + i.priceCents, 0));
   const name = `${items.length} ${items.length === 1 ? "pack" : "packs"}`;
@@ -101,21 +112,44 @@ export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
     if (!open) return;
     let cancelled = false;
     setStage("loading");
-    loadPayPalSdk()
-      .then(() => {
+    // The order of the latest click, when the server made it.
+    let order: PayOrder | null = null;
+    payServer()
+      .then(async (serverId) => serverId === (await loadPayPalSdk(serverId ?? PAYPAL_CLIENT_ID)))
+      .then((automatic) => {
         if (cancelled || !boxRef.current || !window.paypal) return;
         boxRef.current.innerHTML = "";
         return window.paypal
           .Buttons({
             style: { shape: "pill", label: "pay", height: 45 },
-            createOrder: (_d: unknown, actions: { order: { create: (o: unknown) => Promise<string> } }) =>
-              actions.order.create(paypalOrder(items)),
-            onApprove: (
+            createOrder: async (
+              _d: unknown,
+              actions: { order: { create: (o: unknown) => Promise<string> } },
+            ) => {
+              order = null;
+              const made = automatic ? await createPayOrder(items) : null;
+              if (made && "repriced" in made) {
+                setRepriced(true);
+                reprice(made.repriced);
+                throw new Error("Prices changed");
+              }
+              order = made;
+              return made?.id ?? actions.order.create(paypalOrder(items));
+            },
+            onApprove: async (
               data: { orderID?: string },
-              actions: { order: { capture: () => Promise<unknown> } },
-            ) =>
+              actions: { order: { capture: () => Promise<unknown> }; restart: () => void },
+            ) => {
               // Even if the buyer closed this window meanwhile: the money moved.
-              actions.order.capture().then(() => paid.current(data?.orderID ?? "")),
+              if (!order) {
+                await actions.order.capture();
+                return paid.current(data?.orderID ?? "");
+              }
+              const result = await capturePayOrder(order.token);
+              // PayPal lets the buyer pick another card.
+              if (result.state === "declined") return actions.restart();
+              paid.current(order.id, result);
+            },
             onError: () => {
               if (!cancelled) setStage("error");
             },
@@ -131,7 +165,7 @@ export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
     return () => {
       cancelled = true;
     };
-  }, [open, items]);
+  }, [open, items, reprice]);
 
   if (!PAYPAL_CLIENT_ID) return null;
 
@@ -173,6 +207,13 @@ export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
                 <span className="text-xl font-extrabold text-burgundy">{total}</span>. We email the files
                 to your PayPal address.
               </p>
+
+              {repriced && (
+                <p className="mt-4 rounded-xl bg-pink/10 px-4 py-3 text-sm text-ink" role="status">
+                  Prices changed since you made this bundle. The total above is today&apos;s; nothing
+                  was charged.
+                </p>
+              )}
 
               <div className="mt-5 min-h-[52px]">
                 {stage === "loading" && (

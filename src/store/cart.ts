@@ -42,6 +42,8 @@ interface CartState {
   onPage: boolean;
   add: (item: CartItem) => void;
   remove: (slug: string) => void;
+  /** Takes today's prices; a pack that is no longer sold leaves the bundle. */
+  reprice: (packs: Pick<BundlePack, "slug" | "sitePriceCents" | "regularCents">[]) => void;
   clear: () => void;
   has: (slug: string) => boolean;
   openCart: () => void;
@@ -67,6 +69,13 @@ export const useCart = create<CartState>()(
       remove: (slug) =>
         set((state) => ({
           items: state.items.filter((i) => i.slug !== slug),
+        })),
+      reprice: (packs) =>
+        set((state) => ({
+          items: state.items.flatMap((i) => {
+            const p = packs.find((pack) => pack.slug === i.slug);
+            return p ? [{ ...i, priceCents: p.sitePriceCents, regularCents: p.regularCents }] : [];
+          }),
         })),
       clear: () => set({ items: [] }),
       has: (slug) => get().items.some((i) => i.slug === slug),

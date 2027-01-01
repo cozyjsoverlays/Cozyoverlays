@@ -1,95 +1,85 @@
-import { Resend } from "resend";
-import { env, isResendConfigured } from "@/lib/env";
-import { formatCents } from "@/lib/money";
+import { CONTACT_EMAIL, SITE } from "@/data/site";
 
-/** Email abstraction so the provider (Resend → Postmark, SES, …) can be swapped. */
-export interface EmailSender {
-  sendDownloadEmail(input: DownloadEmailInput): Promise<void>;
-}
+/** Emails about an order, sent through Resend with plain fetch. */
 
-export interface DownloadEmailItem {
+export interface DeliveredPack {
+  slug: string;
   name: string;
-  priceCents: number;
-  downloadUrl: string;
+  /** Null when the shop has to send this pack by hand. */
+  url: string | null;
 }
 
-export interface DownloadEmailInput {
-  to: string;
-  orderId: string;
-  items: DownloadEmailItem[];
-  expiresInHours: number;
-}
-
-function renderHtml(input: DownloadEmailInput): string {
-  const rows = input.items
-    .map(
-      (i) => `
-      <tr>
-        <td style="padding:12px 0;border-bottom:1px solid #eee;">
-          <strong style="color:#1a1230;">${escapeHtml(i.name)}</strong><br/>
-          <a href="${i.downloadUrl}" style="color:#7c4dff;font-weight:600;">Download your files →</a>
-        </td>
-        <td style="padding:12px 0;border-bottom:1px solid #eee;text-align:right;color:#555;">
-          ${formatCents(i.priceCents)}
-        </td>
-      </tr>`,
-    )
-    .join("");
-
-  return `
-  <div style="font-family:Poppins,Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;">
-    <h1 style="font-size:22px;color:#1a1230;">🐾 Thank you for your order!</h1>
-    <p style="color:#444;">Your cozy stream overlays are ready. Your download links are below
-    and are valid for <strong>${input.expiresInHours} hours</strong>.</p>
-    <table style="width:100%;border-collapse:collapse;margin:16px 0;">${rows}</table>
-    <p style="color:#888;font-size:13px;">Order ref: ${escapeHtml(input.orderId)}</p>
-    <p style="color:#888;font-size:13px;">Lost your links? Just reply to this email and we'll re-send them.</p>
-    <p style="color:#b088ff;font-weight:700;margin-top:24px;">CozyOverlays · CozyJsStudio</p>
-  </div>`;
-}
-
-function escapeHtml(s: string): string {
-  return s.replace(
+const escape = (text: string) =>
+  text.replace(
     /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ] as string,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string,
+  );
+
+const page = (title: string, body: string) =>
+  `<div style="font-family:Arial,sans-serif;max-width:560px;margin:0 auto;padding:24px;color:#33283f;line-height:1.5">
+<h1 style="font-size:22px;color:#1a1230">${title}</h1>
+${body}
+</div>`;
+
+/** True when Resend took the email. A failure never stops a sale. `key` keeps
+ *  a repeated request from sending the same email again. */
+async function send(to: string, subject: string, html: string, key: string): Promise<boolean> {
+  if (!process.env.RESEND_API_KEY) return false;
+  try {
+    const res = await fetch(`${process.env.RESEND_API || "https://api.resend.com"}/emails`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": key,
+      },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM || "CozyOverlays <orders@cozyoverlays.com>",
+        to,
+        reply_to: CONTACT_EMAIL,
+        subject,
+        html,
+      }),
+      signal: AbortSignal.timeout(8_000),
+    });
+    if (!res.ok) console.error(`Email for ${key} refused: ${res.status} ${await res.text()}`);
+    return res.ok;
+  } catch (error) {
+    console.error(`Email for ${key} failed:`, error);
+    return false;
+  }
+}
+
+export function emailBuyer(to: string, orderId: string, packs: DeliveredPack[]) {
+  const rows = packs.map(({ name, url }) => {
+    const action = url
+      ? `<a href="${escape(url)}" style="display:inline-block;margin-top:8px;padding:10px 18px;border-radius:99px;background:#1a1230;color:#ffffff;text-decoration:none;font-weight:bold">Download the files</a>`
+      : `We send this one ourselves, usually within a few hours.`;
+    return `<p style="border-top:1px solid #e6e0ee;padding-top:16px"><strong>${escape(name)}</strong><br>${action}</p>`;
+  });
+  return send(
+    to,
+    "Your CozyOverlays files",
+    page(
+      "Thank you for your order!",
+      `<p>Each button opens a Google Drive folder. Press “Download all” there to save the files.</p>
+${rows.join("\n")}
+<p style="border-top:1px solid #e6e0ee;padding-top:16px;font-size:13px;color:#6b6480">Anything missing? Reply to this email. Order ${escape(orderId)}, ${SITE.url.replace("https://", "")}</p>`,
+    ),
+    `buyer-${orderId}`,
   );
 }
 
-class ResendEmailSender implements EmailSender {
-  private resend: Resend;
-  constructor() {
-    this.resend = new Resend(env.resendApiKey!);
-  }
-  async sendDownloadEmail(input: DownloadEmailInput): Promise<void> {
-    await this.resend.emails.send({
-      from: env.emailFrom,
-      to: input.to,
-      subject: "Your CozyOverlays download links 🐾",
-      html: renderHtml(input),
-    });
-  }
-}
-
-/** Fallback when Resend isn't configured: log so local flows still complete. */
-class ConsoleEmailSender implements EmailSender {
-  async sendDownloadEmail(input: DownloadEmailInput): Promise<void> {
-    console.info(
-      `[email:stub] Would send ${input.items.length} download link(s) to ${input.to}:`,
-      input.items.map((i) => `${i.name} -> ${i.downloadUrl}`),
-    );
-  }
-}
-
-let sender: EmailSender | null = null;
-
-export function getEmailSender(): EmailSender {
-  if (!sender) {
-    sender = isResendConfigured
-      ? new ResendEmailSender()
-      : new ConsoleEmailSender();
-  }
-  return sender;
+/** Tells the shop that a buyer is waiting for something it must do itself. */
+export function emailShop(reason: string, orderId: string, buyer: string, names: string[]) {
+  return send(
+    CONTACT_EMAIL,
+    `To do: order ${orderId}`,
+    page(
+      escape(reason),
+      `<p>Buyer: ${escape(buyer)}<br>PayPal order: ${escape(orderId)}</p>
+<ul>${names.map((n) => `<li>${escape(n)}</li>`).join("")}</ul>`,
+    ),
+    `shop-${orderId}`,
+  );
 }

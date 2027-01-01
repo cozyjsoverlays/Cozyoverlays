@@ -3,30 +3,68 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, CheckCircle2, ShoppingBag, Info } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Download, ShoppingBag, Info } from "lucide-react";
 import { cartRegularCents, cartSubtotalCents, useCart, type CartItem } from "@/store/cart";
 import { useHydrated } from "@/lib/use-hydrated";
 import { formatCents } from "@/lib/money";
 import { trackCheckout, trackPurchase } from "@/lib/analytics";
+import type { DeliveredPack } from "@/lib/email";
+import { lastOrder, rememberOrder, type PayResult } from "@/lib/pay-client";
 import { packThumbAlt } from "@/lib/seo";
 import { PAYPAL_CLIENT_ID, CONTACT_EMAIL, LINKS } from "@/data/site";
 import { SiteBuyButton } from "@/components/commerce/SiteBuyButton";
 
+/** Bought packs with their download buttons. */
+function Downloads({ packs }: { packs: DeliveredPack[] }) {
+  return (
+    <>
+      <ul className="mt-6 space-y-3 text-left">
+        {packs.map((p) => (
+          <li
+            key={p.slug}
+            className="flex flex-wrap items-center gap-3 rounded-2xl border border-subtle bg-surface/40 p-4"
+          >
+            <span className="min-w-[12rem] flex-1 text-sm font-bold text-heading">{p.name}</span>
+            {p.url ? (
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Download ${p.name}`}
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-on-primary shadow-ink-sm transition-colors hover:bg-burgundy"
+              >
+                <Download size={15} aria-hidden /> Download
+              </a>
+            ) : (
+              <span className="text-sm text-body">By email, usually within a few hours</span>
+            )}
+          </li>
+        ))}
+      </ul>
+      {packs.some((p) => p.url) && (
+        <p className="mt-4 text-sm text-body">
+          Download opens a Google Drive folder. Press &ldquo;Download all&rdquo; there to save the
+          files.
+        </p>
+      )}
+    </>
+  );
+}
+
 /**
  * Checkout for the on-site basket.
  *
- * The site is a static export with no server, so payment runs entirely in the
- * browser through PayPal Smart Buttons and fulfillment is manual: PayPal mails
- * the shop each sale, and the packs go to the buyer's PayPal address. Until
- * PAYPAL_CLIENT_ID is set the page says so plainly and sends the buyer to Etsy
- * rather than showing a button that cannot work.
+ * SiteBuyButton takes the payment. When the server handled it, the download
+ * links show here at once; otherwise the shop emails the packs to the buyer's
+ * PayPal address. Until PAYPAL_CLIENT_ID is set the page says so plainly and
+ * sends the buyer to Etsy rather than showing a button that cannot work.
  */
 export function CheckoutClient() {
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
   const hydrated = useHydrated();
   // The packs just paid for: the bundle itself is emptied after payment.
-  const [paid, setPaid] = useState<CartItem[] | null>(null);
+  const [paid, setPaid] = useState<{ items: CartItem[]; result?: PayResult } | null>(null);
 
   // Counted once per visit to this page, whatever changes in the bundle.
   const counted = useRef(false);
@@ -38,6 +76,57 @@ export function CheckoutClient() {
 
   if (!hydrated) {
     return <div className="py-20 text-center text-muted">Loading your order...</div>;
+  }
+
+  const result = paid?.result;
+  if (result && result.state !== "paid") {
+    const pending = result.state === "pending";
+    return (
+      <div className="mx-auto max-w-lg py-10 text-center" role="status">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface-2 text-lavender">
+          <Clock size={30} aria-hidden />
+        </span>
+        <h2 className="mt-5 text-2xl font-extrabold text-heading">
+          {pending ? "PayPal is checking your payment" : "We couldn't confirm your payment"}
+        </h2>
+        <p className="mt-3 text-body">
+          {pending
+            ? "There is nothing more to do, and please don't pay again. We email your files to your PayPal address as soon as the payment clears."
+            : "Please don't pay again yet. Look at your PayPal account first: if the payment is there, write to us and we send your files."}
+        </p>
+        <p className="mt-3 text-body">
+          Our address is{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+
+  if (result) {
+    return (
+      <div className="mx-auto max-w-lg py-10 text-center" role="status">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary text-on-primary">
+          <CheckCircle2 size={30} aria-hidden />
+        </span>
+        <h2 className="mt-5 text-2xl font-extrabold text-heading">Payment received, thank you!</h2>
+        <p className="mt-3 text-body">
+          {result.emailed
+            ? "Here are your files. We also emailed this list to your PayPal address."
+            : "Here are your files. This page keeps the list on this device."}
+        </p>
+        <Downloads packs={result.packs} />
+        <p className="mt-6 text-sm text-body">
+          Anything missing? Write to{" "}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+      </div>
+    );
   }
 
   if (paid) {
@@ -56,7 +145,7 @@ export function CheckoutClient() {
           .
         </p>
         <ul className="mt-6 space-y-2 text-sm font-semibold text-heading">
-          {paid.map((i) => (
+          {paid.items.map((i) => (
             <li key={i.slug}>{i.name}</li>
           ))}
         </ul>
@@ -65,6 +154,15 @@ export function CheckoutClient() {
   }
 
   if (items.length === 0) {
+    const bought = lastOrder();
+    if (bought.length > 0) {
+      return (
+        <div className="mx-auto max-w-lg py-10 text-center">
+          <h2 className="text-2xl font-extrabold text-heading">Your last order</h2>
+          <Downloads packs={bought} />
+        </div>
+      );
+    }
     return (
       <div className="py-16 text-center">
         <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface-2 text-muted">
@@ -152,8 +250,11 @@ export function CheckoutClient() {
           {PAYPAL_CLIENT_ID ? (
             <SiteBuyButton
               items={items}
-              onPaid={(orderId) => {
-                setPaid(items);
+              onPaid={(orderId, result) => {
+                setPaid({ items, result });
+                // Not known to be paid: the bundle stays, and it is no sale yet.
+                if (result?.state === "unknown") return;
+                if (result?.state === "paid") rememberOrder(result.packs);
                 clear();
                 // Without an id Analytics could count the sale twice or not at all.
                 trackPurchase(items, orderId || `site-${Date.now()}`);

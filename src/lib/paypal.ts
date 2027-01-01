@@ -1,164 +1,141 @@
-import { env, isPayPalConfigured, assertConfigured } from "@/lib/env";
-
 /**
- * Thin server-side client over the PayPal Orders v2 REST API.
+ * PayPal's Orders API, called from the server with plain fetch. It runs inside
+ * the middleware, so nothing here may need Node itself.
  *
- * We use the REST endpoints directly (OAuth2 client-credentials → create →
- * capture) rather than a heavyweight SDK so the integration is transparent and
- * version-stable. To swap to the official `@paypal/paypal-server-sdk`, replace
- * the bodies of `createOrder` / `captureOrder` - the call sites won't change.
- *
- * The client secret is read here and NEVER reaches the browser.
+ * The keys are read on every call, never at build time, and the secret never
+ * reaches the browser.
  */
 
-const API_BASE =
-  env.paypalEnv === "live"
-    ? "https://api-m.paypal.com"
-    : "https://api-m.sandbox.paypal.com";
+const api = () => process.env.PAYPAL_API || "https://api-m.paypal.com";
 
-function ensureConfigured() {
-  assertConfigured(isPayPalConfigured, "PayPal", [
-    "NEXT_PUBLIC_PAYPAL_CLIENT_ID",
-    "PAYPAL_CLIENT_SECRET",
-  ]);
+const dollars = (cents: number) => ({ currency_code: "USD", value: (cents / 100).toFixed(2) });
+
+/** The public id for PayPal's buttons, or null while the shop's keys are not set. */
+export function paypalClientId(): string | null {
+  const { PAYPAL_CLIENT_ID: id, PAYPAL_CLIENT_SECRET: secret } = process.env;
+  return id && secret ? id : null;
 }
 
-async function getAccessToken(): Promise<string> {
-  ensureConfigured();
-  const auth = Buffer.from(
-    `${env.paypalClientId}:${env.paypalSecret}`,
-  ).toString("base64");
+/** The part of PayPal's order this site reads. */
+interface Order {
+  id: string;
+  payer?: { email_address?: string };
+  purchase_units?: {
+    payee?: { merchant_id?: string };
+    payments?: {
+      captures?: { status?: string; amount?: { currency_code?: string; value?: string } }[];
+    };
+  }[];
+}
 
-  const res = await fetch(`${API_BASE}/v1/oauth2/token`, {
+/** An answer from PayPal that is not the one asked for. */
+class PayPalError extends Error {
+  constructor(
+    readonly issue: string,
+    status: number,
+  ) {
+    super(`PayPal answered ${status} ${issue}`);
+  }
+}
+
+async function send(path: string, init: RequestInit): Promise<unknown> {
+  const res = await fetch(api() + path, {
+    ...init,
+    cache: "no-store",
+    signal: AbortSignal.timeout(20_000),
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new PayPalError(body?.details?.[0]?.issue ?? body?.error ?? "", res.status);
+  return body;
+}
+
+async function call(method: "GET" | "POST", path: string, body?: object): Promise<Order> {
+  const keys = `${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_CLIENT_SECRET}`;
+  const { access_token } = (await send("/v1/oauth2/token", {
     method: "POST",
     headers: {
-      Authorization: `Basic ${auth}`,
+      Authorization: `Basic ${btoa(keys)}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: "grant_type=client_credentials",
-    cache: "no-store",
-  });
+  })) as { access_token: string };
 
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`PayPal auth failed (${res.status}): ${text}`);
-  }
-  const data = (await res.json()) as { access_token: string };
-  return data.access_token;
+  return (await send(`/v2/checkout/orders${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${access_token}`,
+      "Content-Type": "application/json",
+      // The whole order, not only its id and status.
+      Prefer: "return=representation",
+    },
+    body: body && JSON.stringify(body),
+  })) as Order;
 }
 
-export interface PayPalLineItem {
+export interface OrderLine {
+  slug: string;
   name: string;
-  /** Fixed-2-decimal string, e.g. "24.00". */
-  unitAmount: string;
-  quantity: number;
-  sku?: string;
+  cents: number;
 }
 
-export interface CreateOrderInput {
-  /** Fixed-2-decimal total string, server-computed. */
-  totalValue: string;
-  currency: string;
-  items: PayPalLineItem[];
-  referenceId?: string;
-}
+const payee = (order: Order) => order.purchase_units?.[0]?.payee?.merchant_id;
 
-export interface CreatedOrder {
-  id: string;
-  status: string;
-}
-
-export async function createOrder(
-  input: CreateOrderInput,
-): Promise<CreatedOrder> {
-  const token = await getAccessToken();
-
-  const itemTotal = input.totalValue;
-  const body = {
+export async function createOrder(lines: OrderLine[]): Promise<{ id: string; payee?: string }> {
+  const total = dollars(lines.reduce((sum, l) => sum + l.cents, 0));
+  const order = await call("POST", "", {
     intent: "CAPTURE",
+    application_context: { shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" },
     purchase_units: [
       {
-        reference_id: input.referenceId ?? "default",
-        amount: {
-          currency_code: input.currency,
-          value: input.totalValue,
-          breakdown: {
-            item_total: { currency_code: input.currency, value: itemTotal },
-          },
-        },
-        items: input.items.map((i) => ({
-          name: i.name.slice(0, 127),
-          quantity: String(i.quantity),
-          unit_amount: { currency_code: input.currency, value: i.unitAmount },
-          sku: i.sku?.slice(0, 127),
+        description: `CozyOverlays: ${lines.map((l) => l.name).join(", ")}`.slice(0, 127),
+        amount: { ...total, breakdown: { item_total: total } },
+        items: lines.map((l) => ({
+          name: l.name.slice(0, 127),
+          sku: l.slug,
+          quantity: "1",
+          unit_amount: dollars(l.cents),
           category: "DIGITAL_GOODS",
         })),
       },
     ],
-  };
-
-  const res = await fetch(`${API_BASE}/v2/checkout/orders`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(body),
-    cache: "no-store",
   });
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`PayPal create-order failed (${res.status}): ${text}`);
-  }
-  const data = (await res.json()) as { id: string; status: string };
-  return { id: data.id, status: data.status };
+  return { id: order.id, payee: payee(order) };
 }
 
-export interface CaptureResult {
-  status: string;
-  captureId?: string;
-  /** Captured gross amount as fixed-2-decimal string. */
-  capturedValue?: string;
-  currency?: string;
-  payerEmail?: string;
-  payerName?: string;
+export interface Payment {
+  /** "pending": the buyer paid, but PayPal still holds or checks the money. */
+  state: "paid" | "pending" | "declined";
+  /** What really arrived, in US cents. 0 in any other currency. */
+  cents: number;
+  email?: string;
+  payee?: string;
 }
 
-export async function captureOrder(
-  paypalOrderId: string,
-): Promise<CaptureResult> {
-  const token = await getAccessToken();
-
-  const res = await fetch(
-    `${API_BASE}/v2/checkout/orders/${encodeURIComponent(paypalOrderId)}/capture`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      cache: "no-store",
-    },
-  );
-
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`PayPal capture failed (${res.status}): ${text}`);
+/** Takes the money for an order the buyer approved. Asking twice is safe:
+ *  PayPal takes it once, and the second time only says how it went. */
+export async function captureOrder(id: string): Promise<Payment> {
+  const path = `/${encodeURIComponent(id)}`;
+  let order: Order;
+  try {
+    order = await call("POST", `${path}/capture`);
+  } catch (error) {
+    const issue = error instanceof PayPalError ? error.issue : "";
+    if (issue === "INSTRUMENT_DECLINED") return { state: "declined", cents: 0 };
+    if (issue !== "ORDER_ALREADY_CAPTURED") throw error;
+    order = await call("GET", path);
   }
 
-  const data = (await res.json()) as any;
-  const capture = data?.purchase_units?.[0]?.payments?.captures?.[0];
-  const payer = data?.payer;
-
+  const capture = order.purchase_units?.[0]?.payments?.captures?.[0];
+  const { status, amount } = capture ?? {};
   return {
-    status: data?.status ?? "UNKNOWN",
-    captureId: capture?.id,
-    capturedValue: capture?.amount?.value,
-    currency: capture?.amount?.currency_code,
-    payerEmail: payer?.email_address,
-    payerName: payer?.name
-      ? `${payer.name.given_name ?? ""} ${payer.name.surname ?? ""}`.trim()
-      : undefined,
+    state:
+      status === "COMPLETED"
+        ? "paid"
+        : status === "DECLINED" || status === "FAILED"
+          ? "declined"
+          : "pending",
+    cents: amount?.currency_code === "USD" ? Math.round(Number(amount.value) * 100) : 0,
+    email: order.payer?.email_address,
+    payee: payee(order),
   };
 }

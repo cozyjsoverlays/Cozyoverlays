@@ -74,8 +74,9 @@ export const CONTACT_EMAIL = "cozyjsstudio@gmail.com";
  * static-site friendly). Paste your LIVE PayPal **Client ID** (a public value,
  * safe to commit) from https://developer.paypal.com/dashboard/ → Apps & Credentials.
  * Leave empty to hide the "Buy on Site" button (Etsy stays the only option).
- * Fulfillment is manual: PayPal emails you each sale; send the pack to the
- * buyer's PayPal email.
+ * This id is for payments without a server: PayPal emails you each sale; send
+ * the pack to the buyer's PayPal email. Automatic delivery uses the keys on the
+ * host instead (src/lib/delivery.ts).
  */
 export const PAYPAL_CLIENT_ID =
   "BAApUgc7_t_via95lx3zYwXLAayCUid4gmV01pTAHRWDVaugqQGDIlAzdqXYoa4ptpi2OXdkVhF11mbhK0";
