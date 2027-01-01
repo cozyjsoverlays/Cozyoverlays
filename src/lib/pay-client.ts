@@ -13,14 +13,33 @@ const post = (step: "create" | "capture", body: object) =>
     body: JSON.stringify(body),
   });
 
-/** PayPal's public id for automatic orders, or null when it is not switched on. */
-export async function payServer(): Promise<string | null> {
+export interface PayServer {
+  /** PayPal's public id for automatic orders. */
+  clientId: string;
+  /** Slugs of the packs that have no download link yet: the shop emails these. */
+  byHand: string[];
+}
+
+/** Null when automatic orders are not switched on. */
+export async function payServer(): Promise<PayServer | null> {
   try {
     const res = await fetch("/api/pay/", { signal: AbortSignal.timeout(5_000) });
-    return res.ok ? ((await res.json()).clientId ?? null) : null;
+    return res.ok ? await res.json() : null;
   } catch {
     return null;
   }
+}
+
+/** When and how the files arrive, for exactly these packs. */
+export function deliveryNote(items: CartItem[], server: PayServer | null): string {
+  const byHand = items.filter((i) => !server || server.byHand.includes(i.slug));
+  if (byHand.length === items.length) {
+    return "After payment we email your download links to your PayPal address, usually within a few hours.";
+  }
+  const atOnce = "Your download links show on this page as soon as you pay.";
+  if (byHand.length === 0) return atOnce;
+  const names = byHand.map((i) => i.name).join(", ");
+  return `${atOnce} Sent by email instead, usually within a few hours: ${names}.`;
 }
 
 export interface PayOrder {

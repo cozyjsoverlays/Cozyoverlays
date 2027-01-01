@@ -7,7 +7,8 @@ import { getAllProductsSync } from "@/lib/products";
  * Sells packs without anyone at the shop: takes the payment and hands over the
  * download links. Three addresses, all answered by src/middleware.ts:
  *
- *   GET  /api/pay/          is it switched on, and PayPal's public id
+ *   GET  /api/pay/          is it switched on, PayPal's public id, and which
+ *                           packs have no link yet
  *   POST /api/pay/create/   { slugs, total } -> a PayPal order at this site's prices
  *   POST /api/pay/capture/  { token } -> takes the money, gives the links
  *
@@ -146,11 +147,20 @@ async function capture(body: { token?: unknown }): Promise<Response> {
   return json({ state: "paid", packs, emailed });
 }
 
+/** What the checkout page needs to know before it promises anything. */
+async function about(clientId: string): Promise<Response> {
+  const links = await readLinks();
+  const byHand = getAllProductsSync()
+    .filter((p) => !links[p.slug])
+    .map((p) => p.slug);
+  return json({ clientId, byHand });
+}
+
 export async function handlePay(request: Request): Promise<Response> {
   const action = new URL(request.url).pathname.split("/")[3] ?? "";
   const clientId = paypalClientId();
   if (!clientId) return json({ error: "Not switched on" }, 404);
-  if (!action && request.method === "GET") return json({ clientId });
+  if (!action && request.method === "GET") return about(clientId);
   if (request.method !== "POST") return json({ error: "Wrong method" }, 405);
 
   const text = await request.text();

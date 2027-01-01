@@ -77,6 +77,8 @@ export function paypalOrder(items: CartItem[]) {
 
 interface SiteBuyButtonProps {
   items: CartItem[];
+  /** When and how the files arrive. */
+  note: string;
   /** Called once the buyer has approved the payment, with PayPal's order id.
    *  There is no result when the browser took the payment alone. */
   onPaid: (orderId: string, result?: PayResult) => void;
@@ -84,7 +86,7 @@ interface SiteBuyButtonProps {
 
 type Stage = "loading" | "ready" | "error";
 
-export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
+export function SiteBuyButton({ items, note, onPaid }: SiteBuyButtonProps) {
   const [open, setOpen] = useState(false);
   const [stage, setStage] = useState<Stage>("loading");
   const [repriced, setRepriced] = useState(false);
@@ -115,7 +117,10 @@ export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
     // The order of the latest click, when the server made it.
     let order: PayOrder | null = null;
     payServer()
-      .then(async (serverId) => serverId === (await loadPayPalSdk(serverId ?? PAYPAL_CLIENT_ID)))
+      .then(async (server) => {
+        const id = await loadPayPalSdk(server?.clientId ?? PAYPAL_CLIENT_ID);
+        return server?.clientId === id;
+      })
       .then((automatic) => {
         if (cancelled || !boxRef.current || !window.paypal) return;
         boxRef.current.innerHTML = "";
@@ -204,8 +209,7 @@ export function SiteBuyButton({ items, onPaid }: SiteBuyButtonProps) {
 
               <h2 className="pr-8 text-lg font-extrabold text-heading">Your bundle: {name}</h2>
               <p className="mt-1 text-sm text-body">
-                <span className="text-xl font-extrabold text-burgundy">{total}</span>. We email the files
-                to your PayPal address.
+                <span className="text-xl font-extrabold text-burgundy">{total}</span>. {note}
               </p>
 
               {repriced && (

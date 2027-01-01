@@ -62,7 +62,7 @@ export function emailBuyer(to: string, orderId: string, packs: DeliveredPack[]) 
     "Your CozyOverlays files",
     page(
       "Thank you for your order!",
-      `<p>Each button opens a Google Drive folder. Press “Download all” there to save the files.</p>
+      `<p>Each button opens a Google Drive folder. Open the folders inside it one by one and press “Download all” in each, so you miss nothing.</p>
 ${rows.join("\n")}
 <p style="border-top:1px solid #e6e0ee;padding-top:16px;font-size:13px;color:#6b6480">Anything missing? Reply to this email. Order ${escape(orderId)}, ${SITE.url.replace("https://", "")}</p>`,
     ),

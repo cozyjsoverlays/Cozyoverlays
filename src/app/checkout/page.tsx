@@ -23,7 +23,7 @@ export default function CheckoutPage() {
               <span className="gradient-text">Checkout</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-body">
-              Pay with PayPal. We email your packs to your PayPal address, usually within a few hours.
+              Pay with PayPal. Your packs are digital files, so nothing ships.
             </p>
           </div>
         </section>

@@ -9,7 +9,14 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { formatCents } from "@/lib/money";
 import { trackCheckout, trackPurchase } from "@/lib/analytics";
 import type { DeliveredPack } from "@/lib/email";
-import { lastOrder, rememberOrder, type PayResult } from "@/lib/pay-client";
+import {
+  deliveryNote,
+  lastOrder,
+  payServer,
+  rememberOrder,
+  type PayResult,
+  type PayServer,
+} from "@/lib/pay-client";
 import { packThumbAlt } from "@/lib/seo";
 import { PAYPAL_CLIENT_ID, CONTACT_EMAIL, LINKS } from "@/data/site";
 import { SiteBuyButton } from "@/components/commerce/SiteBuyButton";
@@ -43,8 +50,8 @@ function Downloads({ packs }: { packs: DeliveredPack[] }) {
       </ul>
       {packs.some((p) => p.url) && (
         <p className="mt-4 text-sm text-body">
-          Download opens a Google Drive folder. Press &ldquo;Download all&rdquo; there to save the
-          files.
+          Download opens a Google Drive folder. Open the folders inside it one by one and press
+          &ldquo;Download all&rdquo; in each, so you miss nothing.
         </p>
       )}
     </>
@@ -73,6 +80,12 @@ export function CheckoutClient() {
     counted.current = true;
     trackCheckout(items);
   }, [hydrated, items]);
+
+  // Null while asking, and when packs are still sent by hand.
+  const [server, setServer] = useState<PayServer | null>(null);
+  useEffect(() => {
+    payServer().then(setServer);
+  }, []);
 
   if (!hydrated) {
     return <div className="py-20 text-center text-muted">Loading your order...</div>;
@@ -181,6 +194,7 @@ export function CheckoutClient() {
 
   const subtotal = cartSubtotalCents(items);
   const saved = cartRegularCents(items) - subtotal;
+  const note = deliveryNote(items, server);
 
   return (
     <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-[1fr_320px]">
@@ -225,8 +239,7 @@ export function CheckoutClient() {
         <p className="mt-5 flex items-start gap-2 rounded-xl border border-subtle bg-surface-2 p-4 text-xs text-body">
           <Info size={15} className="mt-0.5 shrink-0 text-lavender" />
           <span>
-            After payment we email your download links to your PayPal address, usually within a few
-            hours. Anything missing? Email{" "}
+            {note} Anything missing? Email{" "}
             <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-lavender">
               {CONTACT_EMAIL}
             </a>{" "}
@@ -250,6 +263,7 @@ export function CheckoutClient() {
           {PAYPAL_CLIENT_ID ? (
             <SiteBuyButton
               items={items}
+              note={note}
               onPaid={(orderId, result) => {
                 setPaid({ items, result });
                 // Not known to be paid: the bundle stays, and it is no sale yet.
