@@ -168,6 +168,8 @@ async function main() {
     const rawTitle = (item.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
     const title = decode(rawTitle.replace(/<!\[CDATA\[|\]\]>/g, "").trim());
     if (!title) continue;
+    // A listing made for one client carries their name: it stays off the site.
+    if (/^custom order\b/i.test(title)) continue;
 
     // The feed hands over a 570px thumbnail. Etsy serves every size from the
     // same path, so the cover is stored full size - it fills a hero on the

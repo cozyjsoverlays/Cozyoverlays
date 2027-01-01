@@ -1,7 +1,7 @@
 import type { Pack, PackCategory } from "@/lib/types";
 
 // AUTO-GENERATED from the Etsy listings CSV export by scripts/csv-to-packs.ts.
-// Re-run that script to regenerate. 210 packs.
+// Re-run that script to regenerate. 209 packs.
 
 export const PACKS: Pack[] = [
   {
@@ -1063,16 +1063,6 @@ export const PACKS: Pack[] = [
     tags: ["twitch overlay","twitch overlays","twitch overlay anime","stream overlays","stream overlay","samurai twitch","japanese overlay","sakura overlay","twitch japanese","japan overlay","panda overlay","panda twitch","panda overlays"],
     etsy: "https://cozyjsstudio.etsy.com/listing/4439308189",
     features: ["Animated Screens","Alerts","Panels","Emotes","Sub Badges"],
-  },
-  {
-    slug: "custom-order-for-pethros-dragoa",
-    name: "Custom order for Pethros Dragoa",
-    category: "frog",
-    price: "$200.00",
-    description: "Custom order Pethros Dragoa — cozy animated overlays: screens, alerts, panels & emotes.",
-    image: "https://i.etsystatic.com/61635066/r/il/dfb3ea/8390407046/il_fullxfull.8390407046_lh3q.jpg",
-    etsy: "https://cozyjsstudio.etsy.com",
-    features: ["Animated Screens","Alerts","Panels","Emotes"],
   },
   {
     slug: "lofi-sunset-dog-shiba-overlay-animated-stream-package-cozy",

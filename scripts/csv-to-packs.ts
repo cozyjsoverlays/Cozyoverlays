@@ -456,7 +456,8 @@ function main() {
   for (const r of rows) {
     const title = (r.title || "").trim();
     const image = (r.image1 || "").trim();
-    if (!title || !image) {
+    // A listing made for one client ("Custom order for ...") stays off the site.
+    if (!title || !image || /^custom order\b/i.test(title)) {
       skipped++;
       continue;
     }
