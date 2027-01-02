@@ -14,7 +14,7 @@ import { Underlined } from "@/components/ui/Underlined";
 import { COMPATIBILITY, HOW_IT_WORKS } from "@/data/site";
 import { listingParts } from "@/lib/listing";
 import type { ProductDTO } from "@/lib/products";
-import { packNoun, type PackType } from "@/lib/seo";
+import { packNoun, packPlatforms, type PackType } from "@/lib/seo";
 
 /** What is true for every pack of a kind, whatever its listing says. */
 const ABOUT_KIND: Record<PackType, { benefits: string[]; audience: string[] }> = {
@@ -73,6 +73,15 @@ export function ProductDetails({ product }: { product: ProductDTO }) {
   const animated = kind === "overlay";
   const { intro, included, notes } = listingParts(product.details ?? "");
   const { benefits, audience } = ABOUT_KIND[kind];
+  // TikTok and screens-only packs hold no panels, and not every one has alerts.
+  const isFull = !animated || product.features.includes("Panels");
+  const suits = isFull
+    ? audience
+    : [
+        "New streamers who want their screens ready before the first stream.",
+        "Channels that are changing their look and want everything to match.",
+        `Cozy, gaming, art, music and VTuber streams on ${packPlatforms(product.name)}.`,
+      ];
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -116,7 +125,7 @@ export function ProductDetails({ product }: { product: ProductDTO }) {
         </Section>
 
         <Section icon={Users} title="Who is this for?">
-          <Ticks items={audience} />
+          <Ticks items={suits} />
         </Section>
 
         <Section icon={Wrench} title="How it works">

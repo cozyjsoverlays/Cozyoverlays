@@ -145,9 +145,13 @@ export function packDescription(pack: {
   }
 
   const items = pack.features.map((f) => f.toLowerCase());
-  const contents = items.length
-    ? items.join(", ").replace(/, ([^,]*)$/, " & $1")
-    : "screens, alerts & panels";
+  // A screens-only pack is already called "Screens": name the scenes instead.
+  const contents =
+    items.join() === "animated screens"
+      ? "animated Starting Soon, BRB & Ending scenes"
+      : items.length
+        ? items.join(", ").replace(/, ([^,]*)$/, " & $1")
+        : "screens, alerts & panels";
   const where = /tiktok/i.test(pack.name)
     ? "TikTok Live"
     : "Twitch, YouTube & Kick";

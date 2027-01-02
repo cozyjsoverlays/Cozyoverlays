@@ -22,6 +22,29 @@ export const CATEGORY_THEME: Record<string, string> = {
 const PLATFORMS = "Twitch, YouTube, Kick and TikTok";
 
 /**
+ * Two kinds of overlay pack are not a full package: the vertical ones for
+ * TikTok Live, and the ones sold as screens only. The name says which.
+ */
+function packFormat(name: string): "tiktok" | "screens" | "full" {
+  if (/\btiktok\b/i.test(name)) return "tiktok";
+  return /\bscreens\b/i.test(name) && !/\b(pack(age)?|bundle)\b/i.test(name) ? "screens" : "full";
+}
+
+/** Where a pack is made to be used. */
+export function packPlatforms(name: string): string {
+  const format = packFormat(name);
+  if (format === "tiktok") return "TikTok Live and YouTube";
+  return format === "screens" ? "Twitch, YouTube and Kick" : PLATFORMS;
+}
+
+/** What an overlay pack shows, for the text of its pictures. */
+const OVERLAY_CONTENTS = {
+  tiktok: "vertical overlays and Starting Soon, BRB and Ending screens",
+  screens: "Starting Soon, BRB and Ending screens",
+  full: "Starting Soon, BRB and Ending screens, alerts and panels",
+};
+
+/**
  * The theme word for alt text: the pack's own subject when the title names one,
  * otherwise the broad category.
  *
@@ -52,9 +75,9 @@ export function packImageAlt(name: string, category?: string | null): string {
         ? "Twitch emotes in every required size"
         : kind === "panels"
           ? "matching profile panels for your channel page"
-          : "Starting Soon, BRB and Ending screens, alerts and panels";
+          : OVERLAY_CONTENTS[packFormat(name)];
   const thing = kind === "overlay" ? "stream overlay pack" : `Twitch ${kind} set`;
-  return `${name} - animated ${themed}${thing} for ${PLATFORMS}, with ${contains}`;
+  return `${name} - animated ${themed}${thing} for ${kind === "overlay" ? packPlatforms(name) : PLATFORMS}, with ${contains}`;
 }
 
 /**
@@ -74,6 +97,23 @@ const GALLERY_ASPECTS: Record<string, string[]> = {
     "emotes and sub badges",
     "colour palette and style detail",
     "what is included in the pack",
+  ],
+  tiktok: [
+    "full pack preview",
+    "vertical live overlay",
+    "animated Starting Soon screen",
+    "Be Right Back screen",
+    "Stream Ending screen",
+    "colour palette and style detail",
+    "what is included in the pack",
+  ],
+  screens: [
+    "full set preview",
+    "animated Starting Soon screen",
+    "Be Right Back screen",
+    "Stream Ending screen",
+    "Offline screen",
+    "colour palette and style detail",
   ],
   badges: [
     "full badge set preview",
@@ -115,14 +155,15 @@ export function packGalleryAlt(
 ): string {
   if (index === 0) return packImageAlt(name, category);
   const kind = packNoun(name);
-  const aspects = GALLERY_ASPECTS[kind] ?? GALLERY_ASPECTS.overlay;
+  const format = kind === "overlay" ? packFormat(name) : "full";
+  const aspects = GALLERY_ASPECTS[format] ?? GALLERY_ASPECTS[kind] ?? GALLERY_ASPECTS.overlay;
   const aspect = aspects[index % aspects.length];
   const theme = packTheme(name, category);
   const thing =
     kind === "overlay"
       ? `animated ${theme ? `${theme} ` : "cozy "}stream overlay pack`
       : `cozy ${theme ? `${theme} ` : ""}Twitch ${kind} set`;
-  return `${name} - ${aspect} from this ${thing} for Twitch, YouTube, Kick and TikTok`;
+  return `${name} - ${aspect} from this ${thing} for ${kind === "overlay" ? packPlatforms(name) : PLATFORMS}`;
 }
 
 /** Shorter alt for small thumbnails (cart rows, galleries). */

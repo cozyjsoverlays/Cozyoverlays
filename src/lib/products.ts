@@ -4,8 +4,9 @@ import packMedia from "@/data/pack-media.json";
 import packVideos from "@/data/pack-videos.json";
 import packListings from "@/data/pack-listings.json";
 import movedPacks from "@/data/moved-packs.json";
-import type { Pack } from "@/lib/types";
-import { packTags } from "@/lib/seo";
+import packContents from "@/data/pack-contents.json";
+import type { Pack, PackFeature } from "@/lib/types";
+import { packPlatforms, packTags } from "@/lib/seo";
 import { affiliateEtsyUrl, ETSY_SHOP_HOST } from "@/lib/etsy-url";
 import { packDescription } from "@/lib/meta";
 import { sitePrice } from "@/lib/site-price";
@@ -157,17 +158,28 @@ function priceToCents(price: string): number {
 }
 
 /**
+ * What the TikTok and screens-only packs hold, seen in their delivery folders.
+ * Both catalogue sources give every pack the list of a full package, so these
+ * promised panels, emotes and badges that are not in them.
+ */
+const CONTENTS = packContents as Record<string, PackFeature[]>;
+
+const contentsOf = (p: Pack): PackFeature[] => CONTENTS[p.slug] ?? p.features;
+
+/**
  * Packs synced from the RSS feed arrive with only a name, price and cover
  * photo - the feed carries nothing else. Rather than leaving those pages thin,
  * fall back to what is genuinely true of every pack in this shop: the delivery
  * method and the file formats. No pack-specific claims are invented.
  */
 function standardDetails(p: Pack): string {
-  const assets = p.features.length
-    ? p.features.join(", ")
+  const features = contentsOf(p);
+  const assets = features.length
+    ? features.join(", ")
     : "animated screens, alerts and panels";
+  const platforms = packPlatforms(p.name);
   return [
-    `${p.name} - a cozy animated set for Twitch, YouTube, Kick and TikTok.`,
+    `${p.name} - a cozy animated set for ${platforms}.`,
     "",
     "INSTANT DIGITAL DOWNLOAD",
     "This is a digital product - nothing physical will be shipped.",
@@ -177,7 +189,7 @@ function standardDetails(p: Pack): string {
     `✅ ${assets}`,
     "✅ Animated files as transparent .WEBM (loop-ready)",
     "✅ Static .PNG versions included",
-    "✅ Sized for Twitch, YouTube, Kick and TikTok",
+    `✅ Sized for ${platforms}`,
     "✅ Works with OBS Studio, Streamlabs and StreamElements",
     "",
     "Licensed for personal use on your own channels. Resale or redistribution is not permitted.",
@@ -244,7 +256,12 @@ function packToDTO(p: Pack): ProductDTO {
     category: p.category,
     // Imported blurbs that say nothing about the pack are replaced by one built
     // from its own name and contents.
-    description: packDescription(p),
+    description: packDescription({
+      name: p.name,
+      // The imported blurb repeats the full-package list: build a true one.
+      description: CONTENTS[p.slug] ? "" : p.description,
+      features: contentsOf(p),
+    }),
     details: p.details ?? standardDetails(p),
     tags: p.tags?.length ? p.tags : packTags(p.name, p.category),
     priceCents,
@@ -258,7 +275,7 @@ function packToDTO(p: Pack): ProductDTO {
     image: p.image,
     images: images.length ? images : [p.image],
     video: p.video ?? VIDEOS[p.slug] ?? extra?.video ?? null,
-    features: p.features,
+    features: contentsOf(p),
     bestseller: p.bestseller ?? false,
     isNew: p.isNew ?? false,
     // Force every buy link onto the shop's own subdomain so the visit is

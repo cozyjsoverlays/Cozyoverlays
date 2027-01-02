@@ -14,7 +14,9 @@ export type PackFeature =
   | "Alerts"
   | "Panels"
   | "Emotes"
-  | "Sub Badges";
+  | "Sub Badges"
+  | "Vertical Overlays"
+  | "Webcam Frames";
 
 export interface Pack {
   slug: string;
