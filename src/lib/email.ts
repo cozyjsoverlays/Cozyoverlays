@@ -1,4 +1,5 @@
 import { CONTACT_EMAIL, SITE } from "@/data/site";
+import { fetchOutside } from "@/lib/fetch-outside";
 
 /** Emails about an order, sent through Resend with plain fetch. */
 
@@ -26,10 +27,10 @@ ${body}
 async function send(to: string, subject: string, html: string, key: string): Promise<boolean> {
   if (!process.env.RESEND_API_KEY) return false;
   try {
-    const res = await fetch(`${process.env.RESEND_API || "https://api.resend.com"}/emails`, {
+    const res = await fetchOutside(`${process.env.RESEND_API || "https://api.resend.com"}/emails`, {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${process.env.RESEND_API_KEY.trim()}`,
         "Content-Type": "application/json",
         "Idempotency-Key": key,
       },

@@ -1,3 +1,5 @@
+import { fetchOutside } from "@/lib/fetch-outside";
+
 /**
  * PayPal's Orders API, called from the server with plain fetch. It runs inside
  * the middleware, so nothing here may need Node itself.
@@ -10,11 +12,15 @@ const api = () => process.env.PAYPAL_API || "https://api-m.paypal.com";
 
 const dollars = (cents: number) => ({ currency_code: "USD", value: (cents / 100).toFixed(2) });
 
-/** The public id for PayPal's buttons, or null while the shop's keys are not set. */
-export function paypalClientId(): string | null {
-  const { PAYPAL_CLIENT_ID: id, PAYPAL_CLIENT_SECRET: secret } = process.env;
-  return id && secret ? id : null;
+/** The shop's keys, or null while they are not set. Pasting easily adds a space. */
+function paypalKeys(): { id: string; secret: string } | null {
+  const id = process.env.PAYPAL_CLIENT_ID?.trim();
+  const secret = process.env.PAYPAL_CLIENT_SECRET?.trim();
+  return id && secret ? { id, secret } : null;
 }
+
+/** The public id for PayPal's buttons, or null while the shop's keys are not set. */
+export const paypalClientId = (): string | null => paypalKeys()?.id ?? null;
 
 /** The part of PayPal's order this site reads. */
 interface Order {
@@ -39,7 +45,7 @@ class PayPalError extends Error {
 }
 
 async function send(path: string, init: RequestInit): Promise<unknown> {
-  const res = await fetch(api() + path, {
+  const res = await fetchOutside(api() + path, {
     ...init,
     cache: "no-store",
     signal: AbortSignal.timeout(20_000),
@@ -49,16 +55,31 @@ async function send(path: string, init: RequestInit): Promise<unknown> {
   return body;
 }
 
-async function call(method: "GET" | "POST", path: string, body?: object): Promise<Order> {
-  const keys = `${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_CLIENT_SECRET}`;
+async function signIn(): Promise<string> {
+  const keys = paypalKeys();
   const { access_token } = (await send("/v1/oauth2/token", {
     method: "POST",
     headers: {
-      Authorization: `Basic ${btoa(keys)}`,
+      Authorization: `Basic ${btoa(`${keys?.id}:${keys?.secret}`)}`,
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: "grant_type=client_credentials",
   })) as { access_token: string };
+  return access_token;
+}
+
+/** Does PayPal take the shop's keys right now? */
+export async function paypalReady(): Promise<boolean> {
+  try {
+    return Boolean(await signIn());
+  } catch (error) {
+    console.error("PayPal does not accept the keys:", error);
+    return false;
+  }
+}
+
+async function call(method: "GET" | "POST", path: string, body?: object): Promise<Order> {
+  const access_token = await signIn();
 
   return (await send(`/v2/checkout/orders${path}`, {
     method,

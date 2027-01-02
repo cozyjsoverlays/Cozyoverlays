@@ -1,6 +1,6 @@
 import packLinks from "@/data/pack-links.json";
 import { emailBuyer, emailShop, type DeliveredPack } from "@/lib/email";
-import { captureOrder, createOrder, paypalClientId } from "@/lib/paypal";
+import { captureOrder, createOrder, paypalClientId, paypalReady } from "@/lib/paypal";
 import { getAllProductsSync } from "@/lib/products";
 
 /**
@@ -12,8 +12,9 @@ import { getAllProductsSync } from "@/lib/products";
  *   POST /api/pay/create/   { slugs, total } -> a PayPal order at this site's prices
  *   POST /api/pay/capture/  { token } -> takes the money, gives the links
  *
- * Until PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET are set on the host, the
- * first one answers 404 and the checkout page works without a server.
+ * Until PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET are set on the host and
+ * PayPal takes them, the first one answers with an error and the checkout page
+ * works without a server.
  *
  * There is no database. What was ordered travels with the buyer in a token
  * signed here, so changing it makes it worthless.
@@ -149,6 +150,8 @@ async function capture(body: { token?: unknown }): Promise<Response> {
 
 /** What the checkout page needs to know before it promises anything. */
 async function about(clientId: string): Promise<Response> {
+  // With keys PayPal refuses, the page sells the way it does without a server.
+  if (!(await paypalReady())) return json({ error: "PayPal does not accept the keys" }, 503);
   const links = await readLinks();
   const byHand = getAllProductsSync()
     .filter((p) => !links[p.slug])
