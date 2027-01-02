@@ -33,7 +33,7 @@ const bytes = (base64: string) => Uint8Array.from(atob(base64), (c) => c.charCod
 
 /** Slug -> download link. The repository is public, so the file is encrypted
  *  (scripts/pack-links.mjs) and only the host has the key. */
-async function readLinks(): Promise<Record<string, string>> {
+export async function readLinks(): Promise<Record<string, string>> {
   const hex = process.env.PACK_LINKS_KEY?.trim() ?? "";
   if (!packLinks.data || !hex) return {};
   try {

@@ -185,7 +185,7 @@ export const TEXT_PAGES = {
     path: "/privacy/",
     title: "Privacy Policy",
     description: "How CozyOverlays handles your data.",
-    updated: "December 2026",
+    updated: "January 2027",
     sections: [
       {
         heading: "What we collect",
@@ -209,7 +209,9 @@ export const TEXT_PAGES = {
       {
         heading: "Email",
         body: [
-          "We use your email solely to send your download links and order-related messages. We don't sell your data.",
+          "We use your email to send your download links and messages about your order.",
+          "If you ask for the free pack, we email it to you and add you to our list for new packs. Every email to the list has an unsubscribe link.",
+          "Resend sends our emails and Kit keeps the list. We don't sell your data.",
         ],
       },
       {

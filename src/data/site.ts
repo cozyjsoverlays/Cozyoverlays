@@ -82,11 +82,9 @@ export const PAYPAL_CLIENT_ID =
   "BAApUgc7_t_via95lx3zYwXLAayCUid4gmV01pTAHRWDVaugqQGDIlAzdqXYoa4ptpi2OXdkVhF11mbhK0";
 
 /**
- * Email lead-magnet (Cozy Starter Pack popup). Static site = no server, so the
- * popup posts the email straight to your provider's PUBLIC form endpoint (no
- * secret key). Paste your Kit/ConvertKit/MailerLite/Beehiiv form POST URL here.
- *   Kit example: https://app.kit.com/forms/0000000/subscriptions
- * Leave empty to keep the popup in demo mode (it shows success but won't capture).
+ * The newsletter list at Kit. The free pack form signs people up here, at Kit's
+ * public address (no secret key). The pack itself is emailed by this site
+ * (src/lib/free-pack.ts). Leave empty to stop adding people to the list.
  */
 export const NEWSLETTER_FORM_ACTION =
   "https://app.kit.com/forms/9623698/subscriptions";
