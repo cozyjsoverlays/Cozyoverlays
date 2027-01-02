@@ -48,11 +48,13 @@ function pack(p: ProductDTO): string[] {
     `# ${p.name}`,
     p.description,
     bullets([
-      `Price on this site: ${price(p)}`,
+      `${p.onSite ? "Price on this site" : "Price"}: ${price(p)}`,
       isCustom(p)
         ? `Made to order: ${link("how custom packs work", "/custom/")}`
-        : "Paid with PayPal, the download link comes by email, usually within a few hours",
-      ...(p.etsyUrl ? [`Also on Etsy: ${p.etsyUrl}`] : []),
+        : p.onSite
+          ? "Paid with PayPal, the download link comes by email, usually within a few hours"
+          : "Sold only on Etsy",
+      ...(p.etsyUrl ? [`${p.onSite ? "Also on" : "On"} Etsy: ${p.etsyUrl}`] : []),
       ...(average === null
         ? []
         : [`Rating: ${average.toFixed(1)} of 5, from ${own.length} Etsy review${own.length === 1 ? "" : "s"}`]),

@@ -100,6 +100,12 @@ const REASSURANCE = [
   { icon: ShieldCheck, text: "Secure PayPal checkout" },
 ];
 
+/** The same for a pack that only Etsy sells. */
+const REASSURANCE_ETSY = [
+  { icon: Mail, text: "Sold and delivered on Etsy" },
+  { icon: BadgeCheck, text: "Paid once, no subscription" },
+];
+
 export default async function ProductDetailPage({
   params,
 }: {
@@ -266,6 +272,7 @@ export default async function ProductDetailPage({
                       sitePriceCents: rated.sitePriceCents,
                       regularCents: rated.regularCents,
                       etsyUrl: rated.etsyUrl,
+                      onSite: rated.onSite,
                     }}
                   />
                 </div>
@@ -307,7 +314,7 @@ export default async function ProductDetailPage({
                 <PairsWellWith packs={pairsFor(product.slug, 2)} />
 
                 <ul className="flex flex-col divide-y divide-[var(--border-subtle)] rounded-2xl bg-surface-2 px-5 py-1.5">
-                  {REASSURANCE.map(({ icon: Icon, text }) => (
+                  {(rated.onSite ? REASSURANCE : REASSURANCE_ETSY).map(({ icon: Icon, text }) => (
                     <li key={text} className="flex items-center gap-3 py-3 text-sm text-heading">
                       <Icon size={18} strokeWidth={1.75} className="shrink-0 text-lavender" aria-hidden />
                       {text}
@@ -408,6 +415,8 @@ export default async function ProductDetailPage({
           currency: rated.currency,
           sitePriceCents: rated.sitePriceCents,
           regularCents: rated.regularCents,
+          etsyUrl: rated.etsyUrl,
+          onSite: rated.onSite,
         }}
       />
       <Footer />

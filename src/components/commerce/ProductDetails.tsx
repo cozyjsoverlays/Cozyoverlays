@@ -153,9 +153,11 @@ export function ProductDetails({ product }: { product: ProductDTO }) {
 
         <Section icon={MonitorCheck} title="Delivery & compatibility">
           <p>
-            Nothing physical ships. Pay here with PayPal and we email the download link to your
-            PayPal address, usually within a few hours. Buy on Etsy and the download is instant.
-            Either way you get a PDF with a direct link to a Google Drive folder with the complete
+            Nothing physical ships.{" "}
+            {product.onSite
+              ? "Pay here with PayPal and we email the download link to your PayPal address, usually within a few hours. Buy on Etsy and the download is instant. Either way you get"
+              : "This one is sold on Etsy, which delivers it. You get"}{" "}
+            a PDF with a direct link to a Google Drive folder with the complete
             package{animated && ", ready to drop into OBS, Streamlabs or StreamElements"}.
           </p>
           <ul aria-label="Works with" className="flex flex-wrap gap-2 pt-1">

@@ -22,6 +22,9 @@ export interface BundlePack {
   currency: string;
   sitePriceCents: number;
   regularCents: number;
+  etsyUrl: string | null;
+  /** False: only Etsy sells it. */
+  onSite: boolean;
 }
 
 export function cartItem(p: BundlePack): CartItem {

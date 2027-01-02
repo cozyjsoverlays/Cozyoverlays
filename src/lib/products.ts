@@ -5,6 +5,7 @@ import packVideos from "@/data/pack-videos.json";
 import packListings from "@/data/pack-listings.json";
 import movedPacks from "@/data/moved-packs.json";
 import packContents from "@/data/pack-contents.json";
+import packsOnSite from "@/data/packs-on-site.json";
 import type { Pack, PackFeature } from "@/lib/types";
 import { packPlatforms, packTags } from "@/lib/seo";
 import { affiliateEtsyUrl, ETSY_SHOP_HOST } from "@/lib/etsy-url";
@@ -143,6 +144,8 @@ export interface ProductDTO {
   bestseller: boolean;
   isNew: boolean;
   etsyUrl: string | null;
+  /** Sold here through PayPal, because the site can deliver it by itself. */
+  onSite: boolean;
 }
 
 /**
@@ -163,6 +166,10 @@ function priceToCents(price: string): number {
  * promised panels, emotes and badges that are not in them.
  */
 const CONTENTS = packContents as Record<string, PackFeature[]>;
+
+/** The packs with a download link (scripts/pack-links.mjs). A new pack from the
+ *  weekly sync is not in it, so until it has a link only Etsy sells it. */
+const ON_SITE = new Set<string>(packsOnSite);
 
 const contentsOf = (p: Pack): PackFeature[] => CONTENTS[p.slug] ?? p.features;
 
@@ -247,6 +254,7 @@ function packToDTO(p: Pack): ProductDTO {
 
   const priceCents = priceToCents(p.price);
   const compareAtCents = p.compareAt ? priceToCents(p.compareAt) : null;
+  const onSite = ON_SITE.has(p.slug);
 
   return {
     id: p.slug,
@@ -269,7 +277,8 @@ function packToDTO(p: Pack): ProductDTO {
     ...sitePrice({
       priceCents,
       compareAtCents,
-      noSale: p.feedPrice || p.slug.startsWith("custom-"),
+      // The site's own sale does not exist on Etsy.
+      noSale: p.feedPrice || !onSite,
     }),
     currency: "USD",
     image: p.image,
@@ -281,6 +290,7 @@ function packToDTO(p: Pack): ProductDTO {
     // Force every buy link onto the shop's own subdomain so the visit is
     // credited to the shop, whatever the source data says.
     etsyUrl: affiliateEtsyUrl(etsy),
+    onSite,
   };
 }
 

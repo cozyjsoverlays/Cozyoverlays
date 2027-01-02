@@ -105,7 +105,12 @@ export async function createOrder(lines: OrderLine[]): Promise<{ id: string; pay
   const total = dollars(lines.reduce((sum, l) => sum + l.cents, 0));
   const order = await call("POST", "", {
     intent: "CAPTURE",
-    application_context: { shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW" },
+    application_context: {
+      shipping_preference: "NO_SHIPPING",
+      user_action: "PAY_NOW",
+      // No bank payments that take days: the files go out the moment it is paid.
+      payment_method: { payee_preferred: "IMMEDIATE_PAYMENT_REQUIRED" },
+    },
     purchase_units: [
       {
         description: `CozyOverlays: ${lines.map((l) => l.name).join(", ")}`.slice(0, 127),

@@ -1,6 +1,8 @@
 /**
  * Writes src/data/pack-links.json: the download link of every pack, encrypted.
  * The repository is public, so the links must never be in it in clear.
+ * Also writes src/data/packs-on-site.json: which packs have one. Only those are
+ * sold through PayPal; a pack without a link is sold on Etsy, which delivers it.
  *
  *   node scripts/pack-links.mjs <private folder> [review file]
  *
@@ -42,5 +44,9 @@ const data = Buffer.concat([cipher.update(JSON.stringify(links)), cipher.final()
 writeFileSync(
   new URL("../src/data/pack-links.json", import.meta.url),
   `${JSON.stringify({ iv: iv.toString("base64"), data: data.toString("base64") }, null, 2)}\n`,
+);
+writeFileSync(
+  new URL("../src/data/packs-on-site.json", import.meta.url),
+  `${JSON.stringify(Object.keys(links).sort(), null, 2)}\n`,
 );
 console.log(`${Object.keys(links).length} packs with a link, ${without.length} without.`);

@@ -89,10 +89,10 @@ async function create(body: { slugs?: unknown; total?: unknown }): Promise<Respo
   const slugs = Array.isArray(body.slugs) ? [...new Set(body.slugs.map(String))] : [];
   if (!slugs.length || slugs.length > MAX_PACKS) return json({ error: "No packs" }, 400);
 
-  const found = getAllProductsSync().filter((p) => slugs.includes(p.slug));
+  const found = getAllProductsSync().filter((p) => p.onSite && slugs.includes(p.slug));
   const cents = found.reduce((sum, p) => sum + p.sitePriceCents, 0);
   // A bundle can wait in the browser for weeks. The buyer pays the total they
-  // saw or sees the new one first.
+  // saw or sees the new one first, without the packs only Etsy sells.
   if (found.length !== slugs.length || cents !== body.total) {
     const packs = found.map(({ slug, sitePriceCents, regularCents }) => ({
       slug,

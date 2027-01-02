@@ -7,11 +7,18 @@ import { packNoun } from "@/lib/seo";
 /** What the "Pairs well with" row needs to show a pack and add it. */
 export type PairPack = Pick<
   RatedProduct,
-  "slug" | "name" | "image" | "currency" | "sitePriceCents" | "regularCents" | "etsyUrl"
+  | "slug"
+  | "name"
+  | "image"
+  | "currency"
+  | "sitePriceCents"
+  | "regularCents"
+  | "etsyUrl"
+  | "onSite"
 >;
 
 const PACKS = getAllProductsSync()
-  .filter((p) => !p.slug.startsWith("custom-") && !BUNDLES.includes(p.slug))
+  .filter((p) => p.onSite && !BUNDLES.includes(p.slug))
   .map(withRating);
 
 /** Pack -> the themes it belongs to: "cat-overlays", "sakura-overlays". */
@@ -50,13 +57,14 @@ export function pairsFor(slug: string, limit: number): PairPack[] {
   return scored
     .filter(({ design }) => !seen.has(design) && seen.add(design))
     .slice(0, limit)
-    .map(({ pack: { slug, name, image, currency, sitePriceCents, regularCents, etsyUrl } }) => ({
-      slug,
-      name,
-      image,
-      currency,
-      sitePriceCents,
-      regularCents,
-      etsyUrl,
+    .map(({ pack }) => ({
+      slug: pack.slug,
+      name: pack.name,
+      image: pack.image,
+      currency: pack.currency,
+      sitePriceCents: pack.sitePriceCents,
+      regularCents: pack.regularCents,
+      etsyUrl: pack.etsyUrl,
+      onSite: pack.onSite,
     }));
 }
